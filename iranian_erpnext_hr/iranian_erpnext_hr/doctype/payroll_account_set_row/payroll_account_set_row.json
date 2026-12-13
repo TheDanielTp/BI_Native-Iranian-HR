@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "purpose",
+  "salary_component",
+  "expense_account",
+  "liability_account",
+  "party"
+ ],
+ "fields": [
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "\nWages and Salaries\nOvertime, Shifts and Holidays\nStatutory Allowances\nBenefits\nEmployer Insurance\nEmployer Share of Plans\nInsurance Payable\nTax Payable\nDeductions Payable\nEmployee Loans\nAdvances\nProvision Expense\nProvision Liability",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Or a pay item: a pay item comes before its purpose."
+  },
+  {
+   "fieldname": "salary_component",
+   "fieldtype": "Link",
+   "label": "Pay Item",
+   "options": "Salary Component",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "expense_account",
+   "fieldtype": "Link",
+   "label": "Debit Account",
+   "options": "Account",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "Expense, or an asset such as work in progress."
+  },
+  {
+   "fieldname": "liability_account",
+   "fieldtype": "Link",
+   "label": "Credit Account",
+   "options": "Account",
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "party",
+   "fieldtype": "Link",
+   "label": "Party of the Credit Account",
+   "options": "Supplier",
+   "in_list_view": 1,
+   "columns": 2,
+   "description": "For an account that needs a party, when the person is not the party: the social security organization, the tax office."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Account Set Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

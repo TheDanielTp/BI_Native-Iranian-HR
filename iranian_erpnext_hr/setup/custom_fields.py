@@ -91,12 +91,39 @@ SALARY_SLIP = (
 )
 
 
+JOURNAL_ENTRY = (
+	field(
+		"ir_payroll_doctype",
+		"Link",
+		"Made by",
+		options="DocType",
+		read_only=1,
+		no_copy=1,
+		print_hide=1,
+		insert_after="user_remark",
+	),
+	field(
+		"ir_payroll_document",
+		"Dynamic Link",
+		"Payroll Document",
+		options="ir_payroll_doctype",
+		read_only=1,
+		no_copy=1,
+		print_hide=1,
+		search_index=1,
+		insert_after="ir_payroll_doctype",
+		description="A payroll voucher is cancelled through this document.",
+	),
+)
+
+
 def ensure():
 	fields, previous = [], AFTER
 	for entry in EMPLOYEE:
 		fields.append({**entry, "insert_after": previous, "module": MODULE})
 		previous = entry["fieldname"]
 	slip = [{**entry, "module": MODULE} for entry in SALARY_SLIP]
-	create_custom_fields({"Employee": fields, "Salary Slip": slip}, update=True)
-	for doctype in ("Employee", "Salary Slip"):
+	journal = [{**entry, "module": MODULE} for entry in JOURNAL_ENTRY]
+	create_custom_fields({"Employee": fields, "Salary Slip": slip, "Journal Entry": journal}, update=True)
+	for doctype in ("Employee", "Salary Slip", "Journal Entry"):
 		frappe.clear_cache(doctype=doctype)

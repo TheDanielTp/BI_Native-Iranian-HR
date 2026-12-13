@@ -17,6 +17,7 @@
   "cost_center",
   "column_project",
   "project",
+  "account_set",
   "section_staff",
   "staff_category",
   "column_province",
@@ -100,6 +101,13 @@
    "options": "Project"
   },
   {
+   "fieldname": "account_set",
+   "fieldtype": "Link",
+   "label": "Account Set",
+   "options": "Payroll Account Set",
+   "description": "Empty: the company's default account set."
+  },
+  {
    "fieldname": "section_staff",
    "fieldtype": "Section Break",
    "label": "Staff"
@@ -124,7 +132,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-08 15:00:00.000000",
+ "modified": "2026-12-13 12:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Site",

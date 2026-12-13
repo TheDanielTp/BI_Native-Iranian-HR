@@ -2,12 +2,14 @@
 
 Iranian HR and payroll for ERPNext and Frappe HR
 
-The design is in the `rahparvaz` app: `docs/hr_payroll_design.md`. Built so far are its slices 0 to 3: the connection to Frappe HR,
+The design is in the `rahparvaz` app: `docs/hr_payroll_design.md`. Built so far are its slices 0 to 4: the connection to Frappe HR,
 the roles and permissions, the legal parameters, the payroll policy of a company, the calculation, the personnel side (file, contracts,
 personnel orders, group orders, headcount, holidays, Excel import), and the monthly run (work summaries, single amounts, deduction
 plans, opening balances, the Payroll Month with its steps and locks, salary slips with a stored calculation, recalculation of closed
-months, the payroll register, variance and deductions reports, and the Persian payslip). Posting to the ledger (slice 4) and the
-insurance and tax lists (slice 5) are not built yet: until then a month can only be closed as a trial, beside another payroll system.
+months, the payroll register, variance and deductions reports, and the Persian payslip), and accounting (account sets, the posting of
+a month with a check before it, payments of wages in parts, advances, remittances to the social security organization, the tax office
+and other payees, and the reports of cost by site and unpaid wages). Provisions, settlement and the insurance and tax lists (slice 5) are not
+built yet: until then a posted month cannot be filed or closed.
 
 Installing the app changes permissions for the whole site: HR User no longer sees pay, HR Manager sees personnel orders but no salary
 slips, the payroll roles need a user permission for their company, and the pay reports of Frappe HR are closed.
@@ -21,7 +23,7 @@ slips, the payroll roles need a user permission for their company, and the pay r
 | `payroll` | Jalali months, the Payroll Month and its steps, the locks, and the recalculation of earlier months |
 | `records` | The stored calculations, and what later months, reports and payslips read from them |
 | `hrms_adapter` | The extensions of Salary Slip and Payroll Entry, and the check that they fit the installed Frappe HR |
-| `posting` | The draft posting of a payroll |
+| `posting` | Accounts of the account sets, the vouchers of a month, what is still owed, and the vouchers' link to their document |
 | `setup`, `access.py` | Roles, permissions, and who sees which records |
 | `problems.py` | Trying something that may be refused, and keeping the reason, for lists of problems |
 

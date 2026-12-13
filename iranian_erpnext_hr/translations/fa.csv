@@ -882,3 +882,137 @@ Earnings,مزایا
 Deductions,کسور
 Paid by the Employer on Top,پرداخت کارفرما علاوه بر حقوق
 Outdated,نیازمند محاسبهٔ دوباره
+Wages Payable,حقوق و دستمزد پرداختنی
+Net Pay Rounding,گرد کردن خالص پرداختی
+{0}: {1} is not an account of {2}.,{0}: {1} حسابی از {2} نیست.
+Row {0}: choose a purpose or a pay item.,ردیف {0}: کاربرد یا قلم حقوقی را انتخاب کنید.
+"Row {0}: enter a debit account, a credit account or both.",ردیف {0}: حساب بدهکار، حساب بستانکار یا هر دو را وارد کنید.
+Row {0}: {1} is in the set twice.,ردیف {0}: {1} دو بار در مجموعه آمده است.
+Row {0}: a party is only possible on a credit account that takes one.,ردیف {0}: طرف حساب فقط برای حساب بستانکاری ممکن است که طرف حساب می‌پذیرد.
+Nobody is paid.,به کسی پرداخت نمی‌شود.
+{0} of {1}: {2},{0} {1}: {2}
+Sheba,شبا
+Only a submitted payment of wages has returns.,فقط پرداخت ثبت‌شده‌ی دستمزد برگشتی دارد.
+The Payment Cannot Be Posted,پرداخت ثبت حسابداری نمی‌شود
+Returned: {0},برگشتی: {0}
+{0} returned. They are owed again.,{0} ردیف برگشت خورد. دوباره بدهکار آن‌ها هستیم.
+{0} is not an account of {1}.,{0} حسابی از {1} نیست.
+{0} is not a bank or cash account.,{0} حساب بانک یا صندوق نیست.
+Choose a deduction type of the kind Advance for advances in the payroll settings of {0} first.,ابتدا در تنظیمات حقوق {0} یک نوع کسر از نوع مساعده برای مساعده‌ها انتخاب کنید.
+Enter at most {0} returns at once.,هر بار حداکثر {0} برگشتی وارد کنید.
+Row {0}: {1} is listed twice for {2}.,ردیف {0}: {1} برای {2} دو بار آمده است.
+Row {0}: the amount must be a whole number of rials above zero.,ردیف {0}: مبلغ باید عدد صحیح ریالی بیشتر از صفر باشد.
+Row {0}: you changed the Sheba of {1}. Somebody else has to submit this payment.,ردیف {0}: شما شبای {1} را تغییر داده‌اید. این پرداخت را باید کس دیگری ثبت کند.
+Row {0}: {1} is owed {2} for {3}; {4} is more.,ردیف {0}: بدهی به {1} برای {3} مبلغ {2} است؛ {4} بیشتر از آن است.
+The posting date is before the month.,تاریخ ثبت پیش از ماه است.
+Payroll of {0},حقوق و دستمزد {0}
+The Payroll Cannot Be Posted,حقوق ثبت حسابداری نمی‌شود
+{0} is a trial beside another payroll system: it is not posted.,{0} آزمایشی و در کنار سامانه‌ی حقوق دیگری است: ثبت حسابداری نمی‌شود.
+Only an approved month is posted: {0} is {1}.,فقط ماه تأییدشده ثبت حسابداری می‌شود: {0} در وضعیت {1} است.
+{0} pays from this posting. Cancel it first.,{0} از این ثبت پرداخت کرده است. ابتدا آن را لغو کنید.
+Paid to {0} for {1}: {2},پرداخت به {0} بابت {1}: {2}
+The Remittance Cannot Be Posted,پرداخت کسور ثبت حسابداری نمی‌شود
+{0} is not posted yet.,{0} هنوز ثبت حسابداری نشده است.
+{0} is not a bank or cash account of {1}.,{0} حساب بانک یا صندوقِ {1} نیست.
+Nothing is left to pay for {0}.,برای {0} چیزی برای پرداخت نمانده است.
+Payroll Cost,هزینه‌ی حقوق و دستمزد
+Cost in the Ledger,هزینه در دفاتر
+Owed,بدهی
+the wages payable account,حساب حقوق و دستمزد پرداختنی
+the rounding account,حساب گرد کردن
+a debit account,حساب بدهکار
+a credit account,حساب بستانکار
+"{0} has no account set, and the company has no default account set.",{0} مجموعه حساب ندارد و شرکت هم مجموعه حساب پیش‌فرض ندارد.
+No account set of {0} has {1} for {2}.,هیچ مجموعه حسابی از {0} برای {2} {1} ندارد.
+{0} is a {1} account and needs a party: name it in the account set.,{0} حساب {1} است و طرف حساب لازم دارد: آن را در مجموعه حساب نام ببرید.
+It is not known where {0} is posted.,معلوم نیست {0} به کجا ثبت شود.
+The lines of {0} do not balance: {1} debit and {2} credit.,ردیف‌های {0} تراز نیستند: {1} بدهکار و {2} بستانکار.
+Voucher {0}: {1},سند {0}: {1}
+{0} was made by {1} {2}: cancel it there.,{0} را {1} {2} ساخته است: آن را از همان‌جا لغو کنید.
+Payroll Account Set,مجموعه حساب‌های حقوق
+"Net pay is credited here, with the employee as party when the account takes one.",خالص پرداختی به این حساب بستانکار می‌شود؛ اگر حساب طرف حساب بپذیرد، با کارمند به عنوان طرف حساب.
+Where the rounding carried to the next month waits.,جایی که گرد کردنِ منتقل‌شده به ماه بعد می‌ماند.
+"Searched in this order: the pay item in the site's set, its purpose in the site's set, the pay item in the company's default set, its purpose there.",به این ترتیب جستجو می‌شود: قلم حقوقی در مجموعه‌ی محل خدمت، کاربرد آن در مجموعه‌ی محل خدمت، قلم حقوقی در مجموعه‌ی پیش‌فرض شرکت، کاربرد آن در همان‌جا.
+Payroll Account Set Row,ردیف مجموعه حساب‌های حقوق
+Or a pay item: a pay item comes before its purpose.,یا یک قلم حقوقی: قلم حقوقی بر کاربردش مقدم است.
+Wages and Salaries,حقوق و دستمزد
+Statutory Allowances,مزایای قانونی
+Benefits,مزایای دیگر
+Employer Share of Plans,سهم کارفرما از کسور
+Insurance Payable,حق بیمه پرداختنی
+Tax Payable,مالیات حقوق پرداختنی
+Deductions Payable,کسور پرداختنی
+Employee Loans,وام کارکنان
+Advances,مساعده‌ها
+Provision Expense,هزینه‌ی ذخیره
+Provision Liability,ذخیره
+"Expense, or an asset such as work in progress.",هزینه، یا دارایی مانند کار در جریان.
+Party of the Credit Account,طرف حساب بستانکار
+"For an account that needs a party, when the person is not the party: the social security organization, the tax office.",برای حسابی که طرف حساب لازم دارد و طرف حساب خود کارمند نیست: سازمان تأمین اجتماعی، اداره‌ی امور مالیاتی.
+Purpose,کاربرد
+Debit Account,حساب بدهکار
+Credit Account,حساب بستانکار
+Default Account Set,مجموعه حساب پیش‌فرض
+Wages Payable in the Voucher,حقوق پرداختنی در سند
+One row per employee is needed when the account has the employee as party or a layer for people.,وقتی کارمند طرف حساب است یا حساب لایه‌ای برای اشخاص دارد، برای هر کارمند یک ردیف لازم است.
+One Row per Employee,یک ردیف برای هر کارمند
+One Total Row,یک ردیف جمع
+Deduction Type for Advances,نوع کسر برای مساعده
+Advances and on-account payments are deducted with it.,مساعده و علی‌الحساب با آن کسر می‌شوند.
+An advance or an on-account payment has no salary slip yet: it is deducted again from the month it names.,مساعده یا علی‌الحساب هنوز فیش حقوق ندارد: از ماهی که نام می‌برد دوباره کسر می‌شود.
+Wages,دستمزد
+On Account,علی‌الحساب
+Wages: the month paid. Advance or on account: the first month it is deducted from; it must still be open.,دستمزد: ماهی که پرداخت می‌شود. مساعده یا علی‌الحساب: نخستین ماهی که از آن کسر می‌شود؛ این ماه باید هنوز باز باشد.
+Deducted in (Months),کسر در (ماه)
+A bank or cash account of the company.,حساب بانک یا صندوق شرکت.
+Bank Tracking Number,شماره پیگیری بانک
+How Much,چه مبلغی
+All Owed,همه‌ی بدهی
+A Percentage,یک درصد
+An Amount per Person,مبلغی برای هر نفر
+Up to a Limit per Person,تا سقفی برای هر نفر
+By Hand,دستی
+Payroll Payment Row,ردیف پرداخت حقوق
+Pay Now,پرداخت اکنون
+Sheba Changed,شبا تغییر کرده
+Changed since the last payment: somebody else than the one who changed it confirms the payment.,از پرداخت قبلی تغییر کرده است: کسی جز کسی که آن را تغییر داده پرداخت را تأیید می‌کند.
+Sheba Changed By,تغییر شبا توسط
+Voucher of the Return,سند برگشتی
+Voucher Rows,ردیف‌های سند
+Built from the calculation records when the posting is checked; nothing is in the ledger before it is submitted.,هنگام بررسی ثبت از سوابق محاسبه ساخته می‌شود؛ پیش از ثبت نهایی چیزی در دفاتر نیست.
+Payroll Posting Row,ردیف ثبت حسابداری حقوق
+Payroll Posting Voucher,سند ثبت حسابداری حقوق
+Payroll Remittance,پرداخت کسور حقوق
+Tax Office,اداره‌ی امور مالیاتی
+Payee of Deductions,ذی‌نفع کسور
+Payment ID or Cheque Number,شناسه‌ی پرداخت یا شماره‌ی چک
+Employee Shares,سهم کارکنان
+Employer Shares,سهم کارفرما
+What Is Paid,آنچه پرداخت می‌شود
+Payroll Remittance Row,ردیف پرداخت کسور حقوق
+Employee Share,سهم کارمند
+Account Set,مجموعه حساب
+Empty: the company's default account set.,خالی: مجموعه حساب پیش‌فرض شرکت.
+List People,فهرست افراد
+Bank List,فهرست بانک
+Returned Transfers,واریزهای برگشتی
+The Sheba of {0} people changed since they were last paid.,شبای {0} نفر از آخرین پرداختشان تغییر کرده است.
+Came back from the bank,از بانک برگشت خورد
+Check the Vouchers,بررسی اسناد
+The vouchers can be posted.,اسناد قابل ثبت هستند.
+See the problems.,مشکلات را ببینید.
+Checked on {0}.,بررسی‌شده در {0}.
+Only What Is Owed,فقط بدهی‌ها
+Made by,ساخته‌شده توسط
+Payroll Document,سند حقوق
+A payroll voucher is cancelled through this document.,سند حقوق از طریق این سند لغو می‌شود.
+Payroll Cost by Site,هزینه‌ی حقوق به تفکیک محل خدمت
+Unpaid Wages,دستمزد پرداخت‌نشده
+In the Ledger,در دفاتر
+Paid,پرداخت‌شده
+Kind,نوع
+Difference,اختلاف
+Net Pay,خالص پرداختی
+Advance,مساعده,Payroll Payment
+Choose a posting.,ثبت حسابداری را انتخاب کنید.
+Cost by Site,هزینه به تفکیک محل خدمت

@@ -27,6 +27,9 @@ def refresh(payroll_entry):
 	posting.update(
 		{
 			"company": payroll_entry.company,
+			"payroll_month": frappe.db.get_value(
+				"Payroll Month", {"company": payroll_entry.company, "start_date": payroll_entry.start_date}
+			),
 			"payroll_entry": payroll_entry.name,
 			"posting_date": payroll_entry.end_date,
 			"number_of_slips": totals.slips,

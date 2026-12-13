@@ -327,6 +327,9 @@ doc_events = {
 	"Salary Structure Assignment": {
 		"validate": "iranian_erpnext_hr.hrms_adapter.guards.only_own_structure",
 	},
+	"Journal Entry": {
+		"before_cancel": "iranian_erpnext_hr.posting.vouchers.refuse_own_cancel",
+	},
 	# the keys of hrms_adapter.guards.REPLACED
 	"Arrear": _refuse_replaced,
 	"Payroll Correction": _refuse_replaced,
