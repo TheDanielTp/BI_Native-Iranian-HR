@@ -1,0 +1,285 @@
+{
+ "actions": [],
+ "creation": "2026-12-13 18:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "insurance_number",
+  "national_code",
+  "first_name",
+  "last_name",
+  "father_name",
+  "certificate_number",
+  "certificate_place",
+  "birth_date",
+  "gender",
+  "nationality",
+  "job_title",
+  "job_code",
+  "start_date",
+  "end_date",
+  "days",
+  "daily_wage",
+  "monthly_wage",
+  "benefits",
+  "insurable",
+  "base",
+  "total_pay",
+  "employee_share",
+  "employer_share",
+  "unemployment_share",
+  "seniority",
+  "marriage",
+  "records"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "insurance_number",
+   "fieldtype": "Data",
+   "label": "Insurance Number",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "national_code",
+   "fieldtype": "Data",
+   "label": "National Code",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "father_name",
+   "fieldtype": "Data",
+   "label": "Father's Name",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "certificate_number",
+   "fieldtype": "Data",
+   "label": "Certificate Number",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "certificate_place",
+   "fieldtype": "Data",
+   "label": "Place of Issue",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "birth_date",
+   "fieldtype": "Date",
+   "label": "Birth Date",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Data",
+   "label": "Sex",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "nationality",
+   "fieldtype": "Data",
+   "label": "Nationality",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "job_title",
+   "fieldtype": "Data",
+   "label": "Job Title",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "job_code",
+   "fieldtype": "Data",
+   "label": "Job Code",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start in the Month",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End of Work",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "days",
+   "fieldtype": "Int",
+   "label": "Days",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "daily_wage",
+   "fieldtype": "Currency",
+   "label": "Daily Wage",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "monthly_wage",
+   "fieldtype": "Currency",
+   "label": "Monthly Wage",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "benefits",
+   "fieldtype": "Currency",
+   "label": "Benefits",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "insurable",
+   "fieldtype": "Currency",
+   "label": "Insurable Pay",
+   "precision": "0",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "base",
+   "fieldtype": "Currency",
+   "label": "Insured Base",
+   "precision": "0",
+   "description": "The insurable pay within the floor and the ceiling.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_pay",
+   "fieldtype": "Currency",
+   "label": "Total Pay",
+   "precision": "0",
+   "description": "Insurable and not insurable.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "employee_share",
+   "fieldtype": "Currency",
+   "label": "Employee Share",
+   "precision": "0",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "employer_share",
+   "fieldtype": "Currency",
+   "label": "Employer Share",
+   "precision": "0",
+   "in_list_view": 1,
+   "columns": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "unemployment_share",
+   "fieldtype": "Currency",
+   "label": "Unemployment Insurance",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "seniority",
+   "fieldtype": "Currency",
+   "label": "Seniority Base",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "marriage",
+   "fieldtype": "Currency",
+   "label": "Marriage Allowance",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "records",
+   "fieldtype": "Small Text",
+   "label": "Calculation Records",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-13 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Insurance List Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

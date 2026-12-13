@@ -12,7 +12,11 @@
   "column_treatment",
   "insurance",
   "tax",
-  "part_month"
+  "part_month",
+  "section_lists",
+  "insurance_column",
+  "column_lists",
+  "tax_column"
  ],
  "fields": [
   {
@@ -28,7 +32,7 @@
    "fieldname": "rule",
    "fieldtype": "Select",
    "label": "Rule",
-   "options": "\nBase Wage\nSeniority Base\nHousing Allowance\nHousehold Goods\nMarriage Allowance\nChild Allowance\nOvertime\nNight Work\nFriday Work\nHoliday Work\nShift Allowance\nMission Allowance\nGiven Amount\nDifference of Earlier Months\nEmployee Insurance\nEmployer Insurance\nUnemployment Insurance\nSalary Tax\nRounding Brought Forward\nRounding Carried Forward",
+   "options": "\nBase Wage\nSeniority Base\nHousing Allowance\nHousehold Goods\nMarriage Allowance\nChild Allowance\nOvertime\nNight Work\nFriday Work\nHoliday Work\nShift Allowance\nMission Allowance\nGiven Amount\nEid\nSeverance\nUnused Leave\nDifference of Earlier Months\nEmployee Insurance\nEmployer Insurance\nUnemployment Insurance\nSalary Tax\nRounding Brought Forward\nRounding Carried Forward",
    "reqd": 1,
    "in_list_view": 1,
    "columns": 2
@@ -76,12 +80,35 @@
    "in_list_view": 1,
    "columns": 1,
    "description": "Only for amounts per month."
+  },
+  {
+   "fieldname": "section_lists",
+   "fieldtype": "Section Break",
+   "label": "Lists"
+  },
+  {
+   "fieldname": "insurance_column",
+   "fieldtype": "Select",
+   "label": "Column in the Insurance List",
+   "options": "\nWage\nBenefits",
+   "description": "For an insurable item: part of the wage of the days, or of the benefits."
+  },
+  {
+   "fieldname": "column_lists",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_column",
+   "fieldtype": "Select",
+   "label": "Column in the Tax List",
+   "options": "\nContinuous Cash Pay\nContinuous Non-Cash Benefits\nOvertime\nOther Cash Pay\nOther Non-Cash Benefits\nEid\nLeave Paid Out\nSeverance",
+   "description": "For an earning. The official layout of the list is not known yet."
   }
  ],
  "index_web_pages_for_search": 0,
  "istable": 1,
  "links": [],
- "modified": "2026-12-08 13:00:00.000000",
+ "modified": "2026-12-13 18:30:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Policy Item",

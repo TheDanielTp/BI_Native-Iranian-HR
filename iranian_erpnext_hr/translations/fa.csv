@@ -1016,3 +1016,216 @@ Net Pay,خالص پرداختی
 Advance,مساعده,Payroll Payment
 Choose a posting.,ثبت حسابداری را انتخاب کنید.
 Cost by Site,هزینه به تفکیک محل خدمت
+{0} is insurable. A settlement cannot insure it yet.,{0} مشمول بیمه است. تسویه حساب هنوز نمی‌تواند آن را بیمه کند.
+The daily base for {0} is not known.,مبنای روزانه‌ی {0} معلوم نیست.
+More severance was paid on account ({0}) than is due ({1}).,سنوات علی‌الحساب پرداخت‌شده ({0}) بیش از سنوات قابل پرداخت ({1}) است.
+The leave balance is below zero. What was taken too much is recovered with a deduction.,مانده‌ی مرخصی کمتر از صفر است. مرخصی اضافه‌گرفته‌شده با کسر بازگردانده می‌شود.
+More Eid was paid for the year ({0}) than is due ({1}).,عیدی پرداخت‌شده‌ی سال ({0}) بیش از عیدی قابل پرداخت ({1}) است.
+The reason why work ended is not known.,علت پایان کار معلوم نیست.
+{0} is not a month of {1}.,{0} از ماه‌های {1} نیست.
+{0} is not posted yet. The lists are made from a posted month.,برای {0} هنوز سند صادر نشده است. لیست‌ها از ماهی ساخته می‌شوند که سندش صادر شده است.
+{0} has no {1}.,{0} فاقد {1} است.
+Nobody is insured in this workshop in {0}.,در {0} کسی در این کارگاه بیمه نشده است.
+No later calculation added anything to {0} that is not listed yet.,هیچ محاسبه‌ی بعدی چیزی به {0} اضافه نکرده که هنوز در لیست نیامده باشد.
+The policy {0} does not say in which column of the insurance list {1} goes.,سیاست {0} معین نکرده که {1} در کدام ستون لیست بیمه می‌آید.
+Only a submitted list that is not accepted yet can be accepted.,فقط لیستِ ثبت‌شده‌ای که هنوز پذیرفته نشده، پذیرفته می‌شود.
+Enter the tracking number.,شماره‌ی پیگیری را وارد کنید.
+An accepted list stays. A correction goes to a supplementary list.,لیست پذیرفته‌شده باقی می‌ماند. اصلاح در لیست مکمل می‌آید.
+Accepted: {0},پذیرفته شد: {0}
+{0} is already the main list. Later additions go to a supplementary list.,{0} لیست اصلی است. موارد بعدی در لیست مکمل می‌آیند.
+The insurance list of {0} is not accepted.,لیست بیمه‌ی {0} پذیرفته نشده است.
+The tax list {0} is not accepted.,لیست مالیات {0} پذیرفته نشده است.
+without a workshop ID,بدون شناسه‌ی کارگاه
+{0} was made from this posting. Cancel it first.,{0} از این ثبت حسابداری ساخته شده است. ابتدا آن را لغو کنید.
+Nobody has pay in {0} for this list.,در {0} کسی برای این لیست حقوق ندارد.
+The policy {0} does not say in which column of the tax list {1} goes.,سیاست {0} معین نکرده که {1} در کدام ستون لیست مالیات می‌آید.
+The Settlement Cannot Be Calculated,تسویه حساب محاسبه نمی‌شود
+{0} is not an employee of {1}.,{0} کارمند {1} نیست.
+{0} posts this settlement. Cancel it first.,{0} سند این تسویه حساب را صادر کرده است. ابتدا آن را لغو کنید.
+Row {0}: enter the amount.,ردیف {0}: مبلغ را وارد کنید.
+The List Is Not Complete,لیست کامل نیست
+{0} is not a contract row of {1}.,{0} ردیف پیمان {1} نیست.
+{0} is not a workshop of {1}.,{0} کارگاه {1} نیست.
+Only a submitted payment of wages or settlements has returns.,فقط پرداخت ثبت‌شده‌ی حقوق یا تسویه حساب برگشتی دارد.
+"A posting is of a Payroll Entry, an Employee Settlement or a Payroll Provision.",ثبت حسابداری مربوط به یک دوره‌ی حقوق، یک تسویه حساب یا یک ذخیره است.
+Settlement of {0}: {1},تسویه حساب {0}: {1}
+Provision for {0} on {1}: {2},ذخیره‌ی {0} در {1}: {2}
+{0} is not submitted.,{0} ثبت نشده است.
+{0} continues from this posting. Cancel it first.,{0} در ادامه‌ی این ثبت حسابداری است. ابتدا آن را لغو کنید.
+The Provision Is Not Complete,ذخیره کامل نیست
+{0} is on the same date or later.,{0} در همین تاریخ یا پس از آن است.
+{0} posts this provision. Cancel it first.,{0} سند این ذخیره را صادر کرده است. ابتدا آن را لغو کنید.
+{0} continues from this one. Cancel it first.,{0} در ادامه‌ی این مورد است. ابتدا آن را لغو کنید.
+Average Number,میانگین تعداد
+Cost Group,گروه هزینه
+Contract Kind,نوع قرارداد
+Base Wage per Person and Month,مزد مبنا برای هر نفر در ماه
+Overtime per Person and Month,اضافه‌کار برای هر نفر در ماه
+Other Cost per Person and Month,سایر هزینه‌ها برای هر نفر در ماه
+Labour Supply Cost,هزینه‌ی تأمین نیرو
+Part Time and Others,پاره‌وقت و سایر
+You may not see {0}.,اجازه‌ی دیدن {0} را ندارید.
+Choose {0}.,{0} را انتخاب کنید.
+Months with a Difference,ماه‌های دارای مغایرت
+Insurance in the Records,بیمه در سوابق محاسبه
+Insurance in the Lists,بیمه در لیست‌ها
+Insurance Difference,مغایرت بیمه
+Insurance Remitted,بیمه‌ی پرداخت‌شده
+Tax in the Records,مالیات در سوابق محاسبه
+Tax in the Lists,مالیات در لیست‌ها
+Tax Difference,مغایرت مالیات
+Tax Remitted,مالیات پرداخت‌شده
+Lists Accepted,لیست‌های پذیرفته‌شده
+{0} yearly settlements are ready to be checked.,{0} تسویه حساب سالانه آماده‌ی بررسی است.
+The wage parameter set {0} does not give the Eid days.,مجموعه‌ی پارامترهای دستمزد {0} روزهای عیدی را تعیین نکرده است.
+A monthly provision is made on the last day of a month.,ذخیره‌ی ماهانه در روز آخر ماه ساخته می‌شود.
+The leave balance is not known. Name the yearly leave type in the settings.,مانده‌ی مرخصی معلوم نیست. نوع مرخصی استحقاقی را در تنظیمات تعیین کنید.
+A yearly provision is made on the last day of the fiscal year.,ذخیره‌ی سالانه در روز آخر سال مالی ساخته می‌شود.
+The settings of {0} keep no provision for {1}.,در تنظیمات {0} برای {1} ذخیره‌ای گرفته نمی‌شود.
+Has left the company.,ترک کار کرده است.
+{0} days of service,{0} روز سابقه
+{0} months,{0} ماه
+{0} days of leave,{0} روز مرخصی
+The policy taxes differences in the month they belong to. A claim cannot be taxed that way yet.,سیاست، مابه‌التفاوت را در ماه مربوط مشمول مالیات می‌کند. مطالبه هنوز به این روش مشمول مالیات نمی‌شود.
+The settlement has no amount.,تسویه حساب هیچ مبلغی ندارد.
+{0} has no tax status on {1}.,{0} در {1} وضعیت مالیاتی ندارد.
+Each amount of a claim says the year it belongs to.,هر مبلغ مطالبه باید سال مربوط به خود را داشته باشد.
+There is no Payroll Month for {0} yet.,هنوز ماه حقوقی برای {0} وجود ندارد.
+{0} is {1}. Date the settlement in a month that is not filed.,{0} در وضعیت {1} است. تاریخ تسویه حساب را در ماهی بگذارید که لیست‌هایش ارسال نشده است.
+The tax list {0} of {1} is submitted. Date the settlement in a later month.,لیست مالیات {0} برای {1} ثبت شده است. تاریخ تسویه حساب را در ماه بعد بگذارید.
+Termination,پایان کار
+Claim for Past Years,مطالبه‌ی سال‌های گذشته
+Its month taxes the settlement with the slip.,ماه آن، تسویه حساب را همراه فیش حقوق مشمول مالیات می‌کند.
+Why Work Ended,علت پایان کار
+Resignation,استعفا
+Dismissal (Art. 27),اخراج (ماده‌ی ۲۷)
+Retirement,بازنشستگی
+Unjustified Dismissal (Art. 165),اخراج غیرموجه (ماده‌ی ۱۶۵)
+Site,محل کار,Employee Settlement
+Where the cost belongs. The person's last site when empty.,هزینه به کجا تعلق دارد. اگر خالی باشد، آخرین محل کار شخص.
+Service,سابقه‌ی خدمت,Employee Settlement
+Counted from the contracts and the earlier settlements. The days without pay are those of the calculation records; add those from before the system.,از قراردادها و تسویه حساب‌های قبلی شمرده می‌شود. روزهای بدون حقوق از سوابق محاسبه است؛ روزهای پیش از سامانه را اضافه کنید.
+Counted From,شمارش از
+Counted To,شمارش تا
+Days without Pay before the System,روزهای بدون حقوق پیش از سامانه
+Days without Pay,روزهای بدون حقوق
+Days of Service,روزهای خدمت
+Months of Service,ماه‌های خدمت
+Severance Paid on Account,سنوات علی‌الحساب پرداخت‌شده
+Leave and Eid,مرخصی و عیدی
+Leave Balance in Days,مانده‌ی مرخصی (روز)
+"On the date. Proposed from the yearly leave type of the settings, if there is one.",در تاریخ تسویه. اگر نوع مرخصی استحقاقی در تنظیمات باشد، از آن پیشنهاد می‌شود.
+Months of the Year for Eid,ماه‌های سال برای عیدی
+Eid Already Paid This Year,عیدی پرداخت‌شده‌ی امسال
+Eid Taken from the Provision,عیدیِ برداشته‌شده از ذخیره
+Severance Taken from the Provision,سنواتِ برداشته‌شده از ذخیره
+Leave Taken from the Provision,مرخصیِ برداشته‌شده از ذخیره
+Eid Provision Used,ذخیره‌ی عیدیِ استفاده‌شده
+Severance Provision Used,ذخیره‌ی سنواتِ استفاده‌شده
+Leave Provision Used,ذخیره‌ی مرخصیِ استفاده‌شده
+"Calculate fills the calculated rows again. Rows you add stay: a claim, or what the agreement adds.",«محاسبه» ردیف‌های محاسبه‌شده را دوباره پر می‌کند. ردیف‌هایی که اضافه می‌کنید می‌مانند: مطالبه، یا آنچه توافق اضافه می‌کند.
+"Tax, and the open balances of loans and advances at a termination.",مالیات، و مانده‌ی باز وام‌ها و مساعده‌ها در پایان کار.
+Agreement or Decision,توافق یا رأی
+"The parties, or the dispute body.",طرفین، یا مرجع حل اختلاف.
+Employee Settlement Line,ردیف تسویه حساب کارمند
+Year It Belongs To,سال مربوط
+For a claim of a past year.,برای مطالبه‌ی سال گذشته.
+How It Was Worked Out,نحوه‌ی محاسبه
+Insurance List,لیست بیمه
+Contract Row,ردیف پیمان
+Empty for the people on sites without a contract row.,برای کسانی که در محل‌های بدون ردیف پیمان کار می‌کنند خالی است.
+A supplementary list adds what later calculations added to the month.,لیست مکمل آنچه را محاسبات بعدی به ماه اضافه کرده‌اند می‌افزاید.
+Supplementary,مکمل
+List Number,شماره‌ی لیست
+"0 for the main list, then 1, 2 and so on.",۰ برای لیست اصلی، سپس ۱، ۲ و به همین ترتیب.
+Unemployment,بیمه‌ی بیکاری
+Relief of the Employer Share,معافیت سهم کارفرما
+Insured Base,مبنای بیمه
+Total Pay,جمع حقوق و مزایا
+"Taken from the calculation records when the list is saved. The list keeps them as they were, also if a record is later corrected.",هنگام ذخیره‌ی لیست از سوابق محاسبه گرفته می‌شود. لیست آن‌ها را همان‌طور نگه می‌دارد، حتی اگر سابقه‌ای بعداً اصلاح شود.
+Acceptance,پذیرش
+Uploading is done by a person on the official site. The system sends nothing.,ارسال را شخص در سامانه‌ی رسمی انجام می‌دهد. این سامانه چیزی ارسال نمی‌کند.
+Accepted On,تاریخ پذیرش
+Tracking Number,شماره‌ی پیگیری
+Recorded By,درج‌کننده
+Built On,زمان ساخت
+Insurance List Row,ردیف لیست بیمه
+Certificate Number,شماره‌ی شناسنامه
+Sex,جنسیت
+Job Code,کد شغل
+Start in the Month,شروع در ماه
+End of Work,پایان کار
+Daily Wage,دستمزد روزانه
+Monthly Wage,دستمزد ماهانه
+The insurable pay within the floor and the ceiling.,حقوق مشمول بیمه بین حداقل و سقف.
+Insurable and not insurable.,مشمول و غیرمشمول بیمه.
+Calculation Records,سوابق محاسبه
+Settlement and Provisions,تسویه حساب و ذخیره‌ها
+Yearly Leave Type,نوع مرخصی استحقاقی
+The settlement proposes the balance of this leave type. Without it the balance is entered.,تسویه حساب مانده‌ی این نوع مرخصی را پیشنهاد می‌کند. بدون آن مانده وارد می‌شود.
+Provision for Eid,ذخیره‌ی عیدی
+Provision for Severance,ذخیره‌ی سنوات
+Provision for Unused Leave,ذخیره‌ی مرخصی استفاده‌نشده
+Labour Supply Accounts,حساب‌های تأمین نیرو
+Accounts whose movement is the cost of supplied workers in the group report.,حساب‌هایی که گردش آن‌ها در گزارش گروه، هزینه‌ی نیروی تأمینی است.
+Payroll Labour Supply Account,حساب تأمین نیروی حقوق و دستمزد
+Eid: Days of the Base,عیدی: روزهای مبنا
+Law of 6 Esfand 1370.,قانون ۶ اسفند ۱۳۷۰.
+Eid: At Most Days of the Minimum Wage,عیدی: حداکثر روزهای حداقل دستمزد
+Settlement,تسویه حساب
+Decisions D4 and D8: a labour-law specialist answers them. They are used by settlements and provisions.,تصمیم‌های D4 و D8: کارشناس قانون کار پاسخ می‌دهد. در تسویه حساب و ذخیره‌ها به کار می‌روند.
+Base of Severance,مبنای سنوات
+Yearly Payment of Severance,پرداخت سالانه‌ی سنوات
+Final: a later termination counts the service from the last yearly payment. On account: it counts the whole service and subtracts what was paid.,قطعی: پایان کار بعدی سابقه را از آخرین پرداخت سالانه می‌شمارد. علی‌الحساب: کل سابقه را می‌شمارد و پرداخت‌شده را کم می‌کند.
+Not Paid Yearly,سالانه پرداخت نمی‌شود
+Service Counted By,شمارش سابقه بر اساس
+Days ÷ 365,روز ÷ ۳۶۵
+Months ÷ 12,ماه ÷ ۱۲
+Severance on Resignation,سنوات در استعفا
+Days Below,روزهای زیر
+Days a Year on Resignation,روز در سال در استعفا
+Severance on Death,سنوات در فوت
+Days a Year on Death,روز در سال در فوت
+Base of Eid,مبنای عیدی
+Base of Unused Leave,مبنای مرخصی استفاده‌نشده
+Yearly Leave above the 9 Days Carried,مرخصی سالانه‌ی بیش از ۹ روز ذخیره‌شده
+Lapses,می‌سوزد
+Eid,عیدی
+Severance,سنوات
+Unused Leave,مرخصی استفاده‌نشده
+Column in the Insurance List,ستون در لیست بیمه
+"For an insurable item: part of the wage of the days, or of the benefits.",برای قلم مشمول بیمه: جزو دستمزد روزانه یا جزو مزایا.
+Column in the Tax List,ستون در لیست مالیات
+For an earning. The official layout of the list is not known yet.,برای درآمد. قالب رسمی لیست هنوز معلوم نیست.
+Continuous Cash Pay,حقوق و مزایای مستمر نقدی
+Continuous Non-Cash Benefits,مزایای مستمر غیرنقدی
+Other Cash Pay,سایر پرداخت‌های نقدی
+Other Non-Cash Benefits,سایر مزایای غیرنقدی
+Leave Paid Out,بازخرید مرخصی
+Payroll Provision,ذخیره‌ی حقوق و دستمزد
+"The last day of a month, or of the fiscal year, as the settings say.",روز آخر ماه یا سال مالی، به حکم تنظیمات.
+Liability on the Date,بدهی در تاریخ
+Provided Before,ذخیره‌ی قبلی
+To Provide,ذخیره‌ی لازم
+"The whole liability of each person on the date, with the same rules as a settlement, less what is provided. A raise or a correction corrects the provision by itself.",کل بدهی به هر نفر در تاریخ، با همان قواعد تسویه حساب، منهای ذخیره‌ی موجود. افزایش حقوق یا اصلاح، ذخیره را خودبه‌خود اصلاح می‌کند.
+Payroll Provision Row,ردیف ذخیره‌ی حقوق و دستمزد
+Salary Tax List,لیست مالیات حقوق
+From the insurance workshop of the person's site. Empty for sites without one.,از کارگاه بیمه‌ی محل کار شخص. برای محل‌های بدون کارگاه خالی است.
+Deducted from Taxable Pay,کسر از درآمد مشمول
+Salary Tax List Row,ردیف لیست مالیات حقوق
+Exempt Items,اقلام معاف
+Approved Allowances,فوق‌العاده‌های مصوب
+Eid Exemption,معافیت عیدی
+Non-Cash Exemption,معافیت غیرنقدی
+"The employee's insurance and premiums, as the policy says.",حق بیمه‌ی سهم کارمند و حق بیمه‌های دیگر، به حکم سیاست.
+Calculated on {0}.,محاسبه در {0}.
+Record the Acceptance,درج پذیرش
+Build Again,ساخت دوباره
+Calculate Again,محاسبه‌ی دوباره
+By Education,به تفکیک تحصیلات
+Payroll is not live for {0} yet: there is nothing to file.,حقوق و دستمزد {0} هنوز به‌صورت واقعی اجرا نمی‌شود: چیزی برای ارسال نیست.
+Daily Base,مبنای روزانه
+Years of Service,سال‌های خدمت
+Paid on Account,پرداخت علی‌الحساب
+Eid of a Full Year,عیدی یک سال کامل
+Already Paid,پرداخت‌شده

@@ -54,3 +54,27 @@ def _complete(payroll_entry):
 		"Salary Slip", filters={"payroll_entry": payroll_entry.name, "docstatus": 1}, pluck="employee"
 	)
 	return bool(submitted) and {row.employee for row in payroll_entry.employees} <= set(submitted)
+
+
+def for_document(doc, source_field, posting_date, totals):
+	"""The draft posting of a settlement or a provision, made when it is submitted."""
+	name = frappe.db.get_value("Payroll Posting", {source_field: doc.name, "docstatus": ("<", 2)})
+	posting = frappe.get_doc("Payroll Posting", name) if name else frappe.new_doc("Payroll Posting")
+	if posting.docstatus == 1:
+		return posting.name
+	posting.update(
+		{
+			"company": doc.company,
+			"payroll_month": doc.payroll_month,
+			source_field: doc.name,
+			"posting_date": posting_date,
+			**totals,
+		}
+	)
+	posting.save(ignore_permissions=True)
+	return posting.name
+
+
+def delete_for(source_field, name):
+	for draft in frappe.get_all("Payroll Posting", {source_field: name, "docstatus": 0}, pluck="name"):
+		frappe.delete_doc("Payroll Posting", draft, ignore_permissions=True)

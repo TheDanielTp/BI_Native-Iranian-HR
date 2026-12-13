@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import frappe
 from frappe.tests import IntegrationTestCase
-from rahparvaz.tests.fixtures import ledger_account, make_company, make_jalali_year
+from rahparvaz.tests.fixtures import ledger_account, make_company
 
 from iranian_erpnext_hr.engine.result import DEDUCTION, EARNING, EMPLOYER, Line, Result
 from iranian_erpnext_hr.payroll import calculation, run
@@ -445,6 +445,8 @@ PARAMETERS = {
 		"goods": 22_000_000,
 		"marriage": 5_000_000,
 		"seniority_per_day": 166_667,
+		"eid_days": 60,
+		"eid_cap_days": 90,
 	},
 	"Social Security": {
 		"employee_rate": 7,
@@ -505,8 +507,28 @@ ANSWERS = {
 	"part_time_marriage": "Not Used",
 	"part_time_child": "Not Used",
 	"part_time_insurance_floor": "Not Used",
+	"severance_base": "Fixed Wage",
+	"yearly_severance": "On Account",
+	"service_by": "Days ÷ 365",
+	"resignation_severance": "Days Below",
+	"resignation_days": 30,
+	"death_severance": "Not Used",
+	"eid_base": "Fixed Wage",
+	"leave_pay_base": "Fixed Wage",
+	"leave_above_limit": "Is Paid",
 	"decided_by": "Test",
 	"basis": "Test",
+}
+
+
+LIST_COLUMNS = {
+	"Base Wage": "Continuous Cash Pay",
+	"Seniority Base": "Continuous Cash Pay",
+	"Housing Allowance": "Continuous Cash Pay",
+	"Household Goods": "Continuous Cash Pay",
+	"Marriage Allowance": "Continuous Cash Pay",
+	"Child Allowance": "Continuous Cash Pay",
+	"Overtime": "Overtime",
 }
 
 
@@ -526,6 +548,9 @@ def make_policy(company, effective_from, submit=True, **values):
 	for row in doc.items:
 		row.insurance = row.insurance or "Not Insurable"
 		row.tax = row.tax or "Taxable"
+		# made-up columns of the lists; a company chooses its own
+		row.insurance_column = row.insurance_column or ("Wage" if row.in_fixed_wage else "Benefits")
+		row.tax_column = row.tax_column or LIST_COLUMNS.get(row.rule, "Other Cash Pay")
 	doc.save()
 	if submit:
 		doc.submit()

@@ -21,7 +21,14 @@
   "default_account_set",
   "voucher_detail",
   "column_accounting",
-  "advance_type"
+  "advance_type",
+  "section_settlement",
+  "yearly_leave_type",
+  "column_provisions",
+  "eid_provision",
+  "severance_provision",
+  "leave_provision",
+  "labour_supply_accounts"
  ],
  "fields": [
   {
@@ -124,11 +131,55 @@
    "label": "Deduction Type for Advances",
    "options": "Payroll Deduction Type",
    "description": "Advances and on-account payments are deducted with it."
+  },
+  {
+   "fieldname": "section_settlement",
+   "fieldtype": "Section Break",
+   "label": "Settlement and Provisions"
+  },
+  {
+   "fieldname": "yearly_leave_type",
+   "fieldtype": "Link",
+   "label": "Yearly Leave Type",
+   "options": "Leave Type",
+   "description": "The settlement proposes the balance of this leave type. Without it the balance is entered."
+  },
+  {
+   "fieldname": "column_provisions",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eid_provision",
+   "fieldtype": "Select",
+   "label": "Provision for Eid",
+   "options": "Monthly\nYearly\nOff",
+   "default": "Off"
+  },
+  {
+   "fieldname": "severance_provision",
+   "fieldtype": "Select",
+   "label": "Provision for Severance",
+   "options": "Monthly\nYearly\nOff",
+   "default": "Off"
+  },
+  {
+   "fieldname": "leave_provision",
+   "fieldtype": "Select",
+   "label": "Provision for Unused Leave",
+   "options": "Monthly\nYearly\nOff",
+   "default": "Off"
+  },
+  {
+   "fieldname": "labour_supply_accounts",
+   "fieldtype": "Table MultiSelect",
+   "label": "Labour Supply Accounts",
+   "options": "Payroll Labour Supply Account",
+   "description": "Accounts whose movement is the cost of supplied workers in the group report."
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-13 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Company Settings",

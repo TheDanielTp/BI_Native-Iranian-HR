@@ -67,10 +67,10 @@ def earn(snapshot, items):
 	parts = []
 	for segment in snapshot.segments:
 		parts += SegmentPay(snapshot, items, segment).parts()
-	last = snapshot.segments[-1].insurance_status == m.INSURED
+	last = bool(snapshot.segments) and snapshot.segments[-1].insurance_status == m.INSURED
 	for given in snapshot.given:
 		pay_item = items.named(given.item)
-		if pay_item.rule != m.GIVEN:
+		if pay_item.rule not in (m.GIVEN, *m.SETTLEMENT_RULES):
 			raise CalculationError("The amount of {0} is calculated, not given.", given.item)
 		parts.append(
 			Earned(

@@ -1,0 +1,485 @@
+{
+ "actions": [],
+ "autoname": "SETTLEMENT-.#####",
+ "creation": "2026-12-13 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "purpose",
+  "column_head",
+  "settlement_date",
+  "payroll_month",
+  "reason",
+  "site",
+  "section_service",
+  "service_from",
+  "service_to",
+  "unpaid_days_before",
+  "column_service",
+  "unpaid_days",
+  "service_days",
+  "service_months",
+  "severance_paid",
+  "section_leave_eid",
+  "leave_days",
+  "column_eid",
+  "eid_months",
+  "eid_paid",
+  "eid_provision_used",
+  "severance_provision_used",
+  "leave_provision_used",
+  "eid_provision",
+  "severance_provision",
+  "leave_provision",
+  "section_lines",
+  "lines",
+  "section_totals",
+  "total_earnings",
+  "total_tax",
+  "column_totals",
+  "total_deductions",
+  "net_pay",
+  "notes",
+  "section_problems",
+  "problems",
+  "section_agreement",
+  "agreement_number",
+  "agreement_date",
+  "column_agreement",
+  "decided_by_body",
+  "agreement_file",
+  "section_end",
+  "record",
+  "calculated_on",
+  "column_end",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 2,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "\nTermination\nYearly\nClaim for Past Years",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "settlement_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Its month taxes the settlement with the slip."
+  },
+  {
+   "fieldname": "payroll_month",
+   "fieldtype": "Link",
+   "label": "Payroll Month",
+   "options": "Payroll Month",
+   "search_index": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "Why Work Ended",
+   "options": "\nContract End\nResignation\nDismissal (Art. 27)\nRetirement\nDisability\nDeath\nUnjustified Dismissal (Art. 165)",
+   "depends_on": "eval:doc.purpose=='Termination'",
+   "mandatory_depends_on": "eval:doc.purpose=='Termination'"
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Site",
+   "options": "Payroll Site",
+   "description": "Where the cost belongs. The person's last site when empty."
+  },
+  {
+   "fieldname": "section_service",
+   "fieldtype": "Section Break",
+   "label": "Service",
+   "depends_on": "eval:doc.purpose!='Claim for Past Years'",
+   "description": "Counted from the contracts and the earlier settlements. The days without pay are those of the calculation records; add those from before the system."
+  },
+  {
+   "fieldname": "service_from",
+   "fieldtype": "Date",
+   "label": "Counted From",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "service_to",
+   "fieldtype": "Date",
+   "label": "Counted To",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "unpaid_days_before",
+   "fieldtype": "Int",
+   "label": "Days without Pay before the System"
+  },
+  {
+   "fieldname": "column_service",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unpaid_days",
+   "fieldtype": "Int",
+   "label": "Days without Pay",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "service_days",
+   "fieldtype": "Int",
+   "label": "Days of Service",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "service_months",
+   "fieldtype": "Float",
+   "label": "Months of Service",
+   "precision": "4",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "severance_paid",
+   "fieldtype": "Currency",
+   "label": "Severance Paid on Account",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_leave_eid",
+   "fieldtype": "Section Break",
+   "label": "Leave and Eid",
+   "depends_on": "eval:doc.purpose!='Claim for Past Years'"
+  },
+  {
+   "fieldname": "leave_days",
+   "fieldtype": "Float",
+   "label": "Leave Balance in Days",
+   "precision": "2",
+   "description": "On the date. Proposed from the yearly leave type of the settings, if there is one."
+  },
+  {
+   "fieldname": "column_eid",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "eid_months",
+   "fieldtype": "Float",
+   "label": "Months of the Year for Eid",
+   "precision": "4",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "eid_paid",
+   "fieldtype": "Currency",
+   "label": "Eid Already Paid This Year",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "eid_provision_used",
+   "fieldtype": "Currency",
+   "label": "Eid Taken from the Provision",
+   "precision": "0",
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.eid_provision_used",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "severance_provision_used",
+   "fieldtype": "Currency",
+   "label": "Severance Taken from the Provision",
+   "precision": "0",
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.severance_provision_used",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "leave_provision_used",
+   "fieldtype": "Currency",
+   "label": "Leave Taken from the Provision",
+   "precision": "0",
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.leave_provision_used",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "eid_provision",
+   "fieldtype": "Link",
+   "label": "Eid Provision Used",
+   "options": "Payroll Provision",
+   "allow_on_submit": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "severance_provision",
+   "fieldtype": "Link",
+   "label": "Severance Provision Used",
+   "options": "Payroll Provision",
+   "allow_on_submit": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "leave_provision",
+   "fieldtype": "Link",
+   "label": "Leave Provision Used",
+   "options": "Payroll Provision",
+   "allow_on_submit": 1,
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_lines",
+   "fieldtype": "Section Break",
+   "label": "Amounts",
+   "description": "Calculate fills the calculated rows again. Rows you add stay: a claim, or what the agreement adds."
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "label": "Amounts",
+   "options": "Employee Settlement Line"
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "total_earnings",
+   "fieldtype": "Currency",
+   "label": "Earnings",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_tax",
+   "fieldtype": "Currency",
+   "label": "Tax",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_deductions",
+   "fieldtype": "Currency",
+   "label": "Deductions",
+   "precision": "0",
+   "description": "Tax, and the open balances of loans and advances at a termination.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "net_pay",
+   "fieldtype": "Currency",
+   "label": "Net Pay",
+   "precision": "0",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_problems",
+   "fieldtype": "Section Break",
+   "label": "Problems",
+   "depends_on": "eval:doc.problems && doc.problems.length"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Table",
+   "label": "Problems",
+   "options": "Payroll Month Problem",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_agreement",
+   "fieldtype": "Section Break",
+   "label": "Agreement or Decision",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "agreement_number",
+   "fieldtype": "Data",
+   "label": "Number"
+  },
+  {
+   "fieldname": "agreement_date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "column_agreement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "decided_by_body",
+   "fieldtype": "Data",
+   "label": "Decided By",
+   "description": "The parties, or the dispute body."
+  },
+  {
+   "fieldname": "agreement_file",
+   "fieldtype": "Attach",
+   "label": "Document"
+  },
+  {
+   "fieldname": "section_end",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "record",
+   "fieldtype": "Link",
+   "label": "Calculation Record",
+   "options": "Payroll Calculation Record",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "calculated_on",
+   "fieldtype": "Datetime",
+   "label": "Calculated On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_end",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Employee Settlement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-13 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Employee Settlement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee,employee_name",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

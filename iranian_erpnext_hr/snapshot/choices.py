@@ -2,8 +2,9 @@
 
 from fractions import Fraction
 
+from iranian_erpnext_hr.engine import law, rounding
 from iranian_erpnext_hr.engine import model as m
-from iranian_erpnext_hr.engine import rounding
+from iranian_erpnext_hr.engine import settlement as s
 
 NOT_USED = "Not Used"
 WITH_PREMIUM = "With the Premium Below"
@@ -45,8 +46,32 @@ SWITCHES = {
 }
 # the other questions of the form
 PART_TIME_ALLOWANCES = {f"part_time_{rule}": rule for rule in m.ALLOWANCES}
+# what settlements and provisions need (D4, D8)
+DAYS_BELOW = "Days Below"
+SETTLEMENT = {
+	"severance_base": BASES,
+	"yearly_severance": {"Not Paid Yearly": s.NOT_YEARLY, "Final": s.FINAL, "On Account": s.ON_ACCOUNT},
+	"service_by": {"Days ÷ 365": s.BY_DAYS, "Months ÷ 12": s.BY_MONTHS, NOT_USED: None},
+	"resignation_severance": {DAYS_BELOW: True, NOT_USED: None},
+	"death_severance": {DAYS_BELOW: True, NOT_USED: None},
+	"eid_base": BASES,
+	"leave_pay_base": BASES,
+	"leave_above_limit": {"Lapses": s.LAPSES, "Is Paid": s.IS_PAID, NOT_USED: None},
+}
+PURPOSES = {"Termination": s.TERMINATION, "Yearly": s.YEARLY}
+REASONS = {
+	"Contract End": law.CONTRACT_END,
+	"Resignation": law.RESIGNATION,
+	"Dismissal (Art. 27)": law.DISMISSAL,
+	"Retirement": law.RETIREMENT,
+	"Disability": law.DISABILITY,
+	"Death": law.DEATH,
+	"Unjustified Dismissal (Art. 165)": law.UNJUSTIFIED_DISMISSAL,
+}
+SETTLEMENT_KINDS = {"Eid": s.EID_KIND, "Severance": s.SEVERANCE_KIND, "Unused Leave": s.LEAVE_KIND}
 QUESTIONS = {
 	**SWITCHES,
+	**SETTLEMENT,
 	**dict.fromkeys(PART_TIME_ALLOWANCES, PART_TIME),
 	"holiday_work": {WITH_PREMIUM: True, NOT_USED: None},
 }
@@ -65,6 +90,9 @@ RULES = {
 	"Shift Allowance": m.SHIFT,
 	"Mission Allowance": m.MISSION,
 	"Given Amount": m.GIVEN,
+	"Eid": m.EID,
+	"Severance": m.SEVERANCE,
+	"Unused Leave": m.LEAVE_PAY,
 	"Difference of Earlier Months": m.DIFFERENCE,
 	"Employee Insurance": m.INSURANCE_EMPLOYEE,
 	"Employer Insurance": m.INSURANCE_EMPLOYER,

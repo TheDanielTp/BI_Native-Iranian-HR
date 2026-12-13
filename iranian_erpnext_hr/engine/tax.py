@@ -115,6 +115,8 @@ def _taxed_here(snapshot, month):
 
 
 def _months(snapshot):
+	if not snapshot.segments and snapshot.same_month.months is not None:
+		return snapshot.same_month.months  # a settlement after the slip of its month
 	employed = sum(segment.days for segment in snapshot.segments)
 	if snapshot.policy.part_month_exemption == m.BY_DAYS and 0 < employed < snapshot.days:
 		return Fraction(employed, snapshot.days)

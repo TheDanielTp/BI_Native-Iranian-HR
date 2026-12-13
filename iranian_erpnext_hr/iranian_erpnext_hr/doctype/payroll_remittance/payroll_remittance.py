@@ -10,6 +10,7 @@ from frappe import _
 from frappe.model.document import Document
 
 from iranian_erpnext_hr.engine import model as m
+from iranian_erpnext_hr.filing import state
 from iranian_erpnext_hr.posting import accounts as a
 from iranian_erpnext_hr.posting import month as posting
 from iranian_erpnext_hr.posting import owed as o
@@ -51,7 +52,7 @@ class PayrollRemittance(Document):
 		resolver = a.Accounts(self.company)
 		done = self.remitted()
 		rows = []
-		for record in posting.records(self.payroll_month):
+		for record in posting.records(self.payroll_month, posted_settlements=True):
 			for line in record.lines:
 				if not self.wanted(line, resolver):
 					continue
@@ -151,5 +152,9 @@ class PayrollRemittance(Document):
 			return a.PLAN_DEDUCTION if row.employee_share else a.PLAN_EMPLOYER
 		return m.INSURANCE_EMPLOYEE if row.employee_share else m.INSURANCE_EMPLOYER
 
+	def on_submit(self):
+		state.refresh_paid(self.payroll_month)
+
 	def on_cancel(self):
 		v.cancel([row.journal_entry for row in self.vouchers])
+		state.refresh_paid(self.payroll_month)

@@ -1,0 +1,219 @@
+{
+ "actions": [],
+ "autoname": "PROVISION-.#####",
+ "creation": "2026-12-13 19:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "kind",
+  "column_head",
+  "provision_date",
+  "payroll_month",
+  "section_totals",
+  "number_of_people",
+  "total_liability",
+  "column_totals",
+  "total_provided",
+  "total_difference",
+  "section_problems",
+  "problems",
+  "section_rows",
+  "rows",
+  "section_end",
+  "calculated_on",
+  "column_end",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "\nEid\nSeverance\nUnused Leave",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "provision_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "The last day of a month, or of the fiscal year, as the settings say."
+  },
+  {
+   "fieldname": "payroll_month",
+   "fieldtype": "Link",
+   "label": "Payroll Month",
+   "options": "Payroll Month",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "number_of_people",
+   "fieldtype": "Int",
+   "label": "People",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_liability",
+   "fieldtype": "Currency",
+   "label": "Liability on the Date",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_provided",
+   "fieldtype": "Currency",
+   "label": "Provided Before",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_difference",
+   "fieldtype": "Currency",
+   "label": "To Provide",
+   "precision": "0",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_problems",
+   "fieldtype": "Section Break",
+   "label": "Problems",
+   "depends_on": "eval:doc.problems && doc.problems.length"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Table",
+   "label": "Problems",
+   "options": "Payroll Month Problem",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_rows",
+   "fieldtype": "Section Break",
+   "label": "People",
+   "depends_on": "eval:doc.rows && doc.rows.length",
+   "description": "The whole liability of each person on the date, with the same rules as a settlement, less what is provided. A raise or a correction corrects the provision by itself."
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "People",
+   "options": "Payroll Provision Row",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_end",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "calculated_on",
+   "fieldtype": "Datetime",
+   "label": "Calculated On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_end",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Payroll Provision",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-13 19:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Provision",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "kind,provision_date",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "kind",
+ "track_changes": 1
+}

@@ -17,7 +17,7 @@ frappe.ui.form.on("Payroll Payment", {
 				})
 			);
 		}
-		if (frm.doc.docstatus === 1 && frm.doc.kind === "Wages" && frm.perm[0].submit) {
+		if (frm.doc.docstatus === 1 && ["Wages", "Settlement"].includes(frm.doc.kind) && frm.perm[0].submit) {
 			frm.add_custom_button(__("Returned Transfers"), () => returned(frm));
 		}
 		const changed = (frm.doc.rows || []).filter((row) => row.sheba_changed).length;

@@ -17,7 +17,8 @@ from iranian_erpnext_hr.posting import accounts as a
 from iranian_erpnext_hr.posting import owed as o
 from iranian_erpnext_hr.posting import vouchers as v
 
-WAGES, ADVANCE, ON_ACCOUNT = "Wages", "Advance", "On Account"
+WAGES, ADVANCE, ON_ACCOUNT, SETTLEMENT = "Wages", "Advance", "On Account", "Settlement"
+OWED = (WAGES, SETTLEMENT)  # paid from what a posting made owed
 ALL, PERCENT, EACH, LIMIT, BY_HAND = (
 	"All Owed",
 	"A Percentage",
@@ -35,11 +36,18 @@ class PayrollPayment(Document):
 		"""Rows for everybody: what is owed for wages, everybody employed in the month for an advance."""
 		self.check_permission("write")
 		month = frappe.get_doc(locks.MONTH, self.payroll_month)
+		settlements = {}
 		if self.kind == WAGES:
 			found = o.owed(self.company, self.payroll_month, leave_out=self.name)
 			people = [
 				(employee, row.owed) for (employee, _month), row in sorted(found.items()) if row.owed > 0
 			]
+		elif self.kind == SETTLEMENT:
+			found = o.settlements_owed(self.company, self.payroll_month, leave_out=self.name)
+			people = [
+				(employee, row.owed) for (employee, _name), row in sorted(found.items()) if row.owed > 0
+			]
+			settlements = {employee: name for (employee, name), row in found.items() if row.owed > 0}
 		else:
 			people = [
 				(employee, None) for employee in sorted(terms.people_of_month(self.company, month.jalali))
@@ -55,6 +63,7 @@ class PayrollPayment(Document):
 						"payroll_month": self.payroll_month,
 						"owed": owed,
 						"amount": amount,
+						"employee_settlement": settlements.get(employee),
 					},
 				)
 		self.save()
@@ -78,10 +87,19 @@ class PayrollPayment(Document):
 			self.recovery_months = 1
 		self.recovery_months = max(int(self.recovery_months or 1), 1)
 		seen = set()
-		owed = o.owed(self.company, leave_out=self.name) if self.kind == WAGES else {}
+		owed = {}
+		if self.kind == WAGES:
+			owed = o.owed(self.company, leave_out=self.name)
+		elif self.kind == SETTLEMENT:
+			owed = o.settlements_owed(self.company, leave_out=self.name)
 		for row in self.rows:
 			row.payroll_month = row.payroll_month or self.payroll_month
-			key = (row.employee, row.payroll_month)
+			if self.kind == SETTLEMENT and not row.employee_settlement:
+				row.employee_settlement = frappe.db.get_value(
+					"Employee Settlement",
+					{"employee": row.employee, "docstatus": 1, "payroll_month": row.payroll_month},
+				)
+			key = (row.employee, row.employee_settlement if self.kind == SETTLEMENT else row.payroll_month)
 			if key in seen:
 				frappe.throw(
 					_("Row {0}: {1} is listed twice for {2}.").format(
@@ -94,7 +112,7 @@ class PayrollPayment(Document):
 				frappe.throw(
 					_("Row {0}: the amount must be a whole number of rials above zero.").format(row.idx)
 				)
-			if self.kind == WAGES:
+			if self.kind in OWED:
 				row.owed = owed[key].owed if key in owed else 0
 				if row.amount > row.owed:
 					frappe.throw(
@@ -109,7 +127,7 @@ class PayrollPayment(Document):
 			self.mark_sheba(row)
 		self.total = sum(row.amount for row in self.rows)
 		self.number_of_people = len({row.employee for row in self.rows})
-		if self.kind != WAGES:
+		if self.kind not in OWED:
 			locks.check_open(self.payroll_month, _(self.kind))
 
 	def check_account(self):
@@ -160,7 +178,7 @@ class PayrollPayment(Document):
 				for name, rows in zip(names, vouchers, strict=True)
 			],
 		)
-		if self.kind != WAGES:
+		if self.kind not in OWED:
 			self.make_plans()
 
 	def remark(self):
@@ -170,11 +188,16 @@ class PayrollPayment(Document):
 		"""([voucher rows], problems): the owed or advanced side for each person, the bank for the whole voucher."""
 		resolver = a.Accounts(self.company)
 		tafsili = v.Tafsili(self.company)
-		sites = o.net_pay(self.company) if self.kind == WAGES else {}
+		sites = {}
+		if self.kind == WAGES:
+			sites = o.net_pay(self.company)
+		elif self.kind == SETTLEMENT:
+			sites = o.settlements_owed(self.company)
 		people = []
 		for row in rows or self.rows:
-			site = sites[(row.employee, row.payroll_month)].site if self.kind == WAGES else self.site_of(row)
-			if self.kind == WAGES:
+			key = (row.employee, row.employee_settlement if self.kind == SETTLEMENT else row.payroll_month)
+			site = sites[key].site if self.kind in OWED else self.site_of(row)
+			if self.kind in OWED:
 				target = resolver.wages(site, row.employee)
 			else:
 				target = resolver.find(site, a.CREDIT, a.ADVANCES)
@@ -257,8 +280,8 @@ class PayrollPayment(Document):
 	def return_rows(self, rows: list):
 		"""Transfers that came back: they are owed again."""
 		self.check_permission("submit")
-		if self.docstatus != 1 or self.kind != WAGES:
-			frappe.throw(_("Only a submitted payment of wages has returns."))
+		if self.docstatus != 1 or self.kind not in OWED:
+			frappe.throw(_("Only a submitted payment of wages or settlements has returns."))
 		returned = [row for row in self.rows if row.name in rows and not row.returned]
 		if not returned:
 			return

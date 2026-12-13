@@ -47,6 +47,12 @@ class PayrollPolicy(Document):
 			required.add("allowances_exempt_from")
 		if self.holiday_work == choices.WITH_PREMIUM:
 			required.add("holiday_premium_basis")
+		for switch, days in (
+			("resignation_severance", "resignation_days"),
+			("death_severance", "death_days"),
+		):
+			if self.get(switch) == choices.DAYS_BELOW:
+				required.add(days)
 		missing = []
 		for field in self.meta.fields:  # in the order of the form
 			if field.fieldname in required and not self.get(field.fieldname):

@@ -13,9 +13,10 @@ from iranian_erpnext_hr.snapshot import messages
 
 
 def keep(calculation, source, status=DRAFT):
-	"""``source`` is ``{"salary_slip": name}`` or ``{"recalculation": name}``."""
+	"""``source`` is ``{"salary_slip": name}``, ``{"settlement": name}`` or ``{"recalculation": name}``."""
 	snapshot, result = calculation.snapshot, calculation.result
-	name = source.get("salary_slip") and frappe.db.get_value(RECORD, {**source, "status": DRAFT})
+	draft = source.get("salary_slip") or source.get("settlement")
+	name = draft and frappe.db.get_value(RECORD, {**source, "status": DRAFT})
 	doc = frappe.get_doc(RECORD, name) if name else frappe.new_doc(RECORD)
 	doc.update(
 		{

@@ -1,0 +1,397 @@
+{
+ "actions": [],
+ "autoname": "TAX-LIST-.#####",
+ "creation": "2026-12-13 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "payroll_month",
+  "tax_workshop_id",
+  "column_head",
+  "kind",
+  "list_number",
+  "status",
+  "year",
+  "month",
+  "section_totals",
+  "number_of_people",
+  "total_continuous_cash",
+  "total_continuous_non_cash",
+  "total_overtime",
+  "total_other_cash",
+  "column_totals",
+  "total_other_non_cash",
+  "total_eid",
+  "total_leave_pay",
+  "total_severance",
+  "total_pay",
+  "column_tax",
+  "total_exempt",
+  "total_deducted",
+  "total_taxable",
+  "total_tax",
+  "section_problems",
+  "problems",
+  "section_rows",
+  "rows",
+  "section_acceptance",
+  "accepted_on",
+  "acceptance_number",
+  "column_acceptance",
+  "accepted_by",
+  "section_end",
+  "built_on",
+  "column_end",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "payroll_month",
+   "fieldtype": "Link",
+   "label": "Payroll Month",
+   "options": "Payroll Month",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "tax_workshop_id",
+   "fieldtype": "Data",
+   "label": "Workshop ID in the Tax List",
+   "in_list_view": 1,
+   "description": "From the insurance workshop of the person's site. Empty for sites without one.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Main\nCorrection",
+   "default": "Main",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "A supplementary list adds what later calculations added to the month."
+  },
+  {
+   "fieldname": "list_number",
+   "fieldtype": "Int",
+   "label": "List Number",
+   "description": "0 for the main list, then 1, 2 and so on.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nChecked\nAccepted\nPaid",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Int",
+   "label": "Month",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "number_of_people",
+   "fieldtype": "Int",
+   "label": "People",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_continuous_cash",
+   "fieldtype": "Currency",
+   "label": "Continuous Cash Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_continuous_non_cash",
+   "fieldtype": "Currency",
+   "label": "Continuous Non-Cash Benefits",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_overtime",
+   "fieldtype": "Currency",
+   "label": "Overtime",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_other_cash",
+   "fieldtype": "Currency",
+   "label": "Other Cash Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_other_non_cash",
+   "fieldtype": "Currency",
+   "label": "Other Non-Cash Benefits",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_eid",
+   "fieldtype": "Currency",
+   "label": "Eid",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_leave_pay",
+   "fieldtype": "Currency",
+   "label": "Leave Paid Out",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_severance",
+   "fieldtype": "Currency",
+   "label": "Severance",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_pay",
+   "fieldtype": "Currency",
+   "label": "Total Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_tax",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_exempt",
+   "fieldtype": "Currency",
+   "label": "Exempt",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_deducted",
+   "fieldtype": "Currency",
+   "label": "Deducted from Taxable Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_taxable",
+   "fieldtype": "Currency",
+   "label": "Taxable Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_tax",
+   "fieldtype": "Currency",
+   "label": "Tax",
+   "precision": "0",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_problems",
+   "fieldtype": "Section Break",
+   "label": "Problems",
+   "depends_on": "eval:doc.problems && doc.problems.length"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Table",
+   "label": "Problems",
+   "options": "Payroll Month Problem",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_rows",
+   "fieldtype": "Section Break",
+   "label": "People",
+   "depends_on": "eval:doc.rows && doc.rows.length",
+   "description": "Taken from the calculation records when the list is saved. The list keeps them as they were, also if a record is later corrected."
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "People",
+   "options": "Salary Tax List Row",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_acceptance",
+   "fieldtype": "Section Break",
+   "label": "Acceptance",
+   "depends_on": "eval:doc.docstatus==1",
+   "description": "Uploading is done by a person on the official site. The system sends nothing."
+  },
+  {
+   "fieldname": "accepted_on",
+   "fieldtype": "Date",
+   "label": "Accepted On",
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "acceptance_number",
+   "fieldtype": "Data",
+   "label": "Tracking Number",
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_acceptance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accepted_by",
+   "fieldtype": "Link",
+   "label": "Recorded By",
+   "options": "User",
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_end",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "built_on",
+   "fieldtype": "Datetime",
+   "label": "Built On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_end",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Salary Tax List",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-13 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Salary Tax List",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "payroll_month",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "payroll_month",
+ "track_changes": 1
+}

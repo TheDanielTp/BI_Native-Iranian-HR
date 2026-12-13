@@ -40,6 +40,18 @@
   "part_time_child",
   "column_part_time",
   "part_time_insurance_floor",
+  "section_settlement",
+  "severance_base",
+  "yearly_severance",
+  "service_by",
+  "resignation_severance",
+  "resignation_days",
+  "column_settlement",
+  "death_severance",
+  "death_days",
+  "eid_base",
+  "leave_pay_base",
+  "leave_above_limit",
   "section_items",
   "items",
   "section_basis",
@@ -249,6 +261,77 @@
    "options": "\nBy Contracted Share\nIn Full\nNot Used"
   },
   {
+   "fieldname": "section_settlement",
+   "fieldtype": "Section Break",
+   "label": "Settlement and Provisions",
+   "description": "Decisions D4 and D8: a labour-law specialist answers them. They are used by settlements and provisions."
+  },
+  {
+   "fieldname": "severance_base",
+   "fieldtype": "Select",
+   "label": "Base of Severance",
+   "options": "\nFixed Wage\nTotal Wage\nNot Used"
+  },
+  {
+   "fieldname": "yearly_severance",
+   "fieldtype": "Select",
+   "label": "Yearly Payment of Severance",
+   "options": "\nNot Paid Yearly\nFinal\nOn Account",
+   "description": "Final: a later termination counts the service from the last yearly payment. On account: it counts the whole service and subtracts what was paid."
+  },
+  {
+   "fieldname": "service_by",
+   "fieldtype": "Select",
+   "label": "Service Counted By",
+   "options": "\nDays ÷ 365\nMonths ÷ 12\nNot Used"
+  },
+  {
+   "fieldname": "resignation_severance",
+   "fieldtype": "Select",
+   "label": "Severance on Resignation",
+   "options": "\nDays Below\nNot Used"
+  },
+  {
+   "fieldname": "resignation_days",
+   "fieldtype": "Float",
+   "label": "Days a Year on Resignation",
+   "depends_on": "eval:doc.resignation_severance=='Days Below'"
+  },
+  {
+   "fieldname": "column_settlement",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "death_severance",
+   "fieldtype": "Select",
+   "label": "Severance on Death",
+   "options": "\nDays Below\nNot Used"
+  },
+  {
+   "fieldname": "death_days",
+   "fieldtype": "Float",
+   "label": "Days a Year on Death",
+   "depends_on": "eval:doc.death_severance=='Days Below'"
+  },
+  {
+   "fieldname": "eid_base",
+   "fieldtype": "Select",
+   "label": "Base of Eid",
+   "options": "\nFixed Wage\nTotal Wage\nNot Used"
+  },
+  {
+   "fieldname": "leave_pay_base",
+   "fieldtype": "Select",
+   "label": "Base of Unused Leave",
+   "options": "\nFixed Wage\nTotal Wage\nNot Used"
+  },
+  {
+   "fieldname": "leave_above_limit",
+   "fieldtype": "Select",
+   "label": "Yearly Leave above the 9 Days Carried",
+   "options": "\nLapses\nIs Paid\nNot Used"
+  },
+  {
    "fieldname": "section_items",
    "fieldtype": "Section Break",
    "label": "Pay Items"
@@ -301,7 +384,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 13:00:00.000000",
+ "modified": "2026-12-13 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Policy",

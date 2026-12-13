@@ -1,5 +1,5 @@
 """What earlier months say about this one: the tax year, the rounding, what is still to be deducted, and how a month was insured
-and taxed. Only approved salary slips count."""
+and taxed. Only approved salary slips count, and for the tax year also approved settlements."""
 
 from fractions import Fraction
 
@@ -14,8 +14,8 @@ from iranian_erpnext_hr.records import ACTIVE, CARRIED, LINE, RECORD, store
 MONTH, OPENING = "Payroll Month", "Payroll Opening Balance"
 
 
-def records_of(employee, since=None, before=None):
-	"""``[(PayrollMonth, record name)]`` of the approved slips, oldest first."""
+def records_of(employee, since=None, before=None, settlements=False):
+	"""``[(PayrollMonth, record name)]`` of the approved slips, oldest first; with ``settlements`` also of settlements."""
 	record, month = frappe.qb.DocType(RECORD), frappe.qb.DocType(MONTH)
 	query = (
 		frappe.qb.from_(record)
@@ -23,9 +23,12 @@ def records_of(employee, since=None, before=None):
 		.on(month.name == record.payroll_month)
 		.select(month.start_date, record.name)
 		.where((record.employee == employee) & (record.status == ACTIVE))
-		.where(record.salary_slip.isnotnull() & (record.salary_slip != ""))
 		.orderby(month.start_date)
 	)
+	slip = record.salary_slip.isnotnull() & (record.salary_slip != "")
+	if settlements:
+		slip = slip | (record.settlement.isnotnull() & (record.settlement != ""))
+	query = query.where(slip)
 	if since:
 		query = query.where(month.start_date >= since)
 	if before:
@@ -69,7 +72,7 @@ def year_until(employee, year, until):
 		int((start.get(field) if start else 0) or 0)
 		for field in ("taxable", "tax", "eid_exempt", "non_cash_exempt")
 	)
-	for month, name in records_of(employee, PayrollMonth(year, 1).start, until.start):
+	for month, name in records_of(employee, PayrollMonth(year, 1).start, until.start, settlements=True):
 		snapshot, result = store.read(name)
 		if month.year == year:
 			eid += result.eid_exempt
@@ -179,3 +182,24 @@ def settled_tax(employee, earlier, before, year_to_date):
 			if (entry.year, entry.month) == tuple(earlier):
 				taxable, tax = taxable + entry.taxable, tax + entry.tax
 	return taxable, tax, months
+
+
+def same_month(employee, payroll_month, leave_out=None, slips=True):
+	"""What other approved payments of the month were taxed with: settlements, and with ``slips`` the slip."""
+	found = frappe.get_all(
+		RECORD,
+		filters={"employee": employee, "payroll_month": payroll_month, "status": ACTIVE},
+		fields=["name", "salary_slip", "settlement"],
+	)
+	taxable = tax = 0
+	months = None
+	for row in found:
+		if row.settlement and row.settlement != leave_out:
+			result = store.read(row.name)[1]
+		elif slips and row.salary_slip:
+			result = store.read(row.name)[1]
+			months = Fraction(result.tax_months)
+		else:
+			continue
+		taxable, tax = taxable + result.taxable, tax + result.tax
+	return m.SameMonth(taxable=taxable, tax=tax, months=months)

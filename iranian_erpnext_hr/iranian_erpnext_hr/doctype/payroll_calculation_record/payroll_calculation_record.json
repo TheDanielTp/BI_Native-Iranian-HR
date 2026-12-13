@@ -15,6 +15,7 @@
   "column_source",
   "salary_slip",
   "recalculation",
+  "settlement",
   "section_totals",
   "total_earnings",
   "total_deductions",
@@ -109,6 +110,14 @@
    "fieldtype": "Link",
    "label": "Payroll Recalculation",
    "options": "Payroll Recalculation",
+   "search_index": 1
+  },
+  {
+   "fieldname": "settlement",
+   "fieldtype": "Link",
+   "label": "Employee Settlement",
+   "options": "Employee Settlement",
+   "read_only": 1,
    "search_index": 1
   },
   {
@@ -207,7 +216,7 @@
  "in_create": 1,
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-13 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Calculation Record",

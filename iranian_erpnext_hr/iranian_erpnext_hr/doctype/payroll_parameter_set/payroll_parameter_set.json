@@ -24,6 +24,8 @@
   "raise_rate",
   "column_raise",
   "raise_per_day",
+  "eid_days",
+  "eid_cap_days",
   "section_tiers",
   "tiers",
   "section_insurance",
@@ -160,6 +162,19 @@
    "precision": "0"
   },
   {
+   "fieldname": "eid_days",
+   "fieldtype": "Int",
+   "label": "Eid: Days of the Base",
+   "depends_on": "eval:doc.subject=='Wage'",
+   "description": "Law of 6 Esfand 1370."
+  },
+  {
+   "fieldname": "eid_cap_days",
+   "fieldtype": "Int",
+   "label": "Eid: At Most Days of the Minimum Wage",
+   "depends_on": "eval:doc.subject=='Wage'"
+  },
+  {
    "fieldname": "section_tiers",
    "fieldtype": "Section Break",
    "label": "Seniority Base by Job Group",
@@ -277,7 +292,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 13:00:00.000000",
+ "modified": "2026-12-13 19:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Parameter Set",

@@ -1,0 +1,474 @@
+{
+ "actions": [],
+ "autoname": "INSURANCE-LIST-.#####",
+ "creation": "2026-12-13 18:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "payroll_month",
+  "workshop",
+  "contract_row",
+  "column_head",
+  "kind",
+  "list_number",
+  "status",
+  "section_workshop",
+  "workshop_code",
+  "workshop_title",
+  "employer_name",
+  "column_workshop",
+  "branch_code",
+  "address",
+  "year",
+  "month",
+  "section_rates",
+  "employee_rate",
+  "employer_rate",
+  "column_rates",
+  "unemployment_rate",
+  "employer_relief",
+  "section_totals",
+  "number_of_people",
+  "total_days",
+  "total_wage",
+  "total_benefits",
+  "column_totals",
+  "total_insurable",
+  "total_base",
+  "total_pay",
+  "column_shares",
+  "employee_share",
+  "employer_share",
+  "unemployment_share",
+  "total_contributions",
+  "section_problems",
+  "problems",
+  "section_rows",
+  "rows",
+  "section_acceptance",
+  "accepted_on",
+  "acceptance_number",
+  "column_acceptance",
+  "accepted_by",
+  "section_end",
+  "built_on",
+  "column_end",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "payroll_month",
+   "fieldtype": "Link",
+   "label": "Payroll Month",
+   "options": "Payroll Month",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "workshop",
+   "fieldtype": "Link",
+   "label": "Insurance Workshop",
+   "options": "Insurance Workshop",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "contract_row",
+   "fieldtype": "Link",
+   "label": "Contract Row",
+   "options": "Insurance Contract Row",
+   "in_list_view": 1,
+   "description": "Empty for the people on sites without a contract row."
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "Main\nSupplementary",
+   "default": "Main",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "A supplementary list adds what later calculations added to the month."
+  },
+  {
+   "fieldname": "list_number",
+   "fieldtype": "Int",
+   "label": "List Number",
+   "description": "0 for the main list, then 1, 2 and so on.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nChecked\nAccepted\nPaid",
+   "default": "Draft",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_workshop",
+   "fieldtype": "Section Break",
+   "label": "Workshop",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "workshop_code",
+   "fieldtype": "Data",
+   "label": "Workshop Code",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "workshop_title",
+   "fieldtype": "Data",
+   "label": "Name on the List",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "employer_name",
+   "fieldtype": "Data",
+   "label": "Employer Name",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_workshop",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch_code",
+   "fieldtype": "Data",
+   "label": "Branch Code",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Int",
+   "label": "Month",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_rates",
+   "fieldtype": "Section Break",
+   "label": "Rates",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "employee_rate",
+   "fieldtype": "Percent",
+   "label": "Employee",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "employer_rate",
+   "fieldtype": "Percent",
+   "label": "Employer",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_rates",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "unemployment_rate",
+   "fieldtype": "Percent",
+   "label": "Unemployment",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "employer_relief",
+   "fieldtype": "Percent",
+   "label": "Relief of the Employer Share",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "number_of_people",
+   "fieldtype": "Int",
+   "label": "People",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_days",
+   "fieldtype": "Int",
+   "label": "Days",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_wage",
+   "fieldtype": "Currency",
+   "label": "Wage",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_benefits",
+   "fieldtype": "Currency",
+   "label": "Benefits",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_insurable",
+   "fieldtype": "Currency",
+   "label": "Insurable Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_base",
+   "fieldtype": "Currency",
+   "label": "Insured Base",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_pay",
+   "fieldtype": "Currency",
+   "label": "Total Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_shares",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employee_share",
+   "fieldtype": "Currency",
+   "label": "Employee Share",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "employer_share",
+   "fieldtype": "Currency",
+   "label": "Employer Share",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "unemployment_share",
+   "fieldtype": "Currency",
+   "label": "Unemployment Insurance",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_contributions",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "precision": "0",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_problems",
+   "fieldtype": "Section Break",
+   "label": "Problems",
+   "depends_on": "eval:doc.problems && doc.problems.length"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Table",
+   "label": "Problems",
+   "options": "Payroll Month Problem",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_rows",
+   "fieldtype": "Section Break",
+   "label": "People",
+   "depends_on": "eval:doc.rows && doc.rows.length",
+   "description": "Taken from the calculation records when the list is saved. The list keeps them as they were, also if a record is later corrected."
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "People",
+   "options": "Insurance List Row",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_acceptance",
+   "fieldtype": "Section Break",
+   "label": "Acceptance",
+   "depends_on": "eval:doc.docstatus==1",
+   "description": "Uploading is done by a person on the official site. The system sends nothing."
+  },
+  {
+   "fieldname": "accepted_on",
+   "fieldtype": "Date",
+   "label": "Accepted On",
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "acceptance_number",
+   "fieldtype": "Data",
+   "label": "Tracking Number",
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_acceptance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "accepted_by",
+   "fieldtype": "Link",
+   "label": "Recorded By",
+   "options": "User",
+   "allow_on_submit": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_end",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "built_on",
+   "fieldtype": "Datetime",
+   "label": "Built On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_end",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Insurance List",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-13 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Insurance List",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "payroll_month,workshop",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "workshop",
+ "track_changes": 1
+}

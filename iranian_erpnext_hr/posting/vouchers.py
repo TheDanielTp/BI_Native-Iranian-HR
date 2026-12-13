@@ -48,7 +48,12 @@ class Rows:
 
 	def lines(self):
 		"""Sorted rows, each on one side: debit and credit of the same key are netted."""
-		for key, row in sorted(self.rows.items(), key=lambda item: (item[1].credit > item[1].debit, item[0])):
+
+		def order(item):
+			key, row = item
+			return row.credit > row.debit, tuple("" if value is None else value for value in key[:5]), key[5]
+
+		for key, row in sorted(self.rows.items(), key=order):
 			net = row.debit - row.credit
 			if not net:
 				continue

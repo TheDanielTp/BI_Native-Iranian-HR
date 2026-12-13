@@ -53,7 +53,9 @@ def make_supplier(name):
 	return name
 
 
-class TestPosting(fx.PayrollTestCase):
+class PostingCase(fx.PayrollTestCase):
+	"""A posted company with four people on two sites; also used by the tests of the lists."""
+
 	@classmethod
 	def setUpClass(cls):
 		super().setUpClass()
@@ -207,6 +209,27 @@ class TestPosting(fx.PayrollTestCase):
 			doc.submit()
 		return doc
 
+	def remittance(self, kind, **values):
+		return (
+			frappe.get_doc(
+				{
+					"doctype": "Payroll Remittance",
+					"company": COMPANY,
+					"payee_kind": kind,
+					"payroll_month": frappe.db.get_value(
+						"Payroll Month", {"company": COMPANY, "start_date": MONTH.start}
+					),
+					"payment_date": MONTH.end,
+					"paid_from": self.accounts.bank,
+					**values,
+				}
+			)
+			.insert()
+			.submit()
+		)
+
+
+class TestPosting(PostingCase):
 	# ---- the posting
 
 	def test_ledger_equals_payroll(self):
@@ -476,25 +499,6 @@ class TestPosting(fx.PayrollTestCase):
 		self.assertEqual(-self.balance(a.advances, party=self.employees[1]), 3_000_000)
 
 	# ---- remittances
-
-	def remittance(self, kind, **values):
-		return (
-			frappe.get_doc(
-				{
-					"doctype": "Payroll Remittance",
-					"company": COMPANY,
-					"payee_kind": kind,
-					"payroll_month": frappe.db.get_value(
-						"Payroll Month", {"company": COMPANY, "start_date": MONTH.start}
-					),
-					"payment_date": MONTH.end,
-					"paid_from": self.accounts.bank,
-					**values,
-				}
-			)
-			.insert()
-			.submit()
-		)
 
 	def test_remittances_clear_what_was_withheld(self):
 		a = self.accounts

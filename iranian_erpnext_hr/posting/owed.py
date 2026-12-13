@@ -80,3 +80,40 @@ def owed(company, payroll_month=None, employee=None, leave_out=None):
 			net=int(record.net_pay), paid=done, owed=int(record.net_pay) - done, site=record.site
 		)
 	return result
+
+
+SETTLEMENT = "Settlement"
+
+
+def settlements_owed(company, payroll_month=None, leave_out=None):
+	"""{(employee, settlement): frappe._dict(net, paid, owed, site)} of settlements whose posting is submitted."""
+	posted = frappe.get_all(
+		"Payroll Posting",
+		filters={"company": company, "docstatus": 1, "employee_settlement": ("is", "set")},
+		pluck="employee_settlement",
+	)
+	filters = {"status": ACTIVE, "settlement": ("in", posted or [""])}
+	if payroll_month:
+		filters["payroll_month"] = payroll_month
+	records = frappe.get_all(RECORD, filters, ["employee", "settlement", "net_pay", "site"])
+	payment, row = frappe.qb.DocType("Payroll Payment"), frappe.qb.DocType("Payroll Payment Row")
+	query = (
+		frappe.qb.from_(row)
+		.join(payment)
+		.on(payment.name == row.parent)
+		.select(row.employee_settlement, row.amount)
+		.where((payment.docstatus == 1) & (payment.kind == SETTLEMENT) & (row.returned == 0))
+		.where(payment.name != (leave_out or ""))
+	)
+	done = {}
+	for found in query.run(as_dict=True):
+		done[found.employee_settlement] = done.get(found.employee_settlement, 0) + int(found.amount)
+	return {
+		(record.employee, record.settlement): frappe._dict(
+			net=int(record.net_pay),
+			paid=done.get(record.settlement, 0),
+			owed=int(record.net_pay) - done.get(record.settlement, 0),
+			site=record.site,
+		)
+		for record in records
+	}

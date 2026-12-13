@@ -8,14 +8,28 @@ from iranian_erpnext_hr.posting import vouchers as v
 from iranian_erpnext_hr.records import ACTIVE, LINE, RECORD
 
 
-def records(payroll_month):
-	"""The month's approved records that a submitted slip pays, with their lines, ordered by site and person."""
-	found = frappe.get_all(
-		RECORD,
-		filters={"payroll_month": payroll_month, "status": ACTIVE, "salary_slip": ("is", "set")},
-		fields=["name", "employee", "employee_name", "site", "policy", "net_pay", "salary_slip"],
-		order_by="site asc, employee asc",
-	)
+def records(payroll_month=None, settlement=None, posted_settlements=False):
+	"""Approved records with their lines, ordered by site and person: those a submitted slip of the month pays, or one
+	settlement's. With ``posted_settlements`` the month's settlements whose posting is submitted are added."""
+	filters = {"status": ACTIVE}
+	if settlement:
+		filters["settlement"] = settlement
+	else:
+		filters.update({"payroll_month": payroll_month, "salary_slip": ("is", "set")})
+	found = frappe.get_all(RECORD, filters=filters, fields=FIELDS, order_by="site asc, employee asc")
+	if posted_settlements:
+		posted = frappe.get_all(
+			"Payroll Posting",
+			{"payroll_month": payroll_month, "docstatus": 1, "employee_settlement": ("is", "set")},
+			pluck="employee_settlement",
+		)
+		if posted:
+			found += frappe.get_all(
+				RECORD,
+				filters={"status": ACTIVE, "settlement": ("in", posted)},
+				fields=FIELDS,
+				order_by="employee asc",
+			)
 	lines = frappe.get_all(
 		LINE,
 		filters={"parent": ("in", [record.name for record in found] or [""]), "parenttype": RECORD},
@@ -30,13 +44,16 @@ def records(payroll_month):
 	return found
 
 
-def build(company, payroll_month):
-	"""([voucher rows], problems) of a month."""
+FIELDS = ["name", "employee", "employee_name", "site", "policy", "net_pay", "salary_slip", "settlement"]
+
+
+def build(company, payroll_month=None, found=None, usage=None):
+	"""([voucher rows], problems) of a month, or of the records given. ``usage`` is {rule: amount} taken from provisions."""
 	resolver = a.Accounts(company)
 	tafsili = v.Tafsili(company)
 	people = []
-	for record in records(payroll_month):
-		rows = person_rows(resolver, tafsili, record)
+	for record in records(payroll_month) if found is None else found:
+		rows = person_rows(resolver, tafsili, record, usage or {})
 		if rows is not None:
 			people.append(rows)
 	problems = list(resolver.problems)
@@ -45,13 +62,14 @@ def build(company, payroll_month):
 	return [list(rows.lines()) for rows in v.group(people)], problems
 
 
-def person_rows(resolver, tafsili, record):
+def person_rows(resolver, tafsili, record, usage=None):
 	rows = v.Rows()
 	label = record.employee_name or record.employee
 	failures = resolver.failures
+	usage = dict(usage or {})
 	for line in record.lines:
 		site = line.site or record.site
-		for target, debit, credit in resolver.sides(line, site, record.employee, record.policy):
+		for target, debit, credit, *cost in from_provision(resolver, line, site, record, usage):
 			add(
 				rows,
 				resolver,
@@ -62,7 +80,7 @@ def person_rows(resolver, tafsili, record):
 				site,
 				record.employee,
 				line.salary_component,
-				debit,
+				cost[0] if cost else debit,
 			)
 	target = resolver.wages(record.site, record.employee)
 	if target and record.net_pay:
@@ -101,3 +119,18 @@ def add(rows, resolver, tafsili, target, debit, credit, site, employee, what, is
 			)
 		)
 	rows.add(target, debit, credit, cost_center, project, layers, what)
+
+
+def from_provision(resolver, line, site, record, usage):
+	"""The sides of a line; what a provision already holds is debited to the provision, not to the expense."""
+	sides = resolver.sides(line, site, record.employee, record.policy)
+	used = min(usage.get(line.rule, 0), int(line.amount or 0)) if line.side == "Earning" else 0
+	if not used or not sides:
+		return sides
+	usage[line.rule] -= used
+	provision = resolver.find(site, a.CREDIT, a.PROVISION_LIABILITY, line.salary_component)
+	if not provision:
+		return []
+	(target, debit, credit), *rest = sides
+	# the provision is a balance, not a cost: it gets no cost center
+	return [(target, debit - used, credit), (provision, used, 0, False), *rest]

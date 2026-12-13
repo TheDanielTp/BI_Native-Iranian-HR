@@ -8,6 +8,7 @@ from frappe.utils import getdate
 from rahparvaz.localization.calendar import format_jalali
 
 from iranian_erpnext_hr.engine import model as m
+from iranian_erpnext_hr.engine import settlement as s
 from iranian_erpnext_hr.snapshot import choices
 
 PARAMETER_SET, POLICY = "Payroll Parameter Set", "Payroll Policy"
@@ -118,6 +119,27 @@ def policy(doc):
 			if choices.PART_TIME[doc.get(field)]
 		},
 		**{field: options[doc.get(field)] for field, options in choices.SWITCHES.items()},
+	)
+
+
+def terms(doc):
+	"""The settlement answers of a policy, for ``engine.settlement``. An unanswered one is None, as "not used" is."""
+
+	def answer(field):
+		return choices.SETTLEMENT[field].get(doc.get(field)) if doc.get(field) else None
+
+	def days(field, switch):
+		return Fraction(repr(float(doc.get(field) or 0))) if answer(switch) else None
+
+	return s.Terms(
+		severance_base=answer("severance_base"),
+		yearly_severance=answer("yearly_severance"),
+		service_by=answer("service_by"),
+		resignation_days=days("resignation_days", "resignation_severance"),
+		death_days=days("death_days", "death_severance"),
+		eid_base=answer("eid_base"),
+		leave_pay_base=answer("leave_pay_base"),
+		leave_above_limit=answer("leave_above_limit"),
 	)
 
 

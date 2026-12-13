@@ -70,6 +70,47 @@ def calculate(snapshot):
 	)
 
 
+def settle(snapshot):
+	"""A settlement: amounts without days of work (design 11.1). Its taxable part joins the tax base of its month through
+	``same_month``. An insurable amount needs the month's insurance, which a settlement does not have yet."""
+	items = Items(snapshot.policy)
+	earned = earn(snapshot, items)
+	for part in earned:
+		if part.pay_item.insurable:
+			raise CalculationError("{0} is insurable. A settlement cannot insure it yet.", part.pay_item.item)
+	exempt = classify(snapshot, earned)
+	lines = [
+		Line(
+			part.side,
+			part.pay_item.item,
+			part.amount,
+			part.pay_item.rule,
+			part.site,
+			part.workshop,
+			inputs=part.inputs,
+			taxable=part.taxable,
+		)
+		for part in earned
+	]
+	insurance = insure(snapshot, items, [])
+	bases = deductions.wage_bases(earned)
+	tax, deducted = _tax_and_deductions(snapshot, items, earned, insurance, bases, 0, lines)
+	lines += [*tax.lines, *deducted.lines]
+	notes = [
+		("{0} does not fit into the pay and is carried: {1}.", *entry) for entry in deducted.carried.items()
+	]
+	return Result(
+		lines=tuple(lines),
+		taxable=tax.taxable,
+		tax=tax.tax,
+		tax_months="0",
+		eid_exempt=exempt[m.TAX_EID],
+		non_cash_exempt=exempt[m.TAX_NON_CASH],
+		carried=deducted.carried,
+		notes=tuple(notes),
+	)
+
+
 def gross(snapshot):
 	"""What the person earns, before insurance, tax and deductions: pay item -> amount."""
 	check_snapshot(snapshot)

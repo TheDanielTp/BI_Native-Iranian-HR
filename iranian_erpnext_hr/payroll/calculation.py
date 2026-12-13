@@ -47,6 +47,7 @@ def of_month(employee, payroll_month):
 		deductions=(*snapshot.deductions, *plans.deductions_of(person.employee, month)),
 		net_multiple=cint(frappe.get_cached_value("Payroll Company Settings", company, "net_multiple")) or 1,
 		rounding_brought=history.rounding_brought(employee, month),
+		same_month=history.same_month(employee, payroll_month, slips=False),
 		**earlier,
 	)
 	for entry in earlier["differences"]:

@@ -16,6 +16,8 @@ HOUSING, GOODS, MARRIAGE, CHILD = "housing", "goods", "marriage", "child"
 OVERTIME, NIGHT, FRIDAY, HOLIDAY, SHIFT = "overtime", "night", "friday", "holiday", "shift"
 MISSION = "mission"
 GIVEN = "given"  # the amount comes from an order or a batch
+EID, SEVERANCE, LEAVE_PAY = "eid", "severance", "leave_pay"  # worked out by a settlement, or given
+SETTLEMENT_RULES = (EID, SEVERANCE, LEAVE_PAY)
 DIFFERENCE = "difference"  # of an earlier month
 INSURANCE_EMPLOYEE, INSURANCE_EMPLOYER = "insurance_employee", "insurance_employer"
 INSURANCE_UNEMPLOYMENT, TAX = "insurance_unemployment", "tax"
@@ -32,7 +34,7 @@ CALCULATED = (
 	ROUNDING_BROUGHT,
 	ROUNDING_CARRIED,
 )
-RULES = (BASE, SENIORITY, *ALLOWANCES, *PREMIUMS, MISSION, GIVEN, *CALCULATED)
+RULES = (BASE, SENIORITY, *ALLOWANCES, *PREMIUMS, MISSION, GIVEN, *SETTLEMENT_RULES, *CALCULATED)
 
 # tax treatment of an item
 TAXABLE, TAX_EXEMPT, TAX_ALLOWANCE, TAX_EID, TAX_NON_CASH = (
@@ -271,6 +273,7 @@ class SameMonth:
 	taxable: int = 0
 	tax: int = 0
 	insurance: dict[str, Contributions] = field(default_factory=dict)  # by workshop
+	months: Fraction | None = None  # of the slip, for a settlement that comes after it
 
 
 @dataclass(frozen=True)
