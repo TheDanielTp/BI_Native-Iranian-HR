@@ -10,6 +10,9 @@
   "column_site",
   "site",
   "correction",
+  "source",
+  "outdated",
+  "outdated_by",
   "section_rows",
   "rows",
   "section_end",
@@ -61,6 +64,36 @@
    "description": "Replaces the rows of the listed people on this site. A Payroll Recalculation pays the difference."
   },
   {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Manual\nExcel\nAttendance",
+   "default": "Manual",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "outdated",
+   "fieldtype": "Check",
+   "label": "Outdated",
+   "allow_on_submit": 1,
+   "in_standard_filter": 1,
+   "depends_on": "outdated",
+   "description": "Leave, attendance or a mission changed after the summary was submitted. Amend it, or confirm that it is still correct.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "outdated_by",
+   "fieldtype": "Data",
+   "label": "Changed by",
+   "allow_on_submit": 1,
+   "depends_on": "outdated",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
    "fieldname": "section_rows",
    "fieldtype": "Section Break"
   },
@@ -105,7 +138,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-14 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Monthly Work Summary",

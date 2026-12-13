@@ -18,7 +18,18 @@ REQUIRED = {
 	),
 	versions.TAX: ("brackets", "eid_twelfths", "non_cash_twelfths", "other_employer_rate"),
 }
-OPTIONAL = {versions.WAGE: ("seniority_per_day", "raise_rate", "raise_per_day", "tiers")}
+OPTIONAL = {
+	versions.WAGE: (
+		"seniority_per_day",
+		"raise_rate",
+		"raise_per_day",
+		"tiers",
+		"eid_days",
+		"eid_cap_days",
+		"yearly_leave_days",
+		"hard_job_leave_days",
+	)
+}
 
 
 class PayrollParameterSet(Document):

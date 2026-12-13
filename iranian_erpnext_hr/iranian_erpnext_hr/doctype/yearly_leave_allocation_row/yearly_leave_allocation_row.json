@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "from_date",
+  "to_date",
+  "entitled",
+  "carried",
+  "above_limit",
+  "total",
+  "leave_allocation"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "The first day employed in the year.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "entitled",
+   "fieldtype": "Float",
+   "label": "Entitled",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "description": "Days of the year, by the days employed.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "carried",
+   "fieldtype": "Float",
+   "label": "Carried",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "description": "From the year before, at most 9 days (Art. 66).",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "above_limit",
+   "fieldtype": "Float",
+   "label": "Above the Limit",
+   "precision": "2",
+   "description": "Of the year before: lapses or is paid by the yearly settlement, as the policy says.",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Float",
+   "label": "Allocated",
+   "in_list_view": 1,
+   "columns": 1,
+   "precision": "2",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "leave_allocation",
+   "fieldtype": "Link",
+   "label": "Leave Allocation",
+   "options": "Leave Allocation",
+   "in_list_view": 1,
+   "columns": 2,
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "in_create": 1,
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Yearly Leave Allocation Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

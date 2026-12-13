@@ -330,6 +330,18 @@ doc_events = {
 	"Journal Entry": {
 		"before_cancel": "iranian_erpnext_hr.posting.vouchers.refuse_own_cancel",
 	},
+	"Leave Application": {
+		"validate": "iranian_erpnext_hr.attendance.hooks.check_earned",
+		"before_submit": "iranian_erpnext_hr.attendance.hooks.leave_changed",
+		"before_cancel": "iranian_erpnext_hr.attendance.hooks.leave_changed",
+	},
+	"Attendance": {
+		"before_submit": "iranian_erpnext_hr.attendance.hooks.attendance_changed",
+		"before_cancel": "iranian_erpnext_hr.attendance.hooks.attendance_changed",
+	},
+	"Leave Type": {
+		"validate": "iranian_erpnext_hr.attendance.hooks.check_leave_type",
+	},
 	# the keys of hrms_adapter.guards.REPLACED
 	"Arrear": _refuse_replaced,
 	"Payroll Correction": _refuse_replaced,

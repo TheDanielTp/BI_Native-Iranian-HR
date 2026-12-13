@@ -7,6 +7,7 @@ from frappe import _
 from frappe.utils import get_link_to_form, getdate, now_datetime
 from frappe.utils.background_jobs import is_job_enqueued
 
+from iranian_erpnext_hr.attendance import leave
 from iranian_erpnext_hr.hrms_adapter import slips
 from iranian_erpnext_hr.inputs import amounts, work
 from iranian_erpnext_hr.payroll import calculation, differences, locks
@@ -131,6 +132,17 @@ class ApproveInputs:
 		for doctype, field in INPUT_DOCUMENTS.items():
 			for name in frappe.get_all(doctype, {field: month.name, "docstatus": 0}, pluck="name"):
 				problem(month, _("{0} {1} is a draft. Submit or delete it.").format(_(doctype), name))
+		for row in frappe.get_all(
+			work.SUMMARY,
+			{"payroll_month": month.name, "docstatus": 1, "outdated": 1},
+			["name", "outdated_by"],
+		):
+			problem(
+				month,
+				_(
+					"{0} changed after the work summary {1} was submitted. Amend it, or confirm that it is still correct."
+				).format(row.outdated_by, row.name),
+			)
 		people = sorted(people_of(month))
 		if not people:
 			problem(month, _("No employee has to be paid for this month."))
@@ -252,6 +264,10 @@ class Approve:
 			return
 		savepoint = "approve_month"
 		frappe.db.savepoint(savepoint)
+		leave.to_balance(month, lambda message, employee: problem(month, message, employee))
+		if month.problems:
+			frappe.db.rollback(save_point=savepoint)
+			return
 		for employee, slip in sorted(existing.items()):
 			_result, message = attempt(lambda slip=slip: slips.submit(slip.name))
 			if message:
@@ -292,6 +308,7 @@ class SendBack:
 	@staticmethod
 	def do(month, reason=None):
 		if month.status == locks.APPROVED:
+			leave.from_balance(month)
 			slips.cancel_entry(month)
 			if after := other(month, 1):
 				locks.mark_outdated(after)
@@ -343,11 +360,17 @@ def checklist(month):
 	submitted = {row.site for row in summaries if row.docstatus == 1}
 	sites = {row.site for row in terms.orders_of_month(month.company, month.jalali)}
 	missing = sorted(sites - submitted)
+	outdated = [row.name for row in summaries if row.docstatus == 1 and row.outdated]
 	rows = [
 		{
 			"label": _("Work summaries"),
-			"done": not missing and all(row.docstatus for row in summaries),
-			"detail": _("Missing: {0}").format(", ".join(missing)) if missing else "",
+			"done": not missing and not outdated and all(row.docstatus for row in summaries),
+			"detail": "; ".join(
+				[
+					*([_("Missing: {0}").format(", ".join(missing))] if missing else []),
+					*([_("Outdated: {0}").format(", ".join(outdated))] if outdated else []),
+				]
+			),
 			"doctype": work.SUMMARY,
 			"filters": {"payroll_month": month.name},
 		}
@@ -407,7 +430,9 @@ def documents(doctype, month, field):
 	filters[INPUT_DOCUMENTS[doctype]] = month.name
 	if doctype == work.SUMMARY:
 		filters["correction"] = 0
-	return frappe.get_all(doctype, filters, ["name", "docstatus", field])
+	return frappe.get_all(
+		doctype, filters, ["name", "docstatus", field, *(["outdated"] if doctype == work.SUMMARY else [])]
+	)
 
 
 def next_month(month):

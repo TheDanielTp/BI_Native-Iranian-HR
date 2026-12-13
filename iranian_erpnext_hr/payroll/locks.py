@@ -4,6 +4,9 @@
 - **Terms** (orders, family, statuses, plans) apply from a date. In a month that is being calculated they mark the salary slip as
   outdated; an approved month has to be sent back first; a filed or closed month never changes, but remembers that it needs a
   recalculation.
+- **Work** (leave, attendance, missions, hourly leave, overtime approvals) is summed up by the work summary. Before a month is
+  approved it marks the summary as outdated; an approved month has to be sent back first; a filed or closed month remembers
+  that it needs a recalculation.
 - **Versions** (parameter sets and policies) come from outside, so an approved month accepts them in the same way.
 - **Salary slips and their Payroll Entry** are made, submitted and removed by the month itself.
 """
@@ -145,6 +148,50 @@ def in_month(employee, month):
 			if first <= last and (not fields or any(values)):
 				seen.append((table, start, str(first), str(last), *map(str, values)))
 	return sorted(seen)
+
+
+# ---- work
+
+
+def work_changed(doc, employee, company, first, last):
+	"""Leave, attendance, a mission, hourly leave or an overtime approval of these days was submitted or cancelled."""
+	if not is_enabled(company):
+		return
+	flagged = []
+	for month in months_since(company, getdate(first), getdate(last)):
+		if month.status in (APPROVED, POSTED):
+			refuse(doc, month)
+		elif month.status in FINAL:
+			remember(month.name, doc, employee)
+			flagged.append(month.name)
+		else:
+			summaries_outdated(month.name, employee, doc)
+			if month.status in IN_WORK:
+				mark_outdated(month, employee)
+	tell(flagged)
+
+
+def summaries_outdated(payroll_month, employee, doc):
+	"""The submitted work summaries of the month that have a row of the person."""
+	summary, row = frappe.qb.DocType("Monthly Work Summary"), frappe.qb.DocType("Monthly Work Row")
+	names = (
+		frappe.qb.from_(summary)
+		.join(row)
+		.on(row.parent == summary.name)
+		.select(summary.name)
+		.distinct()
+		.where(
+			(summary.payroll_month == payroll_month)
+			& (summary.docstatus == 1)
+			& (summary.correction == 0)
+			& (row.employee == employee)
+		)
+		.run(pluck=True)
+	)
+	for name in names:
+		frappe.db.set_value(
+			"Monthly Work Summary", name, {"outdated": 1, "outdated_by": f"{_(doc.doctype)} {doc.name}"}
+		)
 
 
 # ---- versions

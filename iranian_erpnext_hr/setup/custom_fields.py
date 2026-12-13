@@ -117,6 +117,52 @@ JOURNAL_ENTRY = (
 )
 
 
+# leave, attendance and shifts (design 12)
+OTHERS = {
+	"Leave Type": (
+		field(
+			"ir_paid_by_sso",
+			"Check",
+			"Paid by the Social Security Organization",
+			insert_after="is_lwp",
+			description="Sick and maternity leave: the employer pays nothing for these days.",
+		),
+	),
+	"Shift Type": (
+		select(
+			"ir_period",
+			"Part of the Day",
+			("Morning", "Evening", "Night"),
+			insert_after="end_time",
+			description="For the premium of people who rotate between parts of the day (Labour Code Art. 56).",
+		),
+	),
+	"Leave Adjustment": (
+		field(
+			"ir_hourly_leave",
+			"Check",
+			"Hourly Leave",
+			read_only=1,
+			no_copy=1,
+			insert_after="reason_for_adjustment",
+			description="Made by the Payroll Month: the hourly leave of the approved months of the year.",
+		),
+	),
+	"Employee Checkin": (
+		field(
+			"ir_import",
+			"Link",
+			"Imported by",
+			options="Attendance Device Import",
+			read_only=1,
+			no_copy=1,
+			search_index=1,
+			insert_after="device_id",
+		),
+	),
+}
+
+
 def ensure():
 	fields, previous = [], AFTER
 	for entry in EMPLOYEE:
@@ -124,6 +170,11 @@ def ensure():
 		previous = entry["fieldname"]
 	slip = [{**entry, "module": MODULE} for entry in SALARY_SLIP]
 	journal = [{**entry, "module": MODULE} for entry in JOURNAL_ENTRY]
-	create_custom_fields({"Employee": fields, "Salary Slip": slip, "Journal Entry": journal}, update=True)
-	for doctype in ("Employee", "Salary Slip", "Journal Entry"):
+	others = {
+		doctype: [{**entry, "module": MODULE} for entry in entries] for doctype, entries in OTHERS.items()
+	}
+	create_custom_fields(
+		{"Employee": fields, "Salary Slip": slip, "Journal Entry": journal, **others}, update=True
+	)
+	for doctype in ("Employee", "Salary Slip", "Journal Entry", *OTHERS):
 		frappe.clear_cache(doctype=doctype)

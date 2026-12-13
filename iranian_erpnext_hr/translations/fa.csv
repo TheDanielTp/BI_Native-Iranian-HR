@@ -1229,3 +1229,121 @@ Years of Service,سال‌های خدمت
 Paid on Account,پرداخت علی‌الحساب
 Eid of a Full Year,عیدی یک سال کامل
 Already Paid,پرداخت‌شده
+{0} is neither In nor Out.,{0} نه ورود است و نه خروج.
+{0} is not a time.,{0} ساعت نیست.
+The number of the person is missing.,شمارهٔ شخص خالی است.
+The time is missing.,ساعت خالی است.
+Iranian payroll pays leave in full or not at all: partly paid leave is not used.,حقوق و دستمزد ایرانی مرخصی را یا کامل می‌پردازد یا اصلاً نمی‌پردازد: مرخصی با پرداخت جزئی به کار نمی‌رود.
+Leave paid by the Social Security Organization is not also leave without pay.,مرخصی پرداختی سازمان تأمین اجتماعی هم‌زمان مرخصی بدون حقوق نیست.
+Not Earned Yet,هنوز کسب نشده
+"By its last day only {0} days of yearly leave are earned, and {1} are asked for.",تا روز آخر آن فقط {0} روز مرخصی استحقاقی کسب شده و {1} روز درخواست شده است.
+"Hourly leave becomes days by the hours in a day, which the policy says are not used.",مرخصی ساعتی با ساعات کار روزانه به روز تبدیل می‌شود، که در خط‌مشی استفاده‌نشده است.
+There is no {0} allocation for {1}.,برای {1} تخصیص {0} وجود ندارد.
+{0} was made by hand. Hourly leave needs the only adjustment of the allocation: cancel it and change the allocation instead.,{0} دستی ساخته شده است. مرخصی ساعتی به تنها تعدیل این تخصیص نیاز دارد: آن را لغو کنید و به جای آن تخصیص را تغییر دهید.
+The wage parameter set {0} does not give the yearly leave in a hard and harmful job.,مجموعهٔ پارامترهای دستمزد {0} مرخصی سالانهٔ مشاغل سخت و زیان‌آور را ندارد.
+The wage parameter set {0} does not give the days of yearly leave.,مجموعهٔ پارامترهای دستمزد {0} روزهای مرخصی سالانه را ندارد.
+Hourly leave of the approved months up to {0},مرخصی ساعتی ماه‌های تأییدشده تا {0}
+{0}: a check-in without its pair was left out.,{0}: یک تردد بدون جفت کنار گذاشته شد.
+"{0}: {1} of overtime worked, {2} approved.",{0}: {1} اضافه‌کاری انجام شده و {2} تأیید شده است.
+{0}: more than 4 hours of overtime.,{0}: بیش از ۴ ساعت اضافه‌کاری.
+"{0}: on leave in the attendance, without an approved leave application.",{0}: در حضور و غیاب در مرخصی است، بدون درخواست مرخصی تأییدشده.
+Only {0} or an HR Manager submits it.,فقط {0} یا مدیر منابع انسانی آن را ثبت می‌کند.
+The file has nothing new.,فایل چیز تازه‌ای ندارد.
+Correct the file first: it has {0} problems.,ابتدا فایل را اصلاح کنید: {0} مشکل دارد.
+Attendance was marked from these check-ins: {0}. Cancel it first.,از این ترددها حضور و غیاب ثبت شده است: {0}. ابتدا آن را لغو کنید.
+Line {0}: {1},سطر {0}: {1}
+Line {0}: no employee of {1} has the device number {2}.,سطر {0}: هیچ کارمند {1} شمارهٔ دستگاه {2} را ندارد.
+The leave ends before it begins.,مرخصی پیش از شروع پایان می‌یابد.
+{0} is hourly leave at the same time.,{0} مرخصی ساعتی در همان ساعت است.
+The mission ends before it begins.,مأموریت پیش از شروع پایان می‌یابد.
+"A mission is a trip of at least {0} km, or one with a night away (Labour Code Art. 46).",مأموریت سفری است دست‌کم {0} کیلومتری یا با یک شب اقامت (مادهٔ ۴۶ قانون کار).
+{0} is a mission on the same days.,{0} مأموریتی در همان روزهاست.
+Still correct after {0} changed.,پس از تغییر {0} همچنان درست است.
+Enter the hours.,ساعت‌ها را وارد کنید.
+Overtime is at most 4 hours a day (Labour Code Art. 59).,اضافه‌کاری حداکثر ۴ ساعت در روز است (مادهٔ ۵۹ قانون کار).
+{0} is the overtime of the same day. Amend it instead.,{0} اضافه‌کاری همان روز است. به جای آن، آن را اصلاح کنید.
+Has no contract under the Labour Code in this year.,در این سال قراردادی مشمول قانون کار ندارد.
+Took more leave last year than this year gives. Correct the balance first.,سال گذشته بیش از مرخصی امسال مرخصی گرفته است. ابتدا مانده را اصلاح کنید.
+Nobody is listed.,کسی فهرست نشده است.
+Name the yearly leave type in the Payroll Company Settings of {0} first.,ابتدا نوع مرخصی سالانه را در تنظیمات حقوق و دستمزد شرکت {0} تعیین کنید.
+{0} already allocates this year.,{0} مرخصی این سال را از قبل تخصیص داده است.
+{0}: {1} days of the year and {2} carried,{0}: {1} روز از امسال و {2} روز منتقل‌شده
+{0}. + means worked.,{0}. + یعنی کار کرده است.
+Equal,برابر
+Different,متفاوت
+Entered,واردشده
+Proposed,پیشنهادی
+What the Proposal Noticed,آنچه پیشنهاد دید
+"{0} changed after the work summary {1} was submitted. Amend it, or confirm that it is still correct.",{0} پس از ثبت کارکرد {1} تغییر کرد. آن را اصلاح کنید یا تأیید کنید که همچنان درست است.
+Outdated: {0},قدیمی: {0}
+Attendance Device Import,ورود اطلاعات دستگاه حضور و غیاب
+Device,دستگاه
+Where the device is. Stored with each check-in.,محل دستگاه. با هر تردد ذخیره می‌شود.
+"Excel or CSV. Columns: the person's number in the device (the Attendance Device ID of the employee), the date, the time, and optionally In or Out. The date may be Jalali or Gregorian, and may hold the time.",اکسل یا CSV. ستون‌ها: شمارهٔ شخص در دستگاه (شناسهٔ دستگاه حضور و غیاب کارمند)، تاریخ، ساعت و در صورت تمایل ورود یا خروج. تاریخ می‌تواند شمسی یا میلادی باشد و ساعت را هم در خود داشته باشد.
+The First Row Has Titles,سطر اول عنوان‌ها را دارد
+What the File Has,آنچه فایل دارد
+New Check-ins,ترددهای جدید
+Only the approver or an HR Manager submits it. Empty: the employee's leave approver.,فقط تأییدکننده یا مدیر منابع انسانی آن را ثبت می‌کند. اگر خالی باشد: تأییدکنندهٔ مرخصی کارمند.
+Approver,تأییدکننده
+Mission Order,حکم مأموریت
+Trip,سفر
+Destination,مقصد
+Distance (km),مسافت (کیلومتر)
+From the place of work.,از محل کار.
+Stays Overnight,شب اقامت دارد
+"Leave, attendance or a mission changed after the summary was submitted. Amend it, or confirm that it is still correct.",مرخصی، حضور و غیاب یا مأموریت پس از ثبت کارکرد تغییر کرد. آن را اصلاح کنید یا تأیید کنید که همچنان درست است.
+Overtime Request,درخواست اضافه‌کاری
+Date of the Work,تاریخ کار
+For example 2:30. At most 4 hours a day (Art. 59).,برای مثال 2:30. حداکثر ۴ ساعت در روز (مادهٔ ۵۹).
+Leave and Attendance,مرخصی و حضور و غیاب
+"Its balance is the leave balance of settlements and provisions, and hourly leave goes to it.",ماندهٔ آن ماندهٔ مرخصی تسویه‌ها و ذخیره‌هاست و مرخصی ساعتی از آن کسر می‌شود.
+Leave Only up to What Is Earned,مرخصی فقط تا میزان کسب‌شده
+Yearly leave is approved only up to the share of the year's days worked so far.,مرخصی سالانه فقط تا سهم روزهای کارکردهٔ سال تا کنون تأیید می‌شود.
+Overtime Needs Approval,اضافه‌کاری نیاز به تأیید دارد
+"The proposed work summary takes the smaller of the approved and the worked overtime, and lists the difference.",کارکرد پیشنهادی کمترِ اضافه‌کاری تأییدشده و انجام‌شده را می‌گیرد و تفاوت را فهرست می‌کند.
+Yearly Leave (Working Days),مرخصی سالانه (روز کاری)
+Of a full year (Art. 64: one month with four Fridays).,برای یک سال کامل (مادهٔ ۶۴: یک ماه با چهار جمعه).
+Yearly Leave in a Hard and Harmful Job,مرخصی سالانه در مشاغل سخت و زیان‌آور
+"Working days of a full year, as the official text says.",روزهای کاری یک سال کامل، مطابق متن رسمی.
+Yearly Leave Allocation,تخصیص مرخصی سالانه
+Yearly Leave Allocation Row,ردیف تخصیص مرخصی سالانه
+The yearly leave type of the payroll settings.,نوع مرخصی سالانهٔ تنظیمات حقوق و دستمزد.
+Everybody employed in the year under the Labour Code who has no allocation of the yearly leave type for it. Submitting makes their HRMS Leave Allocations.,همهٔ کسانی که در این سال مشمول قانون کار شاغل بوده‌اند و برای آن تخصیص مرخصی سالانه ندارند. ثبت، تخصیص‌های مرخصی HRMS آنان را می‌سازد.
+The first day employed in the year.,نخستین روز اشتغال در سال.
+Entitled,استحقاق
+"Days of the year, by the days employed.",روزهای سال، به نسبت روزهای اشتغال.
+"From the year before, at most 9 days (Art. 66).",از سال قبل، حداکثر ۹ روز (مادهٔ ۶۶).
+Above the Limit,بیش از سقف
+"Of the year before: lapses or is paid by the yearly settlement, as the policy says.",از سال قبل: طبق خط‌مشی، می‌سوزد یا با تسویهٔ سالانه پرداخت می‌شود.
+Allocated,تخصیص‌یافته
+Propose from Attendance,پیشنهاد از حضور و غیاب
+{0} changed after this summary was submitted.,{0} پس از ثبت این کارکرد تغییر کرد.
+Still Correct,همچنان درست است
+Choose the company and the year first.,ابتدا شرکت و سال را انتخاب کنید.
+Paid by the Social Security Organization,پرداخت توسط سازمان تأمین اجتماعی
+Part of the Day,نوبت روز
+Imported by,واردشده با
+Sick and maternity leave: the employer pays nothing for these days.,مرخصی استعلاجی و زایمان: کارفرما برای این روزها چیزی نمی‌پردازد.
+Morning,صبح
+Evening,عصر
+Night,شب
+For the premium of people who rotate between parts of the day (Labour Code Art. 56).,برای فوق‌العادهٔ نوبت‌کاری کسانی که میان نوبت‌های روز جابه‌جا می‌شوند (مادهٔ ۵۶ قانون کار).
+Made by the Payroll Month: the hourly leave of the approved months of the year.,ساخته‌شده توسط ماه حقوق: مرخصی ساعتی ماه‌های تأییدشدهٔ سال.
+Jalali Attendance Sheet,برگهٔ حضور و غیاب شمسی
+Proposed and Entered Work,کارکرد پیشنهادی و واردشده
+Present,حاضر
+Absent,غایب
+Mission,مأموریت
+Paid Leave,مرخصی با حقوق
+Unpaid Leave,مرخصی بدون حقوق
+Paid by the SSO,پرداخت تأمین اجتماعی
+Rest Day,روز استراحت
+Holiday,تعطیل
+P,ح,Attendance Sheet
+A,غ,Attendance Sheet
+L,م,Attendance Sheet
+U,ب,Attendance Sheet
+S,ا,Attendance Sheet
+M,ما,Attendance Sheet
+R,ج,Attendance Sheet
+H,ت,Attendance Sheet

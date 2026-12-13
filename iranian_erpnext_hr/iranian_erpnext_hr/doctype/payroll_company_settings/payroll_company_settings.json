@@ -22,8 +22,12 @@
   "voucher_detail",
   "column_accounting",
   "advance_type",
-  "section_settlement",
+  "section_leave",
   "yearly_leave_type",
+  "leave_up_to_earned",
+  "column_leave",
+  "overtime_needs_approval",
+  "section_settlement",
   "column_provisions",
   "eid_provision",
   "severance_provision",
@@ -133,16 +137,37 @@
    "description": "Advances and on-account payments are deducted with it."
   },
   {
-   "fieldname": "section_settlement",
+   "fieldname": "section_leave",
    "fieldtype": "Section Break",
-   "label": "Settlement and Provisions"
+   "label": "Leave and Attendance"
   },
   {
    "fieldname": "yearly_leave_type",
    "fieldtype": "Link",
    "label": "Yearly Leave Type",
    "options": "Leave Type",
-   "description": "The settlement proposes the balance of this leave type. Without it the balance is entered."
+   "description": "Its balance is the leave balance of settlements and provisions, and hourly leave goes to it."
+  },
+  {
+   "fieldname": "leave_up_to_earned",
+   "fieldtype": "Check",
+   "label": "Leave Only up to What Is Earned",
+   "description": "Yearly leave is approved only up to the share of the year's days worked so far."
+  },
+  {
+   "fieldname": "column_leave",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "overtime_needs_approval",
+   "fieldtype": "Check",
+   "label": "Overtime Needs Approval",
+   "description": "The proposed work summary takes the smaller of the approved and the worked overtime, and lists the difference."
+  },
+  {
+   "fieldname": "section_settlement",
+   "fieldtype": "Section Break",
+   "label": "Settlement and Provisions"
   },
   {
    "fieldname": "column_provisions",
@@ -179,7 +204,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-13 19:00:00.000000",
+ "modified": "2026-12-14 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Company Settings",

@@ -181,13 +181,10 @@ def eid_paid(employee, day, leave_out=None):
 
 
 def leave_balance(employee, company, day):
-	"""The balance of the settings' yearly leave type, or None when the settings name none."""
-	leave_type = frappe.get_cached_value("Payroll Company Settings", company, "yearly_leave_type")
-	if not leave_type:
-		return None
-	from hrms.hr.doctype.leave_application.leave_application import get_leave_balance_on
+	"""The yearly leave balance earned up to the day, or None when the settings name no yearly leave type."""
+	from iranian_erpnext_hr.attendance import leave
 
-	return flt(get_leave_balance_on(employee, leave_type, getdate(day)))
+	return leave.balance(employee, company, day)
 
 
 def wage_values(day):

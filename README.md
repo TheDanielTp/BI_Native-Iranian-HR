@@ -2,7 +2,7 @@
 
 Iranian HR and payroll for ERPNext and Frappe HR
 
-The design is in the `rahparvaz` app: `docs/hr_payroll_design.md`. Built so far are its slices 0 to 5: the connection to Frappe HR,
+The design is in the `rahparvaz` app: `docs/hr_payroll_design.md`. Built so far are its slices 0 to 6: the connection to Frappe HR,
 the roles and permissions, the legal parameters, the payroll policy of a company, the calculation, the personnel side (file, contracts,
 personnel orders, group orders, headcount, holidays, Excel import), and the monthly run (work summaries, single amounts, deduction
 plans, opening balances, the Payroll Month with its steps and locks, salary slips with a stored calculation, recalculation of closed
@@ -10,8 +10,9 @@ months, the payroll register, variance and deductions reports, and the Persian p
 a month with a check before it, payments of wages in parts, advances, remittances to the social security organization, the tax office
 and other payees, and the reports of cost by site and unpaid wages), and the statutory side (insurance and tax lists with their supplementary and
 correction lists, filing a month, settlements at termination, yearly and for past years, provisions for Eid, severance and leave,
-the statutory check and the group headcount and cost report). The files for the authorities are not made yet: their formats are not
-known (D7).
+the statutory check and the group headcount and cost report), and leave and attendance (the yearly leave of a Jalali year, hourly
+leave, mission orders, overtime requests, check-ins from attendance devices, and the work summary proposed from all of them). The
+files for the authorities are not made yet: their formats are not known (D7).
 
 Installing the app changes permissions for the whole site: HR User no longer sees pay, HR Manager sees personnel orders but no salary
 slips, the payroll roles need a user permission for their company, and the pay reports of Frappe HR are closed.
@@ -28,6 +29,7 @@ slips, the payroll roles need a user permission for their company, and the pay r
 | `posting` | Accounts of the account sets, the vouchers of a month, what is still owed, and the vouchers' link to their document |
 | `filing` | The insurance and tax lists built from the records, and the month's move to Filed |
 | `settlement` | A person's case at a settlement, its calculation, yearly settlements in bulk, and provisions |
+| `attendance` | The Jalali year of leave, hourly leave in the balance, one day against its shift, device files, and the proposed work summary |
 | `setup`, `access.py` | Roles, permissions, and who sees which records |
 | `problems.py` | Trying something that may be refused, and keeping the reason, for lists of problems |
 
@@ -44,6 +46,8 @@ The calculation needs no site. Its worked cases are in `iranian_erpnext_hr/tests
 ```bash
 python -m unittest iranian_erpnext_hr.tests.test_engine_cases iranian_erpnext_hr.tests.test_engine_result iranian_erpnext_hr.tests.test_engine_parts iranian_erpnext_hr.tests.test_engine_settlement
 ```
+
+The clock of a day needs no site either: `TestDay` in `iranian_erpnext_hr/tests/test_attendance.py`.
 
 ### Installation
 

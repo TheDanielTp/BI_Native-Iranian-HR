@@ -1,0 +1,188 @@
+{
+ "actions": [],
+ "autoname": "DEVICE-IMPORT-.#####",
+ "creation": "2026-12-14 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "device",
+  "column_head",
+  "file",
+  "first_row_is_header",
+  "section_result",
+  "lines",
+  "number_of_people",
+  "column_result",
+  "new_checkins",
+  "already_there",
+  "column_times",
+  "first_time",
+  "last_time",
+  "section_problems",
+  "problems",
+  "section_end",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "device",
+   "fieldtype": "Data",
+   "label": "Device",
+   "description": "Where the device is. Stored with each check-in."
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "file",
+   "fieldtype": "Attach",
+   "label": "File",
+   "reqd": 1,
+   "description": "Excel or CSV. Columns: the person's number in the device (the Attendance Device ID of the employee), the date, the time, and optionally In or Out. The date may be Jalali or Gregorian, and may hold the time."
+  },
+  {
+   "fieldname": "first_row_is_header",
+   "fieldtype": "Check",
+   "label": "The First Row Has Titles",
+   "default": "1"
+  },
+  {
+   "fieldname": "section_result",
+   "fieldtype": "Section Break",
+   "label": "What the File Has",
+   "depends_on": "eval:doc.lines"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Int",
+   "label": "Lines",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "number_of_people",
+   "fieldtype": "Int",
+   "label": "People",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_result",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "new_checkins",
+   "fieldtype": "Int",
+   "label": "New Check-ins",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "already_there",
+   "fieldtype": "Int",
+   "label": "Already Imported",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_times",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "first_time",
+   "fieldtype": "Datetime",
+   "label": "First",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "last_time",
+   "fieldtype": "Datetime",
+   "label": "Last",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_problems",
+   "fieldtype": "Section Break",
+   "label": "Problems",
+   "depends_on": "eval:doc.problems && doc.problems.length"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Table",
+   "label": "Problems",
+   "options": "Payroll Month Problem",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_end",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Attendance Device Import",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-14 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Attendance Device Import",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "device",
+ "track_changes": 1
+}

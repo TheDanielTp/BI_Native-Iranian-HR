@@ -447,6 +447,9 @@ PARAMETERS = {
 		"seniority_per_day": 166_667,
 		"eid_days": 60,
 		"eid_cap_days": 90,
+		# made-up test values; a company enters those of the official text
+		"yearly_leave_days": 26,
+		"hard_job_leave_days": 30,
 	},
 	"Social Security": {
 		"employee_rate": 7,

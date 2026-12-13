@@ -158,6 +158,8 @@ class SheetInput:
 		file.check_permission("read")
 		found = read(doc, self.TABLE, file.get_content())
 		if save:
+			if doc.meta.has_field("source"):
+				doc.source = "Excel"
 			doc.save()
 		else:
 			doc.run_method("validate")  # the same refusals as when it is saved

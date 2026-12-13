@@ -4,6 +4,7 @@ from frappe.model.document import Document
 from frappe.utils import escape_html, getdate
 from rahparvaz.localization.calendar import format_jalali
 
+from iranian_erpnext_hr.attendance import propose
 from iranian_erpnext_hr.inputs import sheet, times, work
 from iranian_erpnext_hr.payroll import locks
 from iranian_erpnext_hr.payroll.calculation import jalali
@@ -169,6 +170,27 @@ class MonthlyWorkSummary(sheet.SheetInput, Document):
 		for row in self.rows:
 			row.employee_name = frappe.get_cached_value("Employee", row.employee, "employee_name")
 		self.number_of_people = len({row.employee for row in self.rows})
+
+	@frappe.whitelist()
+	def propose(self) -> None:
+		"""Fill in the rows from leave, missions, overtime approvals, attendance and check-ins (design 12)."""
+		self.list_employees()
+		if self.docstatus or not self.rows:
+			return
+		month = jalali(self.payroll_month)
+		for row in self.rows:
+			first, last = getdate(row.from_date or month.start), getdate(row.to_date or month.end)
+			row.update({"from_date": first, "to_date": last, **propose.row(row.employee, first, last)})
+		self.source = "Attendance"
+
+	@frappe.whitelist(methods=["POST"])
+	def still_correct(self) -> None:
+		"""Leave or attendance changed after the summary was submitted, and somebody checked that it is still correct."""
+		self.check_permission("submit")
+		if self.docstatus != 1 or not self.outdated:
+			return
+		self.add_comment("Comment", _("Still correct after {0} changed.").format(self.outdated_by))
+		self.db_set({"outdated": 0, "outdated_by": None})
 
 	def people_with_work(self):
 		summaries = frappe.get_all(
