@@ -1,0 +1,135 @@
+[
+	{
+		"name": "example 1 of the design",
+		"set": {"segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 2, "segments.0.work.0.overtime_minutes": 1200},
+		"working": {"SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "2*3*5541850", "OVERTIME": "r(20*(5541850+166667)/(22/3)*140/100)", "insurable": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+OVERTIME"},
+		"net": 271108070,
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "MARRIAGE": 5000000, "OVERTIME": 21796156, "SSO_EE": 17903213, "SSO_ER": 51152037, "SSO_UN": 7672805, "CHILD": 33251100}
+	},
+	{
+		"name": "example 1 with 7.33 hours in a day",
+		"set": {"segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 2, "segments.0.work.0.overtime_minutes": 1200, "policy.hours_in_day": "7.33"},
+		"working": {"SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "2*3*5541850", "OVERTIME": "r(20*(5541850+166667)/7.33*140/100)", "insurable": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+OVERTIME"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "MARRIAGE": 5000000, "OVERTIME": 21806068, "SSO_EE": 17903907, "SSO_ER": 51154019, "SSO_UN": 7673103, "CHILD": 33251100}
+	},
+	{
+		"name": "example 1 with premiums on the total wage",
+		"set": {"segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 2, "segments.0.work.0.overtime_minutes": 1200, "policy.premium_base": "total"},
+		"working": {"SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "2*3*5541850", "OVERTIME": "r(20*(5541850+166667+(30000000+22000000+5000000)/31)/(22/3)*140/100)", "insurable": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+OVERTIME"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "MARRIAGE": 5000000, "OVERTIME": 28816684, "SSO_EE": 18394650, "SSO_ER": 52556142, "SSO_UN": 7883421, "CHILD": 33251100}
+	},
+	{
+		"name": "example 1 with premiums on the total wage and 7.33 hours",
+		"set": {"segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 2, "segments.0.work.0.overtime_minutes": 1200, "policy.premium_base": "total", "policy.hours_in_day": "7.33"},
+		"working": {"SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "2*3*5541850", "OVERTIME": "r(20*(5541850+166667+(30000000+22000000+5000000)/31)/7.33*140/100)", "insurable": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+OVERTIME"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "MARRIAGE": 5000000, "OVERTIME": 28829788, "SSO_EE": 18395567, "SSO_ER": 52558763, "SSO_UN": 7883814, "CHILD": 33251100}
+	},
+	{
+		"name": "total wage of a day when months count 30 days",
+		"set": {"segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 2, "segments.0.work.0.overtime_minutes": 1200, "policy.premium_base": "total", "policy.part_month": "thirty"},
+		"working": {"SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "2*3*5541850", "OVERTIME": "r(20*(5541850+166667+57000000/30)/(22/3)*140/100)", "insurable": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+OVERTIME"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "MARRIAGE": 5000000, "OVERTIME": 29050701, "SSO_EE": 18411031, "SSO_ER": 52602946, "SSO_UN": 7890442, "CHILD": 33251100}
+	},
+	{
+		"name": "ten and a half hours of overtime",
+		"set": {"segments.0.work.0.overtime_minutes": 630},
+		"working": {"OVERTIME": "r(10.5*5541850/(22/3)*140/100)", "insurable": "BASE+HOUSING+GOODS+OVERTIME"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "OVERTIME": 11108890, "SSO_EE": 16443437, "SSO_ER": 46981248, "SSO_UN": 7047187}
+	},
+	{
+		"name": "a job allowance is part of the fixed wage",
+		"set": {"segments.0.work.0.overtime_minutes": 600, "segments.0.items": [{"item": "JOB", "unit": "month", "amount": 31000000}]},
+		"working": {"JOB": "31000000", "OVERTIME": "r(10*(5541850+1000000)/(22/3)*140/100)", "insurable": "BASE+HOUSING+GOODS+JOB+OVERTIME"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "JOB": 31000000, "OVERTIME": 12488986, "SSO_EE": 18710044, "SSO_ER": 53457267, "SSO_UN": 8018590}
+	},
+	{
+		"name": "a transport allowance is not part of the fixed wage",
+		"set": {"segments.0.work.0.overtime_minutes": 600, "segments.0.items": [{"item": "TRANSPORT", "unit": "month", "amount": 31000000}]},
+		"working": {"TRANSPORT": "31000000", "OVERTIME": "r(10*5541850/(22/3)*140/100)", "insurable": "BASE+HOUSING+GOODS+TRANSPORT+OVERTIME"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "TRANSPORT": 31000000, "OVERTIME": 10579895, "SSO_EE": 18576407, "SSO_ER": 53075449, "SSO_UN": 7961317}
+	},
+	{
+		"name": "night work",
+		"set": {"segments.0.work.0.night_minutes": 480},
+		"working": {"NIGHT": "r(8*5541850/(22/3)*35/100)", "insurable": "BASE+HOUSING+GOODS+NIGHT"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "NIGHT": 2115979, "SSO_EE": 15813933, "SSO_ER": 45182666, "SSO_UN": 6777400}
+	},
+	{
+		"name": "work on Friday",
+		"set": {"segments.0.work.0.friday_minutes": 480},
+		"working": {"FRIDAY": "r(8*5541850/(22/3)*40/100)", "insurable": "BASE+HOUSING+GOODS+FRIDAY"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "FRIDAY": 2418262, "SSO_EE": 15835093, "SSO_ER": 45243122, "SSO_UN": 6786468}
+	},
+	{
+		"name": "work on a holiday, premium of 40%",
+		"set": {"segments.0.work.0.holiday_minutes": 480},
+		"working": {"HOLIDAY": "r(8*5541850/(22/3)*140/100)", "insurable": "BASE+HOUSING+GOODS+HOLIDAY"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "HOLIDAY": 8463916, "SSO_EE": 16258289, "SSO_ER": 46452253, "SSO_UN": 6967838}
+	},
+	{
+		"name": "work on a holiday, premium of 96%",
+		"set": {"segments.0.work.0.holiday_minutes": 480, "policy.holiday_premium": "96/100"},
+		"working": {"HOLIDAY": "r(8*5541850/(22/3)*196/100)", "insurable": "BASE+HOUSING+GOODS+HOLIDAY"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "HOLIDAY": 11849483, "SSO_EE": 16495278, "SSO_ER": 47129367, "SSO_UN": 7069405}
+	},
+	{
+		"name": "shift allowance: morning and evening",
+		"set": {"segments.0.work.0.shift_days": {"morning_evening": 31}},
+		"working": {"SHIFT": "r(31*5541850*10/100)", "insurable": "BASE+HOUSING+GOODS+SHIFT"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SHIFT": 17179735, "SSO_EE": 16868396, "SSO_ER": 48195417, "SSO_UN": 7229313}
+	},
+	{
+		"name": "shift allowance: all three shifts",
+		"set": {"segments.0.work.0.shift_days": {"all_three": 31}},
+		"working": {"SHIFT": "r(31*5541850*15/100)", "insurable": "BASE+HOUSING+GOODS+SHIFT"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SHIFT": 25769603, "SSO_EE": 17469687, "SSO_ER": 49913391, "SSO_UN": 7487009}
+	},
+	{
+		"name": "shift allowance: night with morning or evening",
+		"set": {"segments.0.work.0.shift_days": {"with_night": 31}},
+		"working": {"SHIFT": "r(31*5541850*22.5/100)", "insurable": "BASE+HOUSING+GOODS+SHIFT"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SHIFT": 38654404, "SSO_EE": 18371623, "SSO_ER": 52490351, "SSO_UN": 7873553}
+	},
+	{
+		"name": "two shift patterns in one month",
+		"set": {"segments.0.work.0.shift_days": {"morning_evening": 10, "with_night": 21}},
+		"working": {"SHIFT": "r(10*5541850*10/100+21*5541850*22.5/100)", "insurable": "BASE+HOUSING+GOODS+SHIFT"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SHIFT": 31727091, "SSO_EE": 17886711, "SSO_ER": 51104888, "SSO_UN": 7665733}
+	},
+	{
+		"name": "shift allowance on the total wage",
+		"set": {"segments.0.work.0.shift_days": {"all_three": 31}, "policy.shift_base": "total"},
+		"working": {"SHIFT": "r((31*5541850+52000000)*15/100)", "insurable": "BASE+HOUSING+GOODS+SHIFT"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SHIFT": 33569603, "SSO_EE": 18015687, "SSO_ER": 51473391, "SSO_UN": 7721009}
+	},
+	{
+		"name": "shift allowance in an Esfand paid for 30 days",
+		"set": {"month": 12, "days": 29, "segments.0.last_day": 29, "segments.0.work.0.days": 29, "policy.esfand_days": 30, "segments.0.work.0.shift_days": {"all_three": 29}},
+		"working": {"BASE": "30*5541850", "SHIFT": "r(30*5541850*15/100)", "insurable": "BASE+HOUSING+GOODS+SHIFT"},
+		"expect": {"BASE": 166255500, "HOUSING": 30000000, "GOODS": 22000000, "SHIFT": 24938325, "SSO_EE": 17023568, "SSO_ER": 48638765, "SSO_UN": 7295815}
+	},
+	{
+		"name": "night work beside some shift days",
+		"set": {"segments.0.work.0.shift_days": {"all_three": 10}, "segments.0.work.0.night_minutes": 60},
+		"working": {"SHIFT": "r(10*5541850*15/100)", "NIGHT": "r(5541850/(22/3)*35/100)", "insurable": "BASE+HOUSING+GOODS+SHIFT+NIGHT"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SHIFT": 8312775, "NIGHT": 264497, "SSO_EE": 16266224, "SSO_ER": 46474924, "SSO_UN": 6971239}
+	},
+	{
+		"name": "overtime before and after a raise",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 15, "overtime_minutes": 300}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 6000000, "work": [{"site": "A", "workshop": "W1", "days": 16, "overtime_minutes": 600}]}]},
+		"working": {"BASE": "15*5541850+16*6000000", "OVERTIME": "r((5*5541850+10*6000000)/(22/3)*140/100)", "insurable": "BASE+HOUSING+GOODS+OVERTIME"},
+		"expect": {"BASE": 179127750, "HOUSING": 30000000, "GOODS": 22000000, "OVERTIME": 16744493, "SSO_EE": 17351057, "SSO_ER": 49574449, "SSO_UN": 7436167}
+	},
+	{
+		"name": "three mission days at the fixed wage",
+		"set": {"segments.0.work.0.mission_days": 3, "segments.0.seniority": 166667},
+		"working": {"SENIORITY": "31*166667", "MISSION": "3*(5541850+166667)", "insurable": "BASE+SENIORITY+HOUSING+GOODS"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "SSO_EE": 16027482, "SSO_ER": 45792805, "SSO_UN": 6868921, "MISSION": 17125551}
+	},
+	{
+		"name": "three mission days at a higher rate of the order",
+		"set": {"segments.0.work.0.mission_days": 3, "segments.0.items": [{"item": "MISSION", "unit": "day", "amount": 9000000}]},
+		"working": {"MISSION": "3*9000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "MISSION": 27000000}
+	}
+]

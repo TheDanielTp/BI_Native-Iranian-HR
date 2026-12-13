@@ -2,12 +2,50 @@
 
 Iranian HR and payroll for ERPNext and Frappe HR
 
+The design is in the `rahparvaz` app: `docs/hr_payroll_design.md`. Built so far are its slices 0 to 3: the connection to Frappe HR,
+the roles and permissions, the legal parameters, the payroll policy of a company, the calculation, the personnel side (file, contracts,
+personnel orders, group orders, headcount, holidays, Excel import), and the monthly run (work summaries, single amounts, deduction
+plans, opening balances, the Payroll Month with its steps and locks, salary slips with a stored calculation, recalculation of closed
+months, the payroll register, variance and deductions reports, and the Persian payslip). Posting to the ledger (slice 4) and the
+insurance and tax lists (slice 5) are not built yet: until then a month can only be closed as a trial, beside another payroll system.
+
+Installing the app changes permissions for the whole site: HR User no longer sees pay, HR Manager sees personnel orders but no salary
+slips, the payroll roles need a user permission for their company, and the pay reports of Frappe HR are closed.
+
+| Package | Content |
+|---|---|
+| `engine` | The calculation: one person's month in, amounts with their explanation out. Plain Python without Frappe |
+| `snapshot` | From the documents to what the engine needs: which version applies, what it says, and translated messages |
+| `personnel` | Which contract and order apply on a day, raises and seniority steps, headcount, reminders, Excel import, prints |
+| `inputs` | What a month is calculated from: work summaries, single amounts, deduction plans, and filling them in with Excel |
+| `payroll` | Jalali months, the Payroll Month and its steps, the locks, and the recalculation of earlier months |
+| `records` | The stored calculations, and what later months, reports and payslips read from them |
+| `hrms_adapter` | The extensions of Salary Slip and Payroll Entry, and the check that they fit the installed Frappe HR |
+| `posting` | The draft posting of a payroll |
+| `setup`, `access.py` | Roles, permissions, and who sees which records |
+| `problems.py` | Trying something that may be refused, and keeping the reason, for lists of problems |
+
+### Tests
+
+Run them on a site without real data:
+
+```bash
+bench --site $TEST_SITE run-tests --app iranian_erpnext_hr
+```
+
+The calculation needs no site. Its worked cases are in `iranian_erpnext_hr/tests/cases`, each with the working of its amounts:
+
+```bash
+python -m unittest iranian_erpnext_hr.tests.test_engine_cases iranian_erpnext_hr.tests.test_engine_result iranian_erpnext_hr.tests.test_engine_parts
+```
+
 ### Installation
 
 You can install this app using the [bench](https://github.com/frappe/bench) CLI:
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
+# erpnext, hrms and rahparvaz must be on the bench first
 bench get-app $URL_OF_THIS_REPO --branch version-16
 bench install-app iranian_erpnext_hr
 ```

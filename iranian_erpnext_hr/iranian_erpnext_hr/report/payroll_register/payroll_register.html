@@ -1,0 +1,49 @@
+<style>
+	.register { font-size: 8px; }
+	.register h3 { text-align: center; margin: 0 0 6px; font-size: 14px; }
+	.register table { width: 100%; border-collapse: collapse; }
+	.register th, .register td { border: 1px solid #888; padding: 2px 3px; vertical-align: top; }
+	.register th { background: #f3f3f3; font-weight: normal; }
+	.register td.text-right { white-space: nowrap; }
+	.register tr { page-break-inside: avoid; }
+	.register tr.total td { font-weight: bold; }
+	.register table.sign { margin-top: 40px; }
+	.register table.sign td { border: 0; border-top: 1px solid #777; text-align: center; width: 33%; }
+</style>
+{% var months = ["Farvardin", "Ordibehesht", "Khordad", "Tir", "Mordad", "Shahrivar", "Mehr", "Aban", "Azar", "Dey", "Bahman", "Esfand"]; %}
+{% var parts = filters.payroll_month.split("-").slice(-2); %}
+{% var shown = report.get_columns_for_print().filter((column) => !["employee", "site"].includes(column.fieldname)); %}
+<div class="register">
+	<h3>{%= __("Payroll Register") %} {%= __(months[cint(parts[1]) - 1]) %} {%= parts[0] %}{% if (filters.site) { %} - {%= filters.site %}{% } %}</h3>
+	<table>
+		<thead>
+			<tr>
+				<th></th>
+				{% for (var i = 0; i < shown.length; i++) { %}<th>{%= shown[i].label %}</th>{% } %}
+				<th style="width: 60px">{%= __("Signature") %}</th>
+			</tr>
+		</thead>
+		<tbody>
+			{% for (var r = 0; r < data.length; r++) { var row = data[r]; var total = row.is_total_row; %}
+			<tr class="{%= total ? "total" : "" %}">
+				<td>{%= total ? "" : r + 1 %}</td>
+				{% for (var i = 0; i < shown.length; i++) { var column = shown[i]; var value = row[column.fieldname]; %}
+				{% if (column.fieldname === "employee_name") { %}
+				<td>{%= total ? __("Total") : frappe.utils.escape_html(value || "") %}</td>
+				{% } else { %}
+				<td class="text-right">{%= value ? format_number(value, null, 0) : "" %}</td>
+				{% } %}
+				{% } %}
+				<td></td>
+			</tr>
+			{% } %}
+		</tbody>
+	</table>
+	<table class="sign">
+		<tr>
+			<td>{%= __("Prepared by") %}</td>
+			<td>{%= __("Checked by") %}</td>
+			<td>{%= __("Approved by") %}</td>
+		</tr>
+	</table>
+</div>

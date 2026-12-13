@@ -1,0 +1,64 @@
+[
+	{
+		"name": "housing raised after Farvardin was closed (example 4 of the design), insured in Farvardin",
+		"set": {"policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 200000000, "employee": 14000000, "employer": 40000000, "unemployment": 6000000}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}]},
+		"working": {"RETRO": "21000000", "SSO_EE": "r(insured*7/100)+1470000", "SSO_ER": "r(insured*20/100)+4200000", "SSO_UN": "r(insured*3/100)+630000"},
+		"months": {"RETRO": {"1405/01": 21000000}, "SSO_EE": {"1405/01": 1470000}, "SSO_ER": {"1405/01": 4200000}, "SSO_UN": {"1405/01": 630000}},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 17135815, "SSO_ER": 48959470, "SSO_UN": 7343921, "RETRO": 21000000}
+	},
+	{
+		"name": "the same, insured in the month paid",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}]},
+		"working": {"RETRO": "21000000", "insurable": "BASE+HOUSING+GOODS+RETRO"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "RETRO": 21000000, "SSO_EE": 17135815, "SSO_ER": 48959470, "SSO_UN": 7343921}
+	},
+	{
+		"name": "Farvardin was already at the ceiling: no insurance on the difference",
+		"set": {"policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 1300000000, "employee": 84180702, "employer": 240516290, "unemployment": 36077444}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}]},
+		"working": {"RETRO": "21000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "RETRO": 21000000}
+	},
+	{
+		"name": "a difference that crosses the ceiling of its month",
+		"set": {"policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 1200000000, "employee": 84000000, "employer": 240000000, "unemployment": 36000000}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}]},
+		"working": {"RETRO": "21000000", "SSO_EE": "r(insured*7/100)+r(31*38792950*7/100)-84000000", "SSO_ER": "r(insured*20/100)+r(31*38792950*20/100)-240000000", "SSO_UN": "r(insured*3/100)+r(31*38792950*3/100)-36000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15846517, "SSO_ER": 45275760, "SSO_UN": 6791365, "RETRO": 21000000}
+	},
+	{
+		"name": "taxed in the month paid, insured where it belongs",
+		"set": {"segments.0.wage": 40000000, "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 600000000, "employee": 42000000, "employer": 120000000, "unemployment": 18000000}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}], "policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "paid"},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS+RETRO-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "RETRO": "21000000", "SSO_EE": "r(insured*7/100)+1470000", "SSO_ER": "r(insured*20/100)+4200000", "SSO_UN": "r(insured*3/100)+630000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 85650702, "SSO_ER": 244716290, "SSO_UN": 36707444, "RETRO": 21000000, "TAX": 116837325}
+	},
+	{
+		"name": "insured and taxed in the month it belongs to",
+		"set": {"segments.0.wage": 40000000, "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 600000000, "employee": 42000000, "employer": 120000000, "unemployment": 18000000}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}], "policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "belongs", "earlier_tax": [{"year": 1405, "month": 1, "taxable": 558000000, "tax": 15800000, "months": "1", "parameters": {"brackets": [{"above": 4800000000, "rate": "10/100"}, {"above": 9600000000, "rate": "15/100"}, {"above": 12000000000, "rate": "20/100"}, {"above": 14400000000, "rate": "25/100"}, {"above": 16800000000, "rate": "30/100"}], "eid_part": "1/12", "non_cash_part": "2/12", "other_employer_rate": "10/100"}}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-(SSO_EE-1470000)", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)+old", "RETRO": "21000000", "SSO_EE": "r(insured*7/100)+1470000", "SSO_ER": "r(insured*20/100)+4200000", "SSO_UN": "r(insured*3/100)+630000", "then": "558000000+21000000-1470000", "old": "r((then-400000000)*10/100)-15800000"},
+		"months": {"TAX": {"1405/01": 1953000}},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 85650702, "SSO_ER": 244716290, "SSO_UN": 36707444, "TAX": 113907825, "RETRO": 21000000}
+	},
+	{
+		"name": "insured in the month paid, taxed in the month it belongs to",
+		"set": {"segments.0.wage": 40000000, "policy.difference_insured_in": "paid", "policy.difference_taxed_in": "belongs", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_tax": [{"year": 1405, "month": 1, "taxable": 558000000, "tax": 15800000, "months": "1", "parameters": {"brackets": [{"above": 4800000000, "rate": "10/100"}, {"above": 9600000000, "rate": "15/100"}, {"above": 12000000000, "rate": "20/100"}, {"above": 14400000000, "rate": "25/100"}, {"above": 16800000000, "rate": "30/100"}], "eid_part": "1/12", "non_cash_part": "2/12", "other_employer_rate": "10/100"}}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)+2100000", "RETRO": "21000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 114054825, "RETRO": 21000000}
+	},
+	{
+		"name": "year to date, a difference of the same year is taxed with the year",
+		"set": {"segments.0.wage": 40000000, "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 600000000, "employee": 42000000, "employer": 120000000, "unemployment": 18000000}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}], "policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "belongs", "policy.tax_method": "year_to_date", "year_before": {"months": "1", "taxable": 558000000, "tax": 15800000}},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-(SSO_EE-1470000)", "TAX": "r(80000000+(y-1600000000)*15/100)-15800000", "RETRO": "21000000", "SSO_EE": "r(insured*7/100)+1470000", "SSO_ER": "r(insured*20/100)+4200000", "SSO_UN": "r(insured*3/100)+630000", "y": "BASE+HOUSING+GOODS+RETRO-SSO_EE+558000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 85650702, "SSO_ER": 244716290, "SSO_UN": 36707444, "RETRO": 21000000, "TAX": 92002395}
+	},
+	{
+		"name": "year to date, a difference of last year is taxed with last year",
+		"set": {"segments.0.wage": 40000000, "policy.tax_method": "year_to_date", "policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "belongs", "month": 1, "differences": [{"year": 1404, "month": 12, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1404, "month": 12, "workshop": "W1", "settled": {"insurable": 600000000, "employee": 42000000, "employer": 120000000, "unemployment": 18000000}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}], "earlier_tax": [{"year": 1404, "month": 12, "taxable": 6000000000, "tax": 120000000, "months": "12", "parameters": {"brackets": [{"above": 4800000000, "rate": "10/100"}, {"above": 9600000000, "rate": "15/100"}, {"above": 12000000000, "rate": "20/100"}, {"above": 14400000000, "rate": "25/100"}, {"above": 16800000000, "rate": "30/100"}], "eid_part": "1/12", "non_cash_part": "2/12", "other_employer_rate": "10/100"}}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-(SSO_EE-1470000)", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)+r((21000000-1470000)*10/100)", "RETRO": "21000000", "SSO_EE": "r(insured*7/100)+1470000", "SSO_ER": "r(insured*20/100)+4200000", "SSO_UN": "r(insured*3/100)+630000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 85650702, "SSO_ER": 244716290, "SSO_UN": 36707444, "TAX": 113907825, "RETRO": 21000000}
+	},
+	{
+		"name": "one item of the month went up and another down",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}, {"year": 1405, "month": 1, "corrects": "JOB", "site": "A", "workshop": "W1", "amount": -5000000, "insurable": -5000000, "taxable": -5000000}]},
+		"working": {"RETRO": "16000000", "insurable": "BASE+HOUSING+GOODS+RETRO"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "RETRO": 16000000, "SSO_EE": 16785815, "SSO_ER": 47959470, "SSO_UN": 7193921}
+	}
+]

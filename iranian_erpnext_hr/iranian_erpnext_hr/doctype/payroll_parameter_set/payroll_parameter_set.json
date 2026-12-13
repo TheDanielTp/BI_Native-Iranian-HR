@@ -1,0 +1,317 @@
+{
+ "actions": [],
+ "autoname": "PAYROLL-PARAMETERS-.####",
+ "creation": "2026-12-08 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "subject",
+  "effective_from",
+  "issued_on",
+  "column_source",
+  "document_number",
+  "evidence",
+  "attachment",
+  "section_wage",
+  "minimum_daily_wage",
+  "seniority_per_day",
+  "child_days",
+  "column_wage",
+  "housing",
+  "goods",
+  "marriage",
+  "section_raise",
+  "raise_rate",
+  "column_raise",
+  "raise_per_day",
+  "section_tiers",
+  "tiers",
+  "section_insurance",
+  "employee_rate",
+  "employer_rate",
+  "unemployment_rate",
+  "column_insurance",
+  "daily_minimum",
+  "daily_maximum",
+  "section_tax",
+  "brackets",
+  "section_tax_limits",
+  "eid_twelfths",
+  "non_cash_twelfths",
+  "column_tax_limits",
+  "other_employer_rate",
+  "section_record",
+  "submitted_on",
+  "column_record",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "subject",
+   "fieldtype": "Select",
+   "label": "Subject",
+   "options": "\nWage\nSocial Security\nSalary Tax",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Date",
+   "label": "Issued On",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Later than the effective date for a change that applies backwards."
+  },
+  {
+   "fieldname": "column_source",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "document_number",
+   "fieldtype": "Data",
+   "label": "Document Number"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Select",
+   "label": "Evidence",
+   "options": "\nOfficial Text\nOfficial Document from a Mirror\nSecondary Source",
+   "in_list_view": 1,
+   "description": "Where the numbers were read. Check a secondary source against the official document before the first payroll."
+  },
+  {
+   "fieldname": "attachment",
+   "fieldtype": "Attach",
+   "label": "Attachment"
+  },
+  {
+   "fieldname": "section_wage",
+   "fieldtype": "Section Break",
+   "label": "Wage",
+   "depends_on": "eval:doc.subject=='Wage'"
+  },
+  {
+   "fieldname": "minimum_daily_wage",
+   "fieldtype": "Currency",
+   "label": "Minimum Daily Wage",
+   "precision": "0"
+  },
+  {
+   "fieldname": "seniority_per_day",
+   "fieldtype": "Currency",
+   "label": "Seniority Base per Day",
+   "precision": "0"
+  },
+  {
+   "fieldname": "child_days",
+   "fieldtype": "Int",
+   "label": "Child Allowance in Days of the Minimum Wage"
+  },
+  {
+   "fieldname": "column_wage",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "housing",
+   "fieldtype": "Currency",
+   "label": "Housing Allowance per Month",
+   "precision": "0"
+  },
+  {
+   "fieldname": "goods",
+   "fieldtype": "Currency",
+   "label": "Household Goods per Month",
+   "precision": "0"
+  },
+  {
+   "fieldname": "marriage",
+   "fieldtype": "Currency",
+   "label": "Marriage Allowance per Month",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_raise",
+   "fieldtype": "Section Break",
+   "label": "Raise for Other Levels",
+   "depends_on": "eval:doc.subject=='Wage'"
+  },
+  {
+   "fieldname": "raise_rate",
+   "fieldtype": "Percent",
+   "label": "Raise Percentage"
+  },
+  {
+   "fieldname": "column_raise",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "raise_per_day",
+   "fieldtype": "Currency",
+   "label": "Raise Amount per Day",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_tiers",
+   "fieldtype": "Section Break",
+   "label": "Seniority Base by Job Group",
+   "depends_on": "eval:doc.subject=='Wage'",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "tiers",
+   "fieldtype": "Table",
+   "label": "Seniority Base by Job Group",
+   "options": "Payroll Seniority Tier",
+   "description": "Only for workplaces with a job-classification plan."
+  },
+  {
+   "fieldname": "section_insurance",
+   "fieldtype": "Section Break",
+   "label": "Social Security",
+   "depends_on": "eval:doc.subject=='Social Security'"
+  },
+  {
+   "fieldname": "employee_rate",
+   "fieldtype": "Percent",
+   "label": "Employee Rate"
+  },
+  {
+   "fieldname": "employer_rate",
+   "fieldtype": "Percent",
+   "label": "Employer Rate"
+  },
+  {
+   "fieldname": "unemployment_rate",
+   "fieldtype": "Percent",
+   "label": "Unemployment Insurance Rate"
+  },
+  {
+   "fieldname": "column_insurance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "daily_minimum",
+   "fieldtype": "Currency",
+   "label": "Minimum Insurable Wage per Day",
+   "precision": "0"
+  },
+  {
+   "fieldname": "daily_maximum",
+   "fieldtype": "Currency",
+   "label": "Maximum Insurable Wage per Day",
+   "precision": "0"
+  },
+  {
+   "fieldname": "section_tax",
+   "fieldtype": "Section Break",
+   "label": "Salary Tax",
+   "depends_on": "eval:doc.subject=='Salary Tax'"
+  },
+  {
+   "fieldname": "brackets",
+   "fieldtype": "Table",
+   "label": "Tax Brackets",
+   "options": "Payroll Tax Bracket",
+   "description": "Yearly amounts. The first row starts at the yearly exemption."
+  },
+  {
+   "fieldname": "section_tax_limits",
+   "fieldtype": "Section Break",
+   "depends_on": "eval:doc.subject=='Salary Tax'",
+   "hide_border": 1
+  },
+  {
+   "fieldname": "eid_twelfths",
+   "fieldtype": "Int",
+   "label": "Exempt Eid Bonus, in Twelfths of the Yearly Exemption"
+  },
+  {
+   "fieldname": "non_cash_twelfths",
+   "fieldtype": "Int",
+   "label": "Exempt Benefits in Kind, in Twelfths of the Yearly Exemption"
+  },
+  {
+   "fieldname": "column_tax_limits",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "other_employer_rate",
+   "fieldtype": "Percent",
+   "label": "Flat Rate for Other Employers"
+  },
+  {
+   "fieldname": "section_record",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_record",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Payroll Parameter Set",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Parameter Set",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

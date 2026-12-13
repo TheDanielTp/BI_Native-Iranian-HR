@@ -1,0 +1,292 @@
+[
+	{
+		"name": "a wage below the minimum",
+		"set": {"segments.0.wage": 5541849},
+		"error": "below the minimum"
+	},
+	{
+		"name": "an hourly wage below the minimum",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 755706, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "full", "segments.0.contract": "hourly", "segments.0.work.0.worked_minutes": 6030, "segments.0.work.0.insured_days": 14},
+		"error": "below the minimum"
+	},
+	{
+		"name": "days that do not add up",
+		"set": {"segments.0.work.0.days": 30},
+		"error": "do not add up"
+	},
+	{
+		"name": "two sites with too many days",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W1", "days": 12}]},
+		"error": "do not add up"
+	},
+	{
+		"name": "parts of the month that overlap",
+		"set": {"segments": [{"first_day": 1, "last_day": 16, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 16}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 16}]}]},
+		"error": "overlap"
+	},
+	{
+		"name": "a person without a day in the month",
+		"set": {"segments": []},
+		"error": "no day in this month"
+	},
+	{
+		"name": "more unpaid days than days",
+		"set": {"segments.0.work.0.unpaid_days": 32},
+		"error": "not possible"
+	},
+	{
+		"name": "more shift days than paid days",
+		"set": {"segments.0.work.0.unpaid_days": 5, "segments.0.work.0.shift_days": {"all_three": 27}},
+		"error": "shift days"
+	},
+	{
+		"name": "night work and a shift allowance for every day",
+		"set": {"segments.0.work.0.shift_days": {"all_three": 31}, "segments.0.work.0.night_minutes": 60},
+		"error": "Only one of them"
+	},
+	{
+		"name": "no pay item for a rule that is needed",
+		"set": {"policy.items.5": {"item": "EXTRA", "rule": "given"}, "segments.0.married": true},
+		"error": "no pay item for the rule marriage"
+	},
+	{
+		"name": "an item the policy does not know",
+		"set": {"given": [{"item": "PRIZE", "amount": 1000, "site": "A", "workshop": "W1"}]},
+		"error": "does not say how PRIZE"
+	},
+	{
+		"name": "an amount given for a calculated item",
+		"set": {"given": [{"item": "BASE", "amount": 1000, "site": "A", "workshop": "W1"}]},
+		"error": "calculated, not given"
+	},
+	{
+		"name": "two items for one rule",
+		"set": {"policy.items.14.rule": "base"},
+		"error": "the same rule"
+	},
+	{
+		"name": "a premium inside the wage it is worked out from",
+		"set": {"policy.items.7.in_total_wage": true},
+		"error": "worked out from them"
+	},
+	{
+		"name": "an exemption up to an approved amount that does not exist",
+		"set": {"policy.items.14.tax": "allowance"},
+		"error": "no approved amount"
+	},
+	{
+		"name": "overtime although the policy has no base for it",
+		"set": {"policy.premium_base": null, "segments.0.work.0.overtime_minutes": 60},
+		"error": "premium_base"
+	},
+	{
+		"name": "a shift although the policy has no base for it",
+		"set": {"policy.shift_base": null, "segments.0.work.0.shift_days": {"all_three": 1}},
+		"error": "shift_base"
+	},
+	{
+		"name": "overtime although the policy has no hours in a day",
+		"set": {"policy.hours_in_day": null, "segments.0.work.0.overtime_minutes": 60},
+		"error": "hours_in_day"
+	},
+	{
+		"name": "holiday work although the policy has no premium",
+		"set": {"policy.holiday_premium": null, "segments.0.work.0.holiday_minutes": 60},
+		"error": "holiday_premium"
+	},
+	{
+		"name": "part-time staff although the policy has no rule for allowances",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 2770925, "policy.part_time_allowances": {}, "policy.part_time_insurance_floor": "share"},
+		"error": "part-time staff"
+	},
+	{
+		"name": "part-time staff although the policy has no insurance minimum",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 2770925, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": null},
+		"error": "part_time_insurance_floor"
+	},
+	{
+		"name": "two workshops above the ceiling although the policy does not share it",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W2", "days": 11}], "given": [{"item": "BONUS", "amount": 900000000, "site": "B", "workshop": "W2"}], "policy.items.14.insurable": true},
+		"error": "ceiling_shared_by"
+	},
+	{
+		"name": "a difference although the policy does not say where it is insured",
+		"set": {"policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}]},
+		"error": "difference_insured_in"
+	},
+	{
+		"name": "a difference although the policy does not say where it is taxed",
+		"set": {"policy.difference_insured_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}]},
+		"error": "difference_taxed_in"
+	},
+	{
+		"name": "a difference of a month whose insurance is unknown",
+		"set": {"policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}]},
+		"error": "was insured in 1405/1"
+	},
+	{
+		"name": "a difference of a month whose tax is unknown",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "belongs", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}]},
+		"error": "1405/1 was taxed"
+	},
+	{
+		"name": "an overpayment as a difference",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": -1000, "insurable": -1000, "taxable": -1000}]},
+		"error": "overpayment"
+	},
+	{
+		"name": "a difference of the same month",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 2, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}]},
+		"error": "not an earlier month"
+	},
+	{
+		"name": "a misspelled choice",
+		"set": {"policy.part_month": "month"},
+		"error": "unknown value"
+	},
+	{
+		"name": "exempt allowances without a date",
+		"set": {"policy.allowances_in_tax": "exempt"},
+		"error": "needs the date"
+	},
+	{
+		"name": "the exemption begins inside a part of the month",
+		"set": {"policy.allowances_in_tax": "exempt", "policy.allowances_exempt_from": "1405-02-16"},
+		"error": "must be cut on 1405-02-16"
+	},
+	{
+		"name": "an allowance below the approved amount",
+		"set": {"segments.0.items": [{"item": "HOUSING", "unit": "month", "amount": 29999999}]},
+		"error": "below the approved amount"
+	},
+	{
+		"name": "a mission below the fixed wage",
+		"set": {"segments.0.work.0.mission_days": 1, "segments.0.items": [{"item": "MISSION", "unit": "day", "amount": 5000000}]},
+		"error": "below the daily fixed wage"
+	},
+	{
+		"name": "an insurance rate that changes inside the month",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "old", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 16}]}], "insurance_parameters.old.employee_rate": "6/100"},
+		"error": "rates change inside the month"
+	},
+	{
+		"name": "a workshop nobody knows",
+		"set": {"segments.0.work.0.workshop": "W9"},
+		"error": "W9 is unknown"
+	},
+	{
+		"name": "benefits in kind with more tax than there is pay",
+		"set": {"given": [{"item": "INKIND", "amount": 9000000000, "site": "A", "workshop": "W1", "already_paid": true}]},
+		"error": "not enough for insurance and tax"
+	},
+	{
+		"name": "a fee with overtime",
+		"set": {"segments.0.contract": "fee", "segments.0.wage": 0, "segments.0.items": [{"item": "FEE", "unit": "month", "amount": 600000000}], "segments.0.work.0.overtime_minutes": 60},
+		"error": "A fee is paid without hours"
+	},
+	{
+		"name": "an hourly contract without insured days",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 900000, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "full", "segments.0.contract": "hourly", "segments.0.work.0.worked_minutes": 6030, "segments.0.work.0.insured_days": null},
+		"error": "hourly contract"
+	},
+	{
+		"name": "tax brackets out of order",
+		"set": {"tax_parameters.brackets.0.above": 9600000000},
+		"error": "not in order"
+	},
+	{
+		"name": "an employer share without a pay item",
+		"set": {"deductions": [{"reference": "S1", "item": "SAVINGS", "kind": "fund", "amount": 1, "employer_amount": 5}]},
+		"error": "without a pay item"
+	},
+	{
+		"name": "the same deduction twice",
+		"set": {"deductions": [{"reference": "S1", "item": "SAVINGS", "kind": "fund", "amount": 1}, {"reference": "S1", "item": "SAVINGS", "kind": "fund", "amount": 1}]},
+		"error": "twice"
+	},
+	{
+		"name": "an item twice in the policy",
+		"set": {"policy.items.14.item": "EID"},
+		"error": "in the policy twice"
+	},
+	{
+		"name": "an Esfand of 28 days",
+		"set": {"policy.esfand_days": 28},
+		"error": "29 or 30 days"
+	},
+	{
+		"name": "a day of 25 hours",
+		"set": {"policy.hours_in_day": "25"},
+		"error": "25 hours of work"
+	},
+	{
+		"name": "a month of 32 days",
+		"set": {"days": 32},
+		"error": "29 to 31 days"
+	},
+	{
+		"name": "a rounding of nothing",
+		"set": {"net_multiple": 0},
+		"error": "rounding of the payment"
+	},
+	{
+		"name": "a negative bonus",
+		"set": {"given": [{"item": "BONUS", "amount": -1, "site": "A", "workshop": "W1"}]},
+		"error": "is negative"
+	},
+	{
+		"name": "a contracted share above one",
+		"set": {"segments.0.contracted_share": "3/2"},
+		"error": "contracted share"
+	},
+	{
+		"name": "an item twice in the order",
+		"set": {"segments.0.items": [{"item": "JOB", "unit": "day", "amount": 1}, {"item": "JOB", "unit": "day", "amount": 1}]},
+		"error": "in the order twice"
+	},
+	{
+		"name": "a calculated item in the order",
+		"set": {"segments.0.items": [{"item": "OVERTIME", "unit": "month", "amount": 1}]},
+		"error": "cannot be in an order"
+	},
+	{
+		"name": "more missing hours than working hours",
+		"set": {"segments.0.work.0.unpaid_days": 30, "segments.0.work.0.shortfall_minutes": 600},
+		"error": "more hours are missing"
+	},
+	{
+		"name": "less insurable pay in the month paid than nothing",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "paid", "segments.0.work.0.unpaid_days": 31, "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": -1000, "taxable": 21000000}]},
+		"error": "insurable pay would be negative"
+	},
+	{
+		"name": "less insurable pay in the earlier month",
+		"set": {"policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": -1000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 200000000, "employee": 14000000, "employer": 40000000, "unemployment": 6000000}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}]},
+		"error": "insurable pay would be negative"
+	},
+	{
+		"name": "less taxable pay in the month paid than nothing",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "paid", "segments.0.work.0.unpaid_days": 31, "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 0, "taxable": -1000}]},
+		"error": "taxable pay would be negative"
+	},
+	{
+		"name": "less taxable pay in the earlier month",
+		"set": {"policy.difference_insured_in": "paid", "policy.difference_taxed_in": "belongs", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": -1000}], "earlier_tax": [{"year": 1405, "month": 1, "taxable": 558000000, "tax": 15800000, "months": "1", "parameters": {"brackets": [{"above": 4800000000, "rate": "10/100"}, {"above": 9600000000, "rate": "15/100"}, {"above": 12000000000, "rate": "20/100"}, {"above": 14400000000, "rate": "25/100"}, {"above": 16800000000, "rate": "30/100"}], "eid_part": "1/12", "non_cash_part": "2/12", "other_employer_rate": "10/100"}}]},
+		"error": "taxable pay would be negative"
+	},
+	{
+		"name": "more insurance settled than is due",
+		"set": {"same_month": {"insurance": {"W1": {"employee": 99000000}}}},
+		"error": "already settled"
+	},
+	{
+		"name": "more insurance settled in the earlier month than is due",
+		"set": {"policy.difference_insured_in": "belongs", "policy.difference_taxed_in": "paid", "differences": [{"year": 1405, "month": 1, "corrects": "HOUSING", "site": "A", "workshop": "W1", "amount": 21000000, "insurable": 21000000, "taxable": 21000000}], "earlier_insurance": [{"year": 1405, "month": 1, "workshop": "W1", "settled": {"insurable": 200000000, "employee": 99000000, "employer": 0, "unemployment": 0}, "floor": 171797350, "ceiling": 1202581450, "parameters": {"employee_rate": "7/100", "employer_rate": "20/100", "unemployment_rate": "3/100", "daily_minimum": 5541850, "daily_maximum": 38792950}}]},
+		"error": "already settled"
+	},
+	{
+		"name": "more months in the tax year than have passed",
+		"set": {"policy.tax_method": "year_to_date", "year_before": {"months": "2"}},
+		"error": "months before this one"
+	}
+]

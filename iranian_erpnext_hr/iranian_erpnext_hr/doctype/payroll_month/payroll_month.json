@@ -1,0 +1,268 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "column_year",
+  "year",
+  "column_month",
+  "month",
+  "column_status",
+  "status",
+  "start_date",
+  "end_date",
+  "needs_recalculation",
+  "section_checklist",
+  "checklist",
+  "section_problems",
+  "problems",
+  "section_totals",
+  "number_of_slips",
+  "total_earnings",
+  "column_totals",
+  "total_deductions",
+  "total_net",
+  "column_employer",
+  "total_employer",
+  "section_changes",
+  "changes",
+  "section_steps",
+  "steps"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_year",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Jalali Year",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_month",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "month",
+   "fieldtype": "Select",
+   "label": "Jalali Month",
+   "options": "\nFarvardin\nOrdibehesht\nKhordad\nTir\nMordad\nShahrivar\nMehr\nAban\nAzar\nDey\nBahman\nEsfand",
+   "reqd": 1,
+   "set_only_once": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Open\nInputs Approved\nCalculated\nApproved\nPosted\nFiled\nClosed",
+   "default": "Open",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "First Day",
+   "hidden": 1,
+   "search_index": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "Last Day",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "needs_recalculation",
+   "fieldtype": "Check",
+   "label": "Needs Recalculation",
+   "in_standard_filter": 1,
+   "depends_on": "needs_recalculation",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_checklist",
+   "fieldtype": "Section Break",
+   "label": "Checklist",
+   "depends_on": "eval:!doc.__islocal"
+  },
+  {
+   "fieldname": "checklist",
+   "fieldtype": "HTML",
+   "label": "Checklist"
+  },
+  {
+   "fieldname": "section_problems",
+   "fieldtype": "Section Break",
+   "label": "Problems",
+   "depends_on": "eval:doc.problems && doc.problems.length"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Table",
+   "label": "Problems",
+   "options": "Payroll Month Problem",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "Totals",
+   "depends_on": "number_of_slips"
+  },
+  {
+   "fieldname": "number_of_slips",
+   "fieldtype": "Int",
+   "label": "Salary Slips",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_earnings",
+   "fieldtype": "Currency",
+   "label": "Total Earnings",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_deductions",
+   "fieldtype": "Currency",
+   "label": "Total Deductions",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_net",
+   "fieldtype": "Currency",
+   "label": "Net Pay",
+   "precision": "0",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_employer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_employer",
+   "fieldtype": "Currency",
+   "label": "Employer Cost on Top",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_changes",
+   "fieldtype": "Section Break",
+   "label": "Changed after the Month Was Approved",
+   "depends_on": "eval:doc.changes && doc.changes.length"
+  },
+  {
+   "fieldname": "changes",
+   "fieldtype": "Table",
+   "label": "Changes",
+   "options": "Payroll Month Change",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_steps",
+   "fieldtype": "Section Break",
+   "label": "Steps",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "steps",
+   "fieldtype": "Table",
+   "label": "Steps",
+   "options": "Payroll Month Step",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Month",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "HR User",
+   "select": 1
+  },
+  {
+   "role": "HR Manager",
+   "select": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "status",
+ "sort_field": "start_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

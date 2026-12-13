@@ -1,0 +1,180 @@
+{
+ "actions": [],
+ "autoname": "ITEM-BATCH-.#####",
+ "creation": "2026-12-08 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "payroll_month",
+  "company",
+  "column_mode",
+  "mode",
+  "voucher",
+  "voucher_type",
+  "salary_component",
+  "section_rows",
+  "rows",
+  "section_end",
+  "total",
+  "column_end",
+  "number_of_people",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "payroll_month",
+   "fieldtype": "Link",
+   "label": "Payroll Month",
+   "options": "Payroll Month",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "payroll_month.company",
+   "reqd": 1,
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_mode",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Payment",
+   "options": "\nPay with the Slip\nAlready Paid or Given",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "What was already paid or given is insured and taxed with the month, but not paid again."
+  },
+  {
+   "fieldname": "voucher",
+   "fieldtype": "Data",
+   "label": "Voucher That Paid It",
+   "depends_on": "eval:doc.mode=='Already Paid or Given'",
+   "mandatory_depends_on": "eval:doc.mode=='Already Paid or Given'",
+   "description": "The number of the Journal Entry, Purchase Invoice or Payment Entry."
+  },
+  {
+   "fieldname": "voucher_type",
+   "fieldtype": "Link",
+   "label": "Type of the Voucher",
+   "options": "DocType",
+   "depends_on": "voucher_type",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "salary_component",
+   "fieldtype": "Link",
+   "label": "Pay Item for New Rows",
+   "options": "Salary Component"
+  },
+  {
+   "fieldname": "section_rows",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "Amounts",
+   "options": "Payroll Item Batch Row"
+  },
+  {
+   "fieldname": "section_end",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total",
+   "fieldtype": "Currency",
+   "label": "Total",
+   "precision": "0",
+   "in_list_view": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_end",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "number_of_people",
+   "fieldtype": "Int",
+   "label": "People",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Payroll Item Batch",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Item Batch",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "title,payroll_month",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

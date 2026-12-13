@@ -1,0 +1,130 @@
+[
+	{
+		"name": "pay above the ceiling",
+		"set": {"segments.0.wage": 40000000},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825}
+	},
+	{
+		"name": "pay one rial below the ceiling",
+		"set": {"segments.0.items": [{"item": "JOB", "unit": "month", "amount": 978784099}]},
+		"working": {"JOB": "31*38792950-31*5541850-52000000-1", "insurable": "BASE+HOUSING+GOODS+JOB", "t": "insurable-SSO_EE", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "JOB": 978784099, "SSO_EE": 84180701, "SSO_ER": 240516290, "SSO_UN": 36077443, "TAX": 93680150}
+	},
+	{
+		"name": "half a rial of insurance, rounded to the nearest, goes up",
+		"set": {"segments.0.items": [{"item": "JOB", "unit": "month", "amount": 100}]},
+		"working": {"JOB": "100", "insurable": "BASE+HOUSING+GOODS+JOB"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "JOB": 100, "SSO_EE": 15665822, "SSO_ER": 44759490, "SSO_UN": 6713924}
+	},
+	{
+		"name": "contributions rounded up",
+		"set": {"policy.insurance_rounding": "up", "segments.0.items": [{"item": "JOB", "unit": "month", "amount": 43}]},
+		"working": {"JOB": "43", "insurable": "BASE+HOUSING+GOODS+JOB", "SSO_EE": "up(insured*7/100)", "SSO_ER": "up(insured*20/100)", "SSO_UN": "up(insured*3/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "JOB": 43, "SSO_EE": 15665818, "SSO_ER": 44759479, "SSO_UN": 6713922}
+	},
+	{
+		"name": "contributions rounded down",
+		"set": {"policy.insurance_rounding": "down", "segments.0.items": [{"item": "JOB", "unit": "month", "amount": 43}]},
+		"working": {"JOB": "43", "insurable": "BASE+HOUSING+GOODS+JOB", "SSO_EE": "down(insured*7/100)", "SSO_ER": "down(insured*20/100)", "SSO_UN": "down(insured*3/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "JOB": 43, "SSO_EE": 15665817, "SSO_ER": 44759478, "SSO_UN": 6713921}
+	},
+	{
+		"name": "pay below the minimum: the minimum is insured",
+		"set": {"policy.items.3.insurable": false, "policy.items.4.insurable": false, "segments.0.work.0.shortfall_minutes": 600},
+		"working": {"BASE": "r(5541850*(31-10/(22/3)))", "insured": "31*5541850"},
+		"expect": {"BASE": 164240282, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 12025815, "SSO_ER": 34359470, "SSO_UN": 5153921}
+	},
+	{
+		"name": "a workshop without the employer's share",
+		"set": {"workshops.W1": {"employer_relief": "1"}},
+		"working": {"SSO_ER": "0"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_UN": 6713921}
+	},
+	{
+		"name": "a workshop with half the employer's share",
+		"set": {"workshops.W1": {"employer_relief": "1/2"}},
+		"working": {"SSO_ER": "r(insured*20/100)-r(r(insured*20/100)/2)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 22379735, "SSO_UN": 6713921}
+	},
+	{
+		"name": "insured with another fund",
+		"set": {"segments.0.insurance_status": "other_fund"},
+		"working": {"insured": "0"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000}
+	},
+	{
+		"name": "a retired person",
+		"set": {"segments.0.insurance_status": "retired"},
+		"working": {"insured": "0"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000}
+	},
+	{
+		"name": "exempt from insurance",
+		"set": {"segments.0.insurance_status": "exempt"},
+		"working": {"insured": "0"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000}
+	},
+	{
+		"name": "insured only until the 15th",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 16}], "insurance_status": "retired"}]},
+		"working": {"insured": "15*5541850+r(30000000*15/31)+r(22000000*15/31)"},
+		"insured_days": 15,
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 7580233, "SSO_ER": 21657808, "SSO_UN": 3248671}
+	},
+	{
+		"name": "a bonus the policy insures",
+		"set": {"given": [{"item": "BONUS", "amount": 50000000, "site": "A", "workshop": "W1"}], "policy.items.14.insurable": true},
+		"working": {"BONUS": "50000000", "insurable": "BASE+HOUSING+GOODS+BONUS"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "BONUS": 50000000, "SSO_EE": 19165815, "SSO_ER": 54759470, "SSO_UN": 8213921}
+	},
+	{
+		"name": "a bonus the policy does not insure",
+		"set": {"given": [{"item": "BONUS", "amount": 50000000, "site": "A", "workshop": "W1"}]},
+		"working": {"BONUS": "50000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "BONUS": 50000000}
+	},
+	{
+		"name": "a bonus follows the status of the last day",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 16}], "insurance_status": "retired"}], "given": [{"item": "BONUS", "amount": 50000000, "site": "A", "workshop": "W1"}], "policy.items.14.insurable": true},
+		"working": {"BONUS": "50000000", "insured": "15*5541850+r(30000000*15/31)+r(22000000*15/31)"},
+		"insured_days": 15,
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 7580233, "SSO_ER": 21657808, "SSO_UN": 3248671, "BONUS": 50000000}
+	},
+	{
+		"name": "two workshops below the ceiling",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W2", "days": 11}]},
+		"working": {"w1": "20*5541850+r(30000000*20/31)+r(22000000*20/31)", "w2": "insurable-w1", "SSO_EE": "r(w1*7/100)+r(w2*7/100)", "SSO_ER": "r(w1*20/100)+r(w2*20/100)", "SSO_UN": "r(w1*3/100)+r(w2*3/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665814, "SSO_ER": 44759470, "SSO_UN": 6713921}
+	},
+	{
+		"name": "two workshops, one above its days' ceiling, shared by days",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W2", "days": 11}], "given": [{"item": "BONUS", "amount": 900000000, "site": "B", "workshop": "W2"}], "policy.items.14.insurable": true, "policy.ceiling_shared_by": "days"},
+		"working": {"BONUS": "900000000", "t": "BASE+HOUSING+GOODS+BONUS-SSO_EE", "w1": "20*5541850+r(30000000*20/31)+r(22000000*20/31)", "w2": "11*38792950", "SSO_EE": "r(w1*7/100)+r(w2*7/100)", "SSO_ER": "r(w1*20/100)+r(w2*20/100)", "SSO_UN": "r(w1*3/100)+r(w2*3/100)", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 39977549, "SSO_ER": 114221567, "SSO_UN": 17133236, "BONUS": 900000000, "TAX": 86763960}
+	},
+	{
+		"name": "the same, shared by pay: together below the ceiling, so all of it is insured",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W2", "days": 11}], "given": [{"item": "BONUS", "amount": 900000000, "site": "B", "workshop": "W2"}], "policy.items.14.insurable": true, "policy.ceiling_shared_by": "pay"},
+		"working": {"BONUS": "900000000", "t": "BASE+HOUSING+GOODS+BONUS-SSO_EE", "w1": "20*5541850+r(30000000*20/31)+r(22000000*20/31)", "w2": "BASE+HOUSING+GOODS+BONUS-w1", "SSO_EE": "r(w1*7/100)+r(w2*7/100)", "SSO_ER": "r(w1*20/100)+r(w2*20/100)", "SSO_UN": "r(w1*3/100)+r(w2*3/100)", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "BONUS": 900000000, "SSO_EE": 78665814, "SSO_ER": 224759470, "SSO_UN": 33713921, "TAX": 79026307}
+	},
+	{
+		"name": "two workshops together above the ceiling, shared by pay",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W2", "days": 11}], "given": [{"item": "BONUS", "amount": 2000000000, "site": "B", "workshop": "W2"}], "policy.items.14.insurable": true, "policy.ceiling_shared_by": "pay"},
+		"working": {"BONUS": "2000000000", "t": "BASE+HOUSING+GOODS+BONUS-SSO_EE", "whole": "BASE+HOUSING+GOODS+BONUS", "pay": "20*5541850+r(30000000*20/31)+r(22000000*20/31)", "TAX": "r(40000000+30000000+40000000+50000000+(t-1400000000)*30/100)", "w1": "r(31*38792950*pay/whole)", "w2": "31*38792950-w1", "SSO_EE": "r(w1*7/100)+r(w2*7/100)", "SSO_ER": "r(w1*20/100)+r(w2*20/100)", "SSO_UN": "r(w1*3/100)+r(w2*3/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "BONUS": 2000000000, "SSO_EE": 84180701, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 381884995}
+	},
+	{
+		"name": "two workshops together above the ceiling, shared by days",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W2", "days": 11}], "given": [{"item": "BONUS", "amount": 2000000000, "site": "B", "workshop": "W2"}], "policy.items.14.insurable": true, "policy.ceiling_shared_by": "days"},
+		"working": {"BONUS": "2000000000", "t": "BASE+HOUSING+GOODS+BONUS-SSO_EE", "whole": "BASE+HOUSING+GOODS+BONUS", "pay": "20*5541850+r(30000000*20/31)+r(22000000*20/31)", "TAX": "r(40000000+30000000+40000000+50000000+(t-1400000000)*30/100)", "w1": "pay", "w2": "11*38792950", "SSO_EE": "r(w1*7/100)+r(w2*7/100)", "SSO_ER": "r(w1*20/100)+r(w2*20/100)", "SSO_UN": "r(w1*3/100)+r(w2*3/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 39977549, "SSO_ER": 114221567, "SSO_UN": 17133236, "BONUS": 2000000000, "TAX": 395145940}
+	},
+	{
+		"name": "another payment of the month already settled some insurance",
+		"set": {"same_month": {"insurance": {"W1": {"insurable": 100000000, "employee": 7000000, "employer": 20000000, "unemployment": 3000000}}}},
+		"working": {"whole": "insurable+100000000", "SSO_EE": "r(whole*7/100)-7000000", "SSO_ER": "r(whole*20/100)-20000000", "SSO_UN": "r(whole*3/100)-3000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921}
+	}
+]

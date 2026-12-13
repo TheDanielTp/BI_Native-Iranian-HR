@@ -1,0 +1,884 @@
+A salary slip is cancelled only together with its Payroll Entry.,فیش حقوق فقط همراه با سند حقوق و دستمزد آن لغو می‌شود.
+Employees of {0} are assigned to the salary structure {1} only.,کارکنان {0} فقط به ساختار حقوق {1} تخصیص داده می‌شوند.
+Iranian payroll does not fit the installed version of Frappe HR. Changed methods: {0},حقوق و دستمزد ایرانی با نسخه نصب‌شده Frappe HR سازگار نیست. توابع تغییرکرده: {0}
+Iranian payroll is monthly and is not based on timesheets.,حقوق و دستمزد ایرانی ماهانه است و بر پایه کاربرگ زمان محاسبه نمی‌شود.
+No employee has to be paid for this month.,برای این ماه کارمندی برای محاسبه حقوق وجود ندارد.
+Payroll Stopped,حقوق و دستمزد متوقف شد
+Posting payroll to the ledger is not available yet.,ثبت حقوق و دستمزد در دفتر کل هنوز آماده نیست.
+Salary Slip Is Outdated,فیش حقوق به‌روز نیست
+"Submit salary slips from their Payroll Entry, so that they are also posted.",فیش‌های حقوق را از سند حقوق و دستمزد آن‌ها ثبت کنید تا سند حسابداری آن‌ها نیز صادر شود.
+"The Iranian payroll calculation is not available yet, so no salary slip can be made.",محاسبه حقوق و دستمزد ایرانی هنوز آماده نیست و فیش حقوق صادر نمی‌شود.
+The payroll payable account must be an active ledger account of {0}.,حساب حقوق پرداختنی باید یک حساب فعال و غیرگروهی {0} باشد.
+These Additional Salary documents are not part of the calculation: {0},این اسناد حقوق اضافی در محاسبه نیامده‌اند: {0}
+This payroll is posted. Cancel {0} first.,این حقوق در حسابداری ثبت شده است. ابتدا {0} را لغو کنید.
+"Wages of {0} are paid with a Payroll Payment, not with a bank entry.",حقوق {0} با «پرداخت حقوق» پرداخت می‌شود، نه با سند بانکی.
+{0} does not use Iranian payroll.,{0} از حقوق و دستمزد ایرانی استفاده نمی‌کند.
+{0} has draft salary slips. Submit or delete them first.,{0} فیش حقوق پیش‌نویس دارد. ابتدا آن‌ها را ثبت یا حذف کنید.
+{0} is not used in {1}: Iranian payroll has {2} instead.,{0} در {1} به کار نمی‌رود؛ در حقوق و دستمزد ایرانی به جای آن از {2} استفاده می‌شود.
+"The payroll period must be one whole Jalali month, for example {0} to {1}. It is {2} to {3}.",دوره حقوق باید یک ماه کامل شمسی باشد، برای نمونه {0} تا {1}. دوره واردشده {2} تا {3} است.
+"The salary slips are submitted, but the draft posting could not be made. The error is in the Error Log.",فیش‌های حقوق ثبت شدند، اما پیش‌نویس ثبت حسابداری ساخته نشد. خطا در گزارش خطاها آمده است.
+The amounts of {0} changed after the salary slip was calculated. Save it and check it again.,مبالغ {0} پس از محاسبه فیش حقوق تغییر کرده است. آن را ذخیره و دوباره بررسی کنید.
+Payroll Company Settings,تنظیمات حقوق و دستمزد شرکت
+Payroll Posting,ثبت حسابداری حقوق
+Payroll Payment,پرداخت حقوق
+Payroll Recalculation,محاسبهٔ مابه‌التفاوت
+Employee Settlement,تسویه حساب کارکنان
+Monthly Work Summary,کارکرد ماهانه
+Payroll Item Batch,فهرست مبالغ موردی
+Use Iranian Payroll,استفاده از حقوق و دستمزد ایرانی
+"Salary slips of this company are calculated by Iranian rules, for whole Jalali months.",فیش‌های حقوق این شرکت با قواعد ایران و برای ماه‌های کامل شمسی محاسبه می‌شوند.
+Number of Salary Slips,تعداد فیش‌های حقوق
+Total Earnings,جمع مزایا
+Total Deductions,جمع کسور
+Total Net Pay,جمع خالص پرداختی
+Iranian ERPNext HR,منابع انسانی ایرانی
+Payroll User,کاربر حقوق و دستمزد
+Payroll Manager,مدیر حقوق و دستمزد
+Group HR Viewer,ناظر منابع انسانی گروه
+"An insurance premium does not fit into the pay, so it does not reduce the tax.",حق بیمه در حقوق این ماه نمی‌گنجد؛ بنابراین از مالیات نمی‌کاهد.
+The pay is not enough for insurance and tax: {0} is missing.,حقوق برای بیمه و مالیات کافی نیست؛ {0} کم است.
+An earlier month was paid too high. An overpayment is recovered with a deduction.,در یکی از ماه‌های پیش بیش از حد پرداخت شده است. اضافه‌پرداخت با کسر از حقوق بازگردانده می‌شود.
+{0}/{1} is not an earlier month.,{0}/{1} ماه پیشین نیست.
+{0} has an unknown value: {1}.,{0} مقدار ناشناخته‌ای دارد: {1}.
+A day cannot have {0} hours of work.,یک روز نمی‌تواند {0} ساعت کار داشته باشد.
+"The policy needs the date from which allowances are tax exempt, and only then.",تاریخ آغاز معافیت مالیاتی مزایا فقط وقتی لازم است که سیاست آن‌ها را معاف بداند، و در آن صورت باید وارد شود.
+"Esfand is paid for 29 or 30 days, not {0}.",اسفند ۲۹ یا ۳۰ روز محاسبه می‌شود، نه {0} روز.
+"A month has 29 to 31 days, not {0}.",ماه ۲۹ تا ۳۱ روز دارد، نه {0} روز.
+The tax brackets are missing or not in order.,پله‌های مالیاتی وارد نشده‌اند یا مرتب نیستند.
+The person has no day in this month. Use a settlement for people who left.,این شخص در این ماه هیچ روزی ندارد. برای کسانی که رفته‌اند از تسویه حساب استفاده کنید.
+The rounding of the payment is not possible.,گرد کردن مبلغ پرداختی ممکن نیست.
+The days on the sites from day {0} to {1} do not add up: {2} instead of {3}.,جمع روزهای کارگاه‌ها از روز {0} تا {1} درست نیست: {2} به جای {3}.
+The contracted share is {0}.,نسبت کار قراردادی {0} است.
+{0} is in the policy twice.,{0} دو بار در سیاست آمده است.
+Two pay items of the policy have the same rule: {0}.,دو قلم حقوقی سیاست یک قاعده دارند: {0}.
+{0} cannot be part of the fixed or total wage: it is worked out from them.,{0} نمی‌تواند جزو مزد ثابت یا جمع مزد و مزایا باشد، زیرا از روی آن‌ها محاسبه می‌شود.
+"{0} has no approved amount, so it cannot be tax exempt up to one.",{0} مبلغ مصوب ندارد و نمی‌تواند تا سقف مصوب معاف از مالیات باشد.
+The parts of the month overlap or are outside it.,بخش‌های ماه هم‌پوشانی دارند یا بیرون از ماه هستند.
+The amount of {0} is negative.,مبلغ {0} منفی است.
+The days or hours on {0} are not possible.,روزها یا ساعت‌های {0} ممکن نیست.
+The shift days on {0} are not possible.,روزهای نوبت‌کاری {0} ممکن نیست.
+On {0} there is night work and a shift allowance for every day. Only one of them is due.,در {0} هم شب‌کاری و هم نوبت‌کاری برای همه روزها آمده است. فقط یکی از آن‌ها تعلق می‌گیرد.
+"An hourly contract needs worked hours and insured days, and has no shift days; others have no worked hours.",قرارداد ساعتی به ساعت کارکرد و روزهای بیمه نیاز دارد و روز نوبت‌کاری ندارد؛ قراردادهای دیگر ساعت کارکرد ندارند.
+"A fee is paid without hours, overtime or shifts.",حق‌المشاوره و حق حضور بدون ساعت، اضافه‌کاری و نوبت‌کاری پرداخت می‌شود.
+A deduction is listed twice.,یک کسر دو بار آمده است.
+{0} has an employer share without a pay item.,سهم کارفرمای {0} قلم حقوقی ندارد.
+"The policy says that this is not used, but it is needed: {0}.",در سیاست آمده که این مورد استفاده نمی‌شود، اما لازم است: {0}.
+The policy has no pay item for the rule {0}.,سیاست برای قاعده {0} قلم حقوقی ندارد.
+The policy does not say how {0} is treated.,سیاست روشن نکرده است که با {0} چگونه رفتار شود.
+"The amount of {0} is calculated, not given.",مبلغ {0} محاسبه می‌شود و وارد نمی‌شود.
+"The wage in the order is {0}, below the minimum of {1}.",مزد حکم {0} است که از حداقل {1} کمتر است.
+The policy does not say how part-time staff get this allowance: {0}.,سیاست روشن نکرده است که این مزیت به کارکنان پاره‌وقت چگونه پرداخت شود: {0}.
+On {0} more hours are missing than were to be worked.,در {0} کسر کار از ساعت موظف بیشتر است.
+The month must be cut on {0}.,ماه باید در {0} تقسیم شود.
+{0} is in the order twice.,{0} دو بار در حکم آمده است.
+{0} cannot be in an order as an amount per {1}.,{0} نمی‌تواند در حکم به صورت مبلغ برای هر {1} بیاید.
+{0} in the order is below the approved amount.,{0} در حکم از مبلغ مصوب کمتر است.
+{0} in the order is below the daily fixed wage.,{0} در حکم از مزد ثابت روزانه کمتر است.
+{days} days × {amount},{days} روز × {amount}
+{hours} hours × {amount},{hours} ساعت × {amount}
+{amount} a month × {share} of the month,ماهانه {amount} × {share} ماه
+{children} children: {amount} a month × {share} of the month,{children} فرزند: ماهانه {amount} × {share} ماه
+{hours} hours × ({base} a day ÷ {hours_in_day} hours) × {factor},{hours} ساعت × (روزانه {base} ÷ {hours_in_day} ساعت) × {factor}
+{days} days × {base} × {factor},{days} روز × {base} × {factor}
+{rate} of {base}: {of_workshop} for the whole workshop,{rate} از {base}: {of_workshop} برای کل کارگاه
+"{rate} of {base}, less a relief of {relief}: {of_workshop} for the whole workshop",{rate} از {base} با کسر معافیت {relief}: {of_workshop} برای کل کارگاه
+"Tax on {taxable} for {months} months, less {withheld} already withheld",مالیات {taxable} برای {months} ماه، با کسر {withheld} که پیش‌تر کسر شده است
+Difference of {month}: {corrects},مابه‌التفاوت {month}: {corrects}
+Due: {due} ({reference}),سررسید این ماه: {due} ({reference})
+From {source},از {source}
+Given amount,مبلغ واردشده
+Rounding of the previous month,گرد کردن ماه پیش
+"Carried to the next month, so that the payment is a round amount",انتقال به ماه بعد تا مبلغ پرداختی گرد باشد
+The insurable pay would be negative. An overpayment is recovered with a deduction.,حقوق مشمول بیمه منفی می‌شود. اضافه‌پرداخت با کسر از حقوق بازگردانده می‌شود.
+The insurance rates change inside the month. They can only change with a month.,نرخ‌های بیمه در میانه ماه تغییر می‌کنند. این نرخ‌ها فقط از آغاز ماه تغییر می‌کنند.
+The insurance workshop {0} is unknown.,کارگاه بیمه {0} شناخته نیست.
+"{0} has insurable pay but no insured days, so it is not insured.",{0} حقوق مشمول بیمه دارد اما روز بیمه ندارد؛ بنابراین بیمه نمی‌شود.
+More insurance was already settled for {0} than is due.,برای {0} بیش از مبلغ لازم بیمه پرداخت شده است.
+"The insurable pay of {0} is below the minimum, so the minimum is insured.",حقوق مشمول بیمه {0} از حداقل کمتر است؛ بنابراین حداقل بیمه می‌شود.
+The insurable pay of {0} is above the ceiling.,حقوق مشمول بیمه {0} از سقف بیشتر است.
+It is not known how {0} was insured in {1}/{2}.,روشن نیست که {0} در {1}/{2} چگونه بیمه شده است.
+The taxable pay would be negative. An overpayment is recovered with a deduction.,حقوق مشمول مالیات منفی می‌شود. اضافه‌پرداخت با کسر از حقوق بازگردانده می‌شود.
+The tax year has {0} months before this one.,سال مالیاتی پیش از این ماه {0} ماه دارد.
+It is not known how {0}/{1} was taxed.,روشن نیست که مالیات {0}/{1} چگونه محاسبه شده است.
+The minimum insurable wage is above the maximum.,حداقل مزد مشمول بیمه از حداکثر آن بیشتر است.
+A tax limit cannot be more than twelve twelfths.,سقف معافیت نمی‌تواند بیش از دوازده‌دوازدهم باشد.
+Each tax bracket must start above the one before it.,هر پله مالیاتی باید بالاتر از پله پیش از خود آغاز شود.
+Say where the numbers were read before submitting.,پیش از ثبت، مشخص کنید که اعداد از کجا خوانده شده‌اند.
+Missing Values,مقادیر واردنشده
+Fill in before submitting: {0},پیش از ثبت وارد کنید: {0}
+{0} cannot be {1}.,{0} نمی‌تواند {1} باشد.
+{0} must be a whole number of rials.,{0} باید عددی صحیح به ریال باشد.
+A payroll policy starts on the first day of a Jalali month.,سیاست حقوق و دستمزد از روز اول یک ماه شمسی آغاز می‌شود.
+Unanswered Questions,پرسش‌های بی‌پاسخ
+Payroll Policy,سیاست حقوق و دستمزد
+"Row {0}: the rule {1} needs a pay item of the type {2}, but {3} is {4}.",ردیف {0}: قاعده {1} به قلم حقوقی از نوع {2} نیاز دارد، اما {3} از نوع {4} است.
+A pay item with the rule {0},یک قلم حقوقی با قاعده {0}
+Payroll Calculation,محاسبه حقوق و دستمزد
+Version Is in Use,نسخه در حال استفاده
+Earlier Months,ماه‌های پیش
+There is no submitted Payroll Parameter Set for {0} on {1}.,برای {0} در تاریخ {1} «پارامترهای قانونی حقوق» ثبت‌شده‌ای وجود ندارد.
+{0} has no submitted Payroll Policy for {1}.,{0} برای {1} سیاست حقوق و دستمزد ثبت‌شده ندارد.
+"{0} was used by submitted salary slips, for example {1}, so it cannot be cancelled. Submit a newer version instead.",{0} در فیش‌های حقوق ثبت‌شده، برای نمونه {1}، به کار رفته است و لغو نمی‌شود. به جای آن نسخه تازه‌ای ثبت کنید.
+These months were calculated before this version and need a recalculation: {0},این ماه‌ها پیش از این نسخه محاسبه شده‌اند و به محاسبه دوباره نیاز دارند: {0}
+{0} does not fit into the pay and is carried: {1}.,{0} در حقوق این ماه نمی‌گنجد و به ماه بعد منتقل می‌شود: {1}.
+Payroll Parameter Set,پارامترهای قانونی حقوق
+Wage,مزد
+Social Security,تأمین اجتماعی
+Salary Tax,مالیات حقوق
+Issued On,تاریخ صدور
+Later than the effective date for a change that applies backwards.,برای تغییری که عطف به گذشته می‌شود، پس از تاریخ اجراست.
+Evidence,مرجع اعداد
+Where the numbers were read. Check a secondary source against the official document before the first payroll.,اعداد از کجا خوانده شده‌اند. پیش از نخستین محاسبه حقوق، منبع غیررسمی را با سند رسمی تطبیق دهید.
+Official Text,متن رسمی
+Official Document from a Mirror,سند رسمی در سایت دیگر
+Secondary Source,منبع غیررسمی
+Minimum Daily Wage,حداقل مزد روزانه
+Seniority Base per Day,پایه سنوات روزانه
+Child Allowance in Days of the Minimum Wage,حق اولاد برای هر فرزند، به روز حداقل مزد
+Housing Allowance per Month,حق مسکن ماهانه
+Household Goods per Month,بن کالاهای اساسی ماهانه
+Marriage Allowance per Month,حق تأهل ماهانه
+Raise for Other Levels,افزایش سایر سطوح مزدی
+Raise Percentage,درصد افزایش
+Raise Amount per Day,مبلغ ثابت افزایش روزانه
+Seniority Base by Job Group,پایه سنوات گروه‌های شغلی
+Only for workplaces with a job-classification plan.,فقط برای کارگاه‌های دارای طرح طبقه‌بندی مشاغل.
+Employee Rate,نرخ سهم کارمند
+Employer Rate,نرخ سهم کارفرما
+Unemployment Insurance Rate,نرخ بیمه بیکاری
+Minimum Insurable Wage per Day,حداقل مزد روزانه مشمول بیمه
+Maximum Insurable Wage per Day,حداکثر مزد روزانه مشمول بیمه
+Tax Brackets,پله‌های مالیاتی
+Yearly amounts. The first row starts at the yearly exemption.,مبالغ سالانه. ردیف نخست از معافیت سالانه آغاز می‌شود.
+"Exempt Eid Bonus, in Twelfths of the Yearly Exemption",معافیت عیدی، به دوازدهم معافیت سالانه
+"Exempt Benefits in Kind, in Twelfths of the Yearly Exemption",معافیت مزایای غیرنقدی، به دوازدهم معافیت سالانه
+Flat Rate for Other Employers,نرخ مقطوع برای کارفرمای غیراصلی
+Submitted On,زمان ثبت
+The first day of a Jalali month.,روز اول یک ماه شمسی.
+Full Esfand of 29 Days Is Paid For,اسفند کامل ۲۹ روزه چند روز محاسبه می‌شود
+29 Days,۲۹ روز
+30 Days,۳۰ روز
+Monthly Allowances in a Part Month,مزایای ماهانه در ماه ناقص
+By Days of the Month,به نسبت روزهای ماه
+By 30 Days,به نسبت ۳۰ روز
+Not Reduced,بدون کاهش
+"Overtime, Shifts and Holidays",اضافه‌کاری، نوبت‌کاری و تعطیلات
+"Base of Overtime, Night, Friday and Holiday Premiums",مبنای اضافه‌کاری، شب‌کاری، جمعه‌کاری و تعطیل‌کاری
+Fixed Wage,مزد ثابت
+Total Wage,جمع مزد و مزایا
+Base of the Shift Allowance,مبنای نوبت‌کاری
+Hours in a Day for the Hourly Rate,ساعت روز برای مزد ساعتی
+Work on an Official Holiday,کار در تعطیل رسمی
+With the Premium Below,با فوق‌العاده زیر
+Holiday Premium,فوق‌العاده تعطیل‌کاری
+Basis of the Holiday Premium,مستند فوق‌العاده تعطیل‌کاری
+Rounding of Contributions,گرد کردن حق بیمه
+Nearest,به نزدیک‌ترین ریال
+Up,رو به بالا
+Down,رو به پایین
+Ceiling of One Person in Two Workshops,سقف بیمه یک نفر در دو کارگاه
+Shared by Days,تقسیم به نسبت روزها
+Shared by Pay,تقسیم به نسبت حقوق
+Differences of Earlier Months Are Insured In,بیمه مابه‌التفاوت ماه‌های پیش
+The Month They Belong To,در ماه مربوط
+The Month Paid,در ماه پرداخت
+"Housing, Goods, Marriage and Child Allowances",حق مسکن، بن، حق تأهل و حق اولاد
+Taxed,مشمول مالیات
+Exempt up to the Approved Amount,معاف تا سقف مصوب
+Allowances Are Exempt From,آغاز معافیت مزایا
+Employee Insurance in the Taxable Pay,بیمه سهم کارمند در درآمد مشمول مالیات
+Deduct All,کسر همه
+Deduct 2/7,کسر دوهفتم
+Deduct Nothing,بدون کسر
+Tax Method,روش محاسبه مالیات
+Each Month Alone,هر ماه جداگانه
+Year to Date,تجمعی از آغاز سال
+Tax Brackets in a Month of Hire or Exit,پله‌های مالیاتی در ماه استخدام یا ترک کار
+Full Month,ماه کامل
+By Days,به نسبت روزها
+Differences of Earlier Months Are Taxed In,مالیات مابه‌التفاوت ماه‌های پیش
+Part-Time Staff,کارکنان پاره‌وقت
+Housing Allowance,حق مسکن
+By Contracted Share,به نسبت کار قراردادی
+In Full,کامل
+Household Goods,بن کالاهای اساسی
+Marriage Allowance,حق تأهل
+Child Allowance,حق اولاد
+Minimum Insurable Wage,حداقل مزد مشمول بیمه
+Pay Items,اقلام حقوقی
+One row for every pay item the company uses. An item that is not listed stops the calculation.,یک ردیف برای هر قلم حقوقی که شرکت به کار می‌برد. قلمی که اینجا نباشد محاسبه را متوقف می‌کند.
+Basis,مستندات
+Decided By,تصمیم‌گیرنده
+"Who made these choices, for example a labour-law or tax adviser.",چه کسی این انتخاب‌ها را انجام داده است، برای نمونه مشاور روابط کار یا مالیات.
+Basis of the Choices,مستند انتخاب‌ها
+Payroll Policy Item,قلم سیاست حقوق و دستمزد
+Pay Item,قلم حقوقی
+Base Wage,مزد مبنا
+Seniority Base,پایه سنوات
+Night Work,شب‌کاری
+Friday Work,جمعه‌کاری
+Holiday Work,تعطیل‌کاری
+Shift Allowance,نوبت‌کاری
+Mission Allowance,فوق‌العاده مأموریت
+Given Amount,مبلغ واردشده
+Difference of Earlier Months,مابه‌التفاوت ماه‌های پیش
+Employee Insurance,بیمه سهم کارمند
+Employer Insurance,بیمه سهم کارفرما
+Unemployment Insurance,بیمه بیکاری
+Rounding Brought Forward,گرد کردن ماه پیش
+Rounding Carried Forward,انتقال گرد کردن به ماه بعد
+In Fixed Wage,جزو مزد ثابت
+In Total Wage,جزو جمع مزد و مزایا
+Insurable,مشمول بیمه
+Not Insurable,غیرمشمول بیمه
+Taxable,مشمول مالیات
+Exempt,معاف
+Eid Limit,تا سقف معافیت عیدی
+Non-Cash Limit,تا سقف معافیت غیرنقدی
+Part Month,ماه ناقص
+Only for amounts per month.,فقط برای مبالغ ماهانه.
+As in the Policy,طبق سیاست
+Reduced,با کاهش
+Never Reduced,هرگز کاهش نمی‌یابد
+Payroll Seniority Tier,پایه سنوات گروه شغلی
+Job Group,گروه شغلی
+Payroll Tax Bracket,پله مالیات حقوق
+Yearly Pay Above,حقوق سالانه بیش از
+Add Standard Items,افزودن اقلام استاندارد
+Rule,قاعده,Payroll Policy Item
+A fixed-term contract needs an end date.,قرارداد موقت باید تاریخ پایان داشته باشد.
+"The contract starts before {0}, the date of joining.",قرارداد پیش از تاریخ استخدام ({0}) شروع می‌شود.
+{0} is closed on {1}.,{0} در تاریخ {1} فعال نیست.
+A part-time contract needs weekly hours below {0}.,در قرارداد پاره‌وقت، ساعت کار هفتگی باید کمتر از {0} باشد.
+A week has at most {0} hours.,ساعت کار هفتگی حداکثر {0} ساعت است.
+The probation of this contract can last until {0}.,دوره آزمایشی این قرارداد حداکثر تا {0} است.
+{0} is not a submitted contract of this employee.,{0} قرارداد ثبت‌شده این کارمند نیست.
+A renewal begins on the day after {0} ends. Leave the field empty for a new employment.,تمدید از روز پس از پایان {0} شروع می‌شود. برای استخدام جدید، این فیلد را خالی بگذارید.
+{0} has the contract {1} in the same period.,{0} در همین دوره قرارداد {1} را دارد.
+{0} is not a Jalali year.,{0} سال شمسی نیست.
+Only a user of {0} can approve or withdraw this headcount.,فقط کاربر {0} می‌تواند این مجوز را تأیید یا لغو کند.
+Row {0}: the number is negative.,ردیف {0}: تعداد منفی است.
+Row {0} repeats an earlier row.,ردیف {0} تکراری است.
+Row {0}: {1} is of another company.,ردیف {0}: {1} متعلق به شرکت دیگری است.
+An issued clearance needs its number and date.,برای مفاصاحساب صادرشده، شماره و تاریخ لازم است.
+Reliefs of the Employer Share,معافیت‌های سهم کارفرما
+{0} has the workshop code {1} already.,کد کارگاه {1} قبلاً برای {0} وارد شده است.
+A job group is listed twice.,یک گروه شغلی دو بار وارد شده است.
+{0} has no wage for the job group {1}.,در {0} مزد گروه شغلی {1} تعیین نشده است.
+Row {0}: the job group or the wage is not possible.,ردیف {0}: گروه شغلی یا مزد معتبر نیست.
+There is a Holiday List {0} already. Choose another title.,لیست تعطیلات {0} وجود دارد. عنوان دیگری انتخاب کنید.
+{0} is not in the year {1}.,{0} در سال {1} نیست.
+{0} is listed twice.,{0} دو بار وارد شده است.
+"People were already paid on this site, so its workshop and contract row stay. Make a new site and transfer them.",برای این محل خدمت حقوق پرداخت شده است؛ بنابراین کارگاه و ردیف پیمان آن تغییر نمی‌کند. محل خدمت جدیدی بسازید و افراد را منتقل کنید.
+{0} is a group. Choose a cost center without children.,{0} گروه است. مرکز هزینه‌ای بدون زیرمجموعه انتخاب کنید.
+The contract row {0} belongs to another workshop.,ردیف پیمان {0} متعلق به کارگاه دیگری است.
+Attach the Excel file first.,ابتدا فایل اکسل را پیوست کنید.
+The file is correct. It would save,فایل درست است. موارد قابل ذخیره
+Nothing was saved. Correct these rows,چیزی ذخیره نشد. این ردیف‌ها را اصلاح کنید
+This import is {0}.,وضعیت این ورود اطلاعات: {0}
+And {0} more.,و {0} مورد دیگر.
+"Supplied workers are paid by their own employer, so the order has no pay items.",حقوق نیروی تأمینی را کارفرمای خودش می‌پردازد؛ بنابراین حکم قلم حقوقی ندارد.
+Enter {0}.,«{0}» را وارد کنید.
+"The order applies before {0}, the date of joining.",تاریخ اجرای حکم پیش از تاریخ استخدام ({0}) است.
+{0} is not a valid contract of this employee.,{0} قرارداد معتبر این کارمند نیست.
+{0} is outside the contract {1}.,{0} خارج از مدت قرارداد {1} است.
+A contract of the kind {0} has no wage.,قرارداد از نوع «{0}» مزد ندارد.
+{0} was submitted after this draft was made. Save the draft again and check it.,حکم {0} پس از تهیه این پیش‌نویس ثبت شده است. پیش‌نویس را دوباره ذخیره و بررسی کنید.
+"The order can be saved, but not submitted yet: {0}",حکم ذخیره می‌شود، اما هنوز قابل ثبت نیست: {0}
+Submit the contract {0} first.,ابتدا قرارداد {0} را ثبت کنید.
+These orders apply after this one and keep their own amounts: {0},این حکم‌ها پس از این حکم اجرا می‌شوند و مبلغ‌های خودشان را حفظ می‌کنند: {0}
+"The wage is below {0}, the wage of the job group {1}.",مزد کمتر از {0} (مزد گروه شغلی {1}) است.
+Service Anniversaries,سالگردهای استخدام
+An employee is listed twice.,یک کارمند دو بار وارد شده است.
+Enter the first and the last day of the service anniversaries.,اولین و آخرین روز سالگردهای استخدام را وارد کنید.
+"Choose at most one year, so that nobody gets two steps in one run.",حداکثر یک سال انتخاب کنید تا به کسی دو پایه داده نشود.
+Choose the company and the purpose first.,ابتدا شرکت و هدف را انتخاب کنید.
+Nobody matches.,کسی با این شرایط پیدا نشد.
+Choose first whether the seniority base and the other items are raised.,ابتدا مشخص کنید که پایه سنوات و سایر اقلام افزایش می‌یابند یا نه.
+There are no orders to make. List the employees first.,حکمی برای صدور نیست. ابتدا کارمندان را فهرست کنید.
+"{0} orders are processed in the background. If something is wrong, nothing is changed and the reason is added here as a comment.",{0} حکم در پس‌زمینه پردازش می‌شود. اگر خطایی باشد، چیزی تغییر نمی‌کند و دلیل آن در همین‌جا به‌صورت نظر درج می‌شود.
+No Order Was Made,هیچ حکمی صادر نشد
+Row {0}: the order of {1} has changed. List the employees again.,ردیف {0}: حکم {1} تغییر کرده است. کارمندان را دوباره فهرست کنید.
+Row {0}: the date is outside the period.,ردیف {0}: تاریخ خارج از دوره است.
+Choose a company.,شرکت را انتخاب کنید.
+What,موضوع
+Family Members,افراد خانواده
+The Sheba {0} is not valid: IR and 24 digits with correct check digits.,شماره شبا {0} معتبر نیست: IR و ۲۴ رقم با رقم‌های کنترل درست.
+"{0}: only a spouse counts for the marriage allowance, and only a child for the child allowance.",{0}: حق تأهل فقط برای همسر و حق اولاد فقط برای فرزند است.
+{0}: the first day is before the birth.,{0}: تاریخ شروع پیش از تولد است.
+{0} counts for the child allowance until {1}. Change the last day if the child studies after that; with a disability it can stay empty.,{0} تا {1} مشمول حق اولاد است. اگر فرزند پس از آن تحصیل می‌کند، تاریخ پایان را تغییر دهید؛ برای فرزند دارای معلولیت می‌تواند خالی بماند.
+"{0} has the contract {1} with {2}. End it, and enter the person as a new employee of the other company.",{0} قرارداد {1} را با {2} دارد. آن را پایان دهید و فرد را به‌عنوان کارمند جدید شرکت دیگر وارد کنید.
+{0}: the national code is not valid.,{0}: کد ملی معتبر نیست.
+{0}: enter the first day on which the person counts.,{0}: اولین روز شمول را وارد کنید.
+{0}: enter the date of birth or the last day.,{0}: تاریخ تولد یا آخرین روز را وارد کنید.
+Headcount Not Approved,نبود مجوز جذب نیرو
+{0} has no submitted Headcount Approval.,{0} مجوز جذب نیروی ثبت‌شده ندارد.
+{0} has no row for this contract.,{0} ردیفی برای این قرارداد ندارد.
+"{0}, row {1}: {2} people are approved, and this contract makes it {3}.",{0}، ردیف {1}: برای {2} نفر مجوز داده شده و با این قرارداد {3} نفر می‌شود.
+The order has no date.,حکم تاریخ ندارد.
+There is no contract on the date of the order.,در تاریخ حکم قراردادی وجود ندارد.
+The employee number is listed twice.,شماره پرسنلی دو بار وارد شده است.
+There is no order in this file with the same employee number and date.,در این فایل حکمی با همین شماره پرسنلی و تاریخ وجود ندارد.
+{0} is not possible. Possible are: {1},{0} مجاز نیست. مقدارهای مجاز: {1}
+"{0}, row {1}: {2}",{0}، ردیف {1}: {2}
+{0} has no employee with the number {1}.,{0} کارمندی با شماره پرسنلی {1} ندارد.
+You may not enter {0}. Leave the column empty; payroll enters it.,شما مجاز به وارد کردن «{0}» نیستید. ستون را خالی بگذارید؛ واحد حقوق و دستمزد آن را وارد می‌کند.
+{0} is empty.,«{0}» خالی است.
+{0} {1} does not belong to {2}.,{0} «{1}» متعلق به {2} نیست.
+{0}: the last day is before the first day.,{0}: تاریخ پایان پیش از تاریخ شروع است.
+{0}: the rows from {1} and from {2} overlap. Enter the last day of the earlier one.,{0}: ردیف‌های {1} و {2} هم‌پوشانی دارند. تاریخ پایان ردیف قبلی را وارد کنید.
+{0}: begin and end with a Jalali month.,{0}: شروع و پایان باید ابتدا و انتهای ماه شمسی باشد.
+"The person is employed already on {0}, so an order of the kind Hire is not possible.",این فرد در تاریخ {0} شاغل است؛ بنابراین صدور حکم استخدام ممکن نیست.
+The person is not employed on {0}. The first order must be of the kind Hire.,این فرد در تاریخ {0} شاغل نیست. اولین حکم باید از نوع استخدام باشد.
+The file has no rows. Use the sheets of the template.,فایل ردیفی ندارد. از برگه‌های قالب استفاده کنید.
+The file is not an Excel workbook (.xlsx).,فایل از نوع اکسل (xlsx) نیست.
+{0} is neither Yes nor No.,{0} نه «بله» است و نه «خیر».
+The sheet {0} has a column twice.,برگه {0} ستون تکراری دارد.
+The sheet {0} has an unknown column: {1},برگه {0} ستون ناشناخته دارد: {1}
+There is no valid contract on {0}.,در تاریخ {0} قرارداد معتبری وجود ندارد.
+The contract {0} has another kind or other hours than {1}. It needs a new order.,نوع یا ساعت کار قرارداد {0} با {1} فرق دارد و حکم جدید لازم است.
+{0} has no {1} on {2}. Enter it in the employee's personnel file.,برای {0}، «{1}» در تاریخ {2} وارد نشده است. آن را در پرونده پرسنلی کارمند وارد کنید.
+{0} is not employed in this month.,{0} در این ماه شاغل نیست.
+Document Is in Use,سند استفاده شده است
+"{0} was used by submitted salary slips, for example {1}, so it cannot be cancelled. Submit a newer one instead.",{0} در فیش‌های حقوقی ثبت‌شده، مانند {1}، استفاده شده و قابل لغو نیست. به‌جای آن سند جدیدتری ثبت کنید.
+These months were calculated before and need a recalculation: {0},این ماه‌ها قبلاً محاسبه شده‌اند و به محاسبه مجدد نیاز دارند: {0}
+Employee Dependant,عضو خانواده کارمند
+Spouse,همسر
+Child,فرزند
+Father,پدر
+Mother,مادر
+Relation,نسبت,Employee Dependant
+"Marriage, birth, or the day of employment.",تاریخ ازدواج، تولد یا استخدام.
+The last day on which the person counts.,آخرین روزی که فرد مشمول است.
+Reason of the End Date,دلیل پایان شمول
+A child with a disability needs no end date.,برای فرزند دارای معلولیت تاریخ پایان لازم نیست.
+Age 18,رسیدن به ۱۸ سالگی
+End of Studies,پایان تحصیل
+Disability,معلولیت
+Marriage,ازدواج
+Divorce,طلاق
+Death,فوت
+Counts for the Marriage Allowance,مشمول حق تأهل
+Counts for the Child Allowance,مشمول حق اولاد
+Supplementary Insurance From,بیمه تکمیلی از
+Supplementary Insurance To,بیمه تکمیلی تا
+Employee Hard Job Period,دوره کار سخت و زیان‌آور
+Number and date of the document that proves it.,شماره و تاریخ مدرک مربوط.
+Employee Insurance Period,دوره وضعیت بیمه کارمند
+Insurance Status,وضعیت بیمه
+Insured,بیمه تأمین اجتماعی
+Other Fund,صندوق بازنشستگی دیگر
+Retired,بازنشسته
+Employee Tax Period,دوره وضعیت مالیاتی کارمند
+Tax Status,وضعیت مالیاتی
+Main Employer,کارفرمای اصلی
+Other Employer,کارفرمای فرعی
+Employment Contract,قرارداد کار
+Contract Number,شماره قرارداد
+Kind of Contract,نوع قرارداد
+Full Time,تمام‌وقت
+Part Time,پاره‌وقت
+Board Member,عضو هیئت‌مدیره
+Labour Supply,تأمین نیرو
+Apprentice,کارآموز
+Duration of the Contract,مدت قرارداد
+Fixed Term,مدت موقت
+Specific Work,کار معین
+Ended Early On,خاتمه پیش از موعد در
+Skilled Work,کار ماهر
+Probation Until,پایان دوره آزمایشی
+"At most one month, or three months for skilled work.",حداکثر یک ماه و برای کار ماهر سه ماه.
+Renews,تمدید قرارداد
+Place and Hours of Work,محل و ساعت کار
+Work Site,محل خدمت
+Staff Category,رده نیرو (ستاد یا صف)
+Head Office,ستاد
+Line Staff,صف
+Weekly Hours,ساعت کار هفتگی
+"A full week has 44 hours, 36 in a hard job.",هفته کامل ۴۴ ساعت است و در کار سخت و زیان‌آور ۳۶ ساعت.
+Weekly Rest Day,روز تعطیل هفتگی
+Notice (Days),مهلت اطلاع قبلی (روز)
+Duties and Terms,شرح وظایف و شرایط
+Duties,شرح وظایف
+Other Terms,سایر شرایط
+Record,سوابق
+If the contract is registered with the Ministry of Labour.,در صورت ثبت قرارداد در سامانه وزارت کار.
+Registration Date,تاریخ ثبت در سامانه
+Registration Number,شماره ثبت در سامانه,Employment Contract
+Headcount Approval,مجوز جذب نیرو
+Jalali Year,سال شمسی
+Approving Company,شرکت صادرکننده مجوز
+Only a user of this company can submit the approval.,فقط کاربر این شرکت می‌تواند مجوز را ثبت کند.
+Approved On,تاریخ مجوز
+Approved Headcount,تعداد نیروی مجاز
+An empty cell means all. A contract must fit into every row that covers it.,خانه خالی یعنی همه. قرارداد باید در همه ردیف‌هایی که شامل آن می‌شوند بگنجد.
+Headcount Approval Row,ردیف مجوز جذب نیرو
+Number of People,تعداد نفرات
+Insurance Contract Row,ردیف پیمان بیمه
+Insurance Workshop,کارگاه بیمه
+Contract Row Number,شماره ردیف پیمان
+Client,کارفرمای پیمان
+Contract Start,شروع پیمان
+Contract End,پایان پیمان
+Clearance,مفاصاحساب
+Clearance Status,وضعیت مفاصاحساب
+Not Requested,درخواست‌نشده
+Requested,درخواست‌شده,Insurance Contract Row
+Disputed,دارای اختلاف
+Clearance Number,شماره مفاصاحساب
+Date of Clearance,تاریخ مفاصاحساب
+Clearance Document,مدرک مفاصاحساب
+Name on the List,نام کارگاه در لیست
+Workshop Code,کد کارگاه
+As registered with the social security organization.,طبق ثبت در سازمان تأمین اجتماعی.
+Social Security Branch,شعبه تأمین اجتماعی
+Employer Name,نام کارفرما
+Workshop ID in the Tax List,شناسه کارگاه در لیست مالیات
+Only reliefs that the social security organization has confirmed for this workshop.,فقط معافیت‌هایی که سازمان تأمین اجتماعی برای این کارگاه تأیید کرده است.
+Insurance Workshop Relief,معافیت کارگاه بیمه
+Kind of Relief,نوع معافیت
+Part of the Employer Share Not Paid,درصد معاف از سهم کارفرما
+Job Group Wage,مزد گروه‌های شغلی
+Wage per Job Group,مزد هر گروه شغلی
+Job Group Wage Row,ردیف مزد گروه شغلی
+Wage per Day,مزد روزانه
+Official Holiday,تعطیل رسمی
+Lunar,قمری
+Announced,اعلام‌شده
+Province,استان
+Empty: the whole country.,خالی: سراسر کشور.
+For Labour Code Workers,برای مشمولان قانون کار
+Official Holiday Calendar,تقویم تعطیلات رسمی
+Official Holidays,تعطیلات رسمی
+Holiday Lists,لیست‌های تعطیلات
+One for each combination of province and weekly rest day. They are made and updated when the calendar is saved.,یک لیست برای هر ترکیب استان و روز تعطیل هفتگی. با ذخیره تقویم ساخته و به‌روز می‌شوند.
+Official Holiday List,لیست تعطیلات رسمی
+Second Rest Day,روز تعطیل دوم
+Personnel,کارگزینی
+Default Site,محل خدمت پیش‌فرض
+Headcount Control,کنترل مجوز جذب نیرو
+What happens when a new contract is above the approved headcount.,اگر قرارداد جدید بیش از تعداد مجاز باشد، چه می‌شود.
+Off,بدون کنترل,Payroll Company Settings
+Refuse,جلوگیری,Payroll Company Settings
+Payroll Site,محل خدمت
+Name of the Site,نام محل خدمت
+Nobody can be assigned outside these dates.,خارج از این تاریخ‌ها کسی به این محل منصوب نمی‌شود.
+Staff,نیروی انسانی
+For provincial holidays.,برای تعطیلات استانی.
+Personnel Import,ورود اطلاعات پرسنلی
+Has Errors,دارای خطا
+Checked,بررسی‌شده
+Excel File,فایل اکسل
+"Download the template, fill it in and attach it here. Nothing is saved while the file has errors.",قالب را دانلود و تکمیل کنید و در اینجا پیوست کنید. تا فایل خطا دارد، چیزی ذخیره نمی‌شود.
+Personnel Order,حکم کارگزینی
+Personnel Orders,حکم‌های کارگزینی
+Kind of Order,نوع حکم
+Hire,استخدام
+Yearly Raise,افزایش سالانه
+Seniority Step,اعطای پایه سنوات
+Correction,اصلاح
+Renewal,تمدید
+End,خاتمه خدمت,Personnel Order
+Order Number,شماره حکم
+Last Day of Work,آخرین روز کار
+Place and Position,محل و سمت
+Only with a job-classification plan.,فقط با طرح طبقه‌بندی مشاغل.
+Wage and Pay Items,مزد و اقلام حقوقی
+"For a day; for an hourly contract for an hour. For part time, for the contracted part of a day. Empty for a fee.",برای یک روز؛ در قرارداد ساعتی برای یک ساعت. در پاره‌وقت برای بخش قراردادی روز. برای حق‌الزحمه خالی بماند.
+Other Pay Items,سایر اقلام حقوقی
+"Job allowances and fees. Housing, household goods, marriage and child allowances come from the legal parameters; enter them only if the company pays more.",مزایای شغل و حق‌الزحمه. حق مسکن، بن کالا، حق تأهل و حق اولاد از پارامترهای قانونی گرفته می‌شود؛ فقط اگر شرکت بیشتر می‌پردازد وارد کنید.
+Comparison,مقایسه
+Previous Order,حکم قبلی
+Previous Wage,مزد قبلی
+Previous Seniority Base,پایه سنوات قبلی
+Pay of a Full Month,حقوق یک ماه کامل
+Without overtime and other variable pay.,بدون اضافه‌کاری و سایر اقلام متغیر.
+Full Month under the Previous Order,ماه کامل طبق حکم قبلی
+Personnel Order Run,صدور گروهی حکم
+Personnel Order Item,قلم حقوقی حکم
+Per Day,روزانه,Personnel Order Item
+Per Month,ماهانه,Personnel Order Item
+Service Anniversaries From,سالگردهای استخدام از
+Service Anniversaries To,سالگردهای استخدام تا
+Raise,افزایش
+Legal Parameters,پارامترهای قانونی
+"Where the two numbers come from. They can be changed here, not below the legal minimum wage.",منبع این دو عدد. در اینجا قابل تغییرند، اما مزد از حداقل قانونی کمتر نمی‌شود.
+Seniority Base in the Raise,پایه سنوات در افزایش
+Raised by the Percentage,با همان درصد افزایش می‌یابد
+Other Items of the Fixed Wage in the Raise,سایر اقلام مزد ثابت در افزایش
+New Work Site,محل خدمت جدید
+Which Employees,کدام کارمندان
+Empty: everybody with an order in force.,خالی: همه کسانی که حکم جاری دارند.
+Number of Orders,تعداد حکم‌ها
+Personnel Order Run Row,ردیف صدور گروهی حکم
+Present Wage,مزد فعلی
+New Wage,مزد جدید
+Present Seniority Base,پایه سنوات فعلی
+New Seniority Base,پایه سنوات جدید
+Present Order,حکم فعلی
+New Order,حکم جدید
+Renew,تمدید
+Add Fixed Holidays,افزودن تعطیلات ثابت
+Enter the year first.,ابتدا سال را وارد کنید.
+Save and submit everything in the file?,همه اطلاعات فایل ذخیره و ثبت شود؟
+Check File,بررسی فایل
+Next Order,حکم بعدی
+List Employees,فهرست کارمندان
+Days Ahead,تعداد روزهای آینده
+Contract Ends,پایان قرارداد
+Probation Ends,پایان دوره آزمایشی
+Child Allowance Ends,پایان شمول حق اولاد
+No Valid Contract,بدون قرارداد معتبر
+No Personnel Order,بدون حکم کارگزینی
+Insurance or Tax Status Missing,وضعیت بیمه یا مالیات وارد نشده
+Has Left but Is Active,خاتمه خدمت یافته اما فعال است
+Contract Row Without Clearance,ردیف پیمان بدون مفاصاحساب
+"{0}: {1} on {2}, in {3} days or less",{0}: {1} در {2}، تا حداکثر {3} روز دیگر
+Contracts and Dates,قراردادها و سررسیدها
+Family,خانواده
+Contracts,قراردادها
+Iranian Personnel File,پرونده پرسنلی
+Identity Certificate,شناسنامه
+Father's Name,نام پدر
+Identity Certificate Number,شماره شناسنامه
+Place of Issue of the Certificate,محل صدور شناسنامه
+Nationality,تابعیت
+Education and Post,تحصیلات و سمت
+Highest Education,آخرین مدرک تحصیلی
+Below Diploma,زیر دیپلم
+Diploma,دیپلم
+Associate Degree,کاردانی
+Bachelor,کارشناسی
+Master,کارشناسی ارشد
+Doctorate,دکتری
+Military Service,وضعیت نظام وظیفه
+Completed,پایان خدمت,Employee
+In Service,در حال خدمت
+Not Completed,انجام‌نشده
+Not Applicable,غیرمشمول,Employee
+Veteran Status,وضعیت ایثارگری
+With the number of the document.,همراه با شماره مدرک.
+"From the personnel order in force, like department, designation and grade.",از حکم کارگزینی جاری؛ مانند واحد سازمانی، سمت و رده.
+Insurance Number,شماره بیمه
+Job Title in the Insurance List,عنوان شغل در لیست بیمه
+Job Code in the Insurance List,کد شغل در لیست بیمه
+A tax status begins and ends with a Jalali month.,وضعیت مالیاتی با ابتدای ماه شمسی شروع و با پایان آن تمام می‌شود.
+Hard and Harmful Job,کار سخت و زیان‌آور
+"A full week has 36 hours, and overtime is not allowed.",هفته کامل ۳۶ ساعت است و اضافه‌کاری مجاز نیست.
+Employer,کارفرما
+In words,به حروف
+Signature of the Employer,امضا و مهر کارفرما
+Signature of the Employee,امضای کارمند
+Wage per Hour,مزد ساعتی
+for a full month,برای یک ماه کامل
+Employment Contract Persian,قرارداد کار (فارسی)
+Personnel Order Persian,حکم کارگزینی (فارسی)
+Employee Grade,رده شغلی
+Hourly,ساعتی
+{0} has no Payroll Month for this salary slip.,{0} برای این فیش حقوقی ماه حقوق ندارد.
+Enter the default payroll payable account of {0} first.,ابتدا حساب پیش‌فرض حقوق پرداختنی {0} را وارد کنید.
+The file has no rows.,فایل هیچ ردیفی ندارد.
+Nothing Was Read,چیزی خوانده نشد
+Removed: {0},حذف‌شده: {0}
+The employee is missing.,کارمند وارد نشده است.
+New: {0},جدید: {0}
+{0} is submitted already.,{0} قبلاً ثبت شده است.
+"{0} is not a time. Write hours and minutes, for example 10:30.",{0} زمان نیست. ساعت و دقیقه بنویسید، مثلاً 10:30.
+Overtime is not allowed in a hard and harmful job.,در کار سخت و زیان‌آور اضافه‌کاری مجاز نیست.
+More than 4 hours of overtime a day.,بیش از ۴ ساعت اضافه‌کاری در روز.
+"The terms of {0} change on {1}. Enter a row of its own for the days before and after, with its leave and hours.",شرایط {0} از {1} تغییر می‌کند. برای روزهای پیش و پس از آن، هر کدام ردیفی جدا با مرخصی و ساعات خودش وارد کنید.
+{0} is not employed on every day from {1} to {2}.,{0} در همهٔ روزهای {1} تا {2} در استخدام نیست.
+The work of the month,کارکرد ماه
+The person is employed by another company.,این شخص کارمند شرکت دیگری است.
+The dates are outside the month or in the wrong order.,تاریخ‌ها بیرون از ماه یا به ترتیب نادرست است.
+There are more days of leave and absence than days.,روزهای مرخصی و غیبت بیش از تعداد روزهاست.
+Enter the shifts and the shift days together.,نوبت‌کاری و روزهای نوبت‌کاری را با هم وارد کنید.
+The work summary has no rows.,کارکرد هیچ ردیفی ندارد.
+Work Summary,کارکرد
+{0} is already the work summary of this month and site.,{0} قبلاً کارکرد این ماه و این محل خدمت است.
+Row {0} ({1}): {2},ردیف {0} ({1}): {2}
+From {0} to {1} there are only {2} days.,از {0} تا {1} فقط {2} روز است.
+Only a filed or closed month is corrected. Send {0} back instead.,فقط ماهی که فهرست‌هایش ارسال یا بسته شده اصلاح می‌شود. به جای آن {0} را برگردانید.
+There is no calculation for {0}.,برای {0} محاسبه‌ای وجود ندارد.
+{0} is already closed as a trial.,{0} پیش از این به صورت آزمایشی بسته شده است.
+Pauses,توقف‌ها
+Enter the amount or the percentage.,مبلغ یا درصد را وارد کنید.
+More was repaid than the total.,بازپرداخت بیش از کل مبلغ است.
+{0} has no pay item for an employer share.,{0} قلم حقوقی برای سهم کارفرما ندارد.
+{0} was deducted already. Enter the last month instead.,{0} قبلاً کسر شده است. به جای لغو، ماه پایان را وارد کنید.
+{0} must be between 0 and 100.,{0} باید بین ۰ و ۱۰۰ باشد.
+{0} needs a pay item of the type {1}.,{0} به قلم حقوقی از نوع {1} نیاز دارد.
+{0} is calculated by the payroll policy. Choose or make another pay item.,{0} با سیاست حقوق محاسبه می‌شود. قلم حقوقی دیگری انتخاب کنید یا بسازید.
+Enter the voucher that paid it.,سندی را که آن را پرداخته وارد کنید.
+The pay item is missing.,قلم حقوقی وارد نشده است.
+The amount must be a whole number of rials above zero.,مبلغ باید عددی صحیح به ریال و بزرگ‌تر از صفر باشد.
+The batch has no rows.,این فهرست هیچ ردیفی ندارد.
+"{0} is no submitted Journal Entry, Purchase Invoice or Payment Entry of {1}.",{0} سند حسابداری، صورتحساب خرید یا سند دریافت و پرداخت ثبت‌شدهٔ {1} نیست.
+A deduction cannot have been given already.,کسور نمی‌تواند از قبل پرداخت شده باشد.
+{0} is a site of another company.,{0} محل خدمت شرکت دیگری است.
+{0} is calculated and cannot be entered.,{0} محاسبه می‌شود و وارد کردنی نیست.
+The payroll policy does not say how {0} is treated.,سیاست حقوق مشخص نکرده است که با {0} چگونه رفتار شود.
+A Payroll Month is changed with its buttons only.,ماه حقوق فقط با دکمه‌های خودش تغییر می‌کند.
+"Only the last month can be deleted, and only while it is open.",فقط آخرین ماه، و فقط تا وقتی باز است، حذف می‌شود.
+The month has salary slips already.,این ماه فیش حقوقی دارد.
+The months follow each other: the last one of {0} is {1}.,ماه‌ها پشت سر هم می‌آیند: آخرین ماه {0}، {1} است.
+{0} {1} belongs to this month.,{0} {1} به این ماه تعلق دارد.
+Enter how many months the taxable pay covers.,وارد کنید که درآمد مشمول مالیات چند ماه را در بر می‌گیرد.
+An earlier month of this tax year was calculated here already.,ماه دیگری از این سال مالیاتی پیش از این در این سامانه محاسبه شده است.
+Before {0} the tax year has at most {1} months.,پیش از {0}، سال مالیاتی حداکثر {1} ماه دارد.
+{0} is already the opening balance of this person and year.,{0} قبلاً ماندهٔ ابتدای دورهٔ این شخص و این سال است.
+The recalculation,محاسبهٔ مابه‌التفاوت
+An overpaid amount is recovered in at least one month.,مبلغ اضافه‌پرداخت‌شده دست‌کم در یک ماه پس گرفته می‌شود.
+A month or an employee is listed twice.,یک ماه یا یک کارمند دو بار آمده است.
+Calculate first.,ابتدا محاسبه کنید.
+"The person has left, so {0} cannot be paid or deducted with a salary slip.",این شخص ترک کار کرده است، پس {0} را نمی‌توان با فیش حقوقی پرداخت یا کسر کرد.
+The tax year {0} is taxed as a whole. Pay the difference of this month in another month.,مالیات سال {0} یکجا محاسبه می‌شود. مابه‌التفاوت این ماه را در ماه دیگری بپردازید.
+Choose the deduction type for overpaid wages in the payroll settings of {0} first.,ابتدا در تنظیمات حقوق {0} نوع کسور برای اضافه‌پرداخت را انتخاب کنید.
+{0} is a month of another company.,{0} ماهِ شرکت دیگری است.
+{0} is {1}. Only a filed or closed month before the payment is calculated again; others are sent back.,وضعیت {0} «{1}» است. فقط ماهی پیش از ماه پرداخت که فهرست‌هایش ارسال یا بسته شده دوباره محاسبه می‌شود؛ ماه‌های دیگر برگردانده می‌شوند.
+The difference of {0} is not paid yet.,مابه‌التفاوت {0} هنوز پرداخت نشده است.
+{0} changed after the calculation. Calculate again.,{0} پس از محاسبه تغییر کرده است. دوباره محاسبه کنید.
+{0} continues this recalculation. Cancel it first.,{0} ادامهٔ این محاسبه است. ابتدا آن را لغو کنید.
+Payee,ذی‌نفع
+Deduction Plan,برنامهٔ کسور
+Number of the Loan or Policy,شمارهٔ وام یا بیمه‌نامه
+Deducted,کسرشده
+Employer Share,سهم کارفرما
+Carried to the Next Month,منتقل به ماه بعد
+Balance after the Month,مانده پس از این ماه
+Paid Days,روزهای کارکرد
+Employer Cost on Top,هزینهٔ کارفرما علاوه بر حقوق
+{0} (Already Given),{0} (پرداخت‌شده از قبل)
+The net pay changed,خالص پرداختی تغییر کرده است
+Nothing is paid,چیزی پرداخت نمی‌شود
+Net Pay of the Month Before,خالص پرداختی ماه قبل
+Difference (%),تفاوت (٪)
+Difference Above (%),تفاوت بیش از (٪)
+New in this month,جدید در این ماه
+No longer paid,دیگر پرداخت نمی‌شود
+Above the insurance ceiling in {0},بیش از سقف بیمه در {0}
+"The pay, the insurance and the tax of the month do not change in the same direction. Correct the insurance and tax lists of the month instead.",حقوق، بیمه و مالیات ماه در یک جهت تغییر نمی‌کنند. به جای آن فهرست‌های بیمه و مالیات آن ماه را اصلاح کنید.
+"The person was paid, but is no longer employed in this month.",به این شخص حقوق پرداخت شده، اما دیگر در این ماه در استخدام نیست.
+"The pay of the month stays the same, but its insurance would change. Correct it with a supplementary insurance list.",حقوق ماه تغییر نمی‌کند اما بیمهٔ آن تغییر می‌کند. آن را با فهرست بیمهٔ تکمیلی (اصلاحی) اصلاح کنید.
+Month Is Locked,ماه قفل است
+"{0} applies to {1}, which is {2}. Send the month back first, or let it apply later.",{0} به {1} مربوط است که وضعیتش «{2}» است. ابتدا ماه را برگردانید یا تاریخ اعمال را دیرتر بگذارید.
+{0} cannot be changed: the inputs of {1} are approved. Send the month back first; a filed or closed month is corrected with a Payroll Recalculation.,{0} را نمی‌توان تغییر داد: ورودی‌های {1} تأیید شده است. ابتدا ماه را برگردانید؛ ماهی که فهرست‌هایش ارسال یا بسته شده با محاسبهٔ مابه‌التفاوت اصلاح می‌شود.
+These months were paid before and need a recalculation: {0},این ماه‌ها پیش‌تر پرداخت شده‌اند و به محاسبهٔ مابه‌التفاوت نیاز دارند: {0}
+"{0} is made, changed and cancelled by the Payroll Month only.",{0} فقط از طریق ماه حقوق ساخته، تغییر داده و لغو می‌شود.
+Work summaries,کارکردها
+Single amounts,مبالغ موردی
+Differences of earlier months,مابه‌التفاوت ماه‌های قبل
+Salary slips,فیش‌های حقوقی
+Approved by a second person,تأیید نفر دوم
+Posted to the ledger,صدور سند حسابداری
+Insurance and tax lists filed,ارسال فهرست‌های بیمه و مالیات
+The month was calculated by you. Somebody else has to approve it.,این ماه را خودتان محاسبه کرده‌اید. شخص دیگری باید آن را تأیید کند.
+The salary slip is missing or no longer needed. Calculate again.,فیش حقوقی وجود ندارد یا دیگر لازم نیست. دوباره محاسبه کنید.
+A closed month never opens again. Use a Payroll Recalculation.,ماه بسته‌شده دیگر باز نمی‌شود. از محاسبهٔ مابه‌التفاوت استفاده کنید.
+Enter the reason.,دلیل را وارد کنید.
+Post the payroll and file the insurance and tax lists before closing the month.,پیش از بستن ماه، سند حسابداری حقوق را صادر و فهرست‌های بیمه و مالیات را ارسال کنید.
+{0} is being worked on. Wait until it is finished.,{0} در حال پردازش است. صبر کنید تا تمام شود.
+This is not possible: {0} is {1}.,این کار ممکن نیست: وضعیت {0} «{1}» است.
+{0} is in no Monthly Work Summary.,{0} در هیچ کارکرد ماهانه‌ای نیامده است.
+"The work summaries have {0} days for {1}, who is employed on {2} days.",کارکردها برای {1} {0} روز دارند، در حالی که او {2} روز در استخدام است.
+Calculating,در حال محاسبه
+Something changed after the calculation. Calculate again.,پس از محاسبه چیزی تغییر کرده است. دوباره محاسبه کنید.
+{0} are outdated.,{0} مورد نیاز به محاسبهٔ دوباره دارد.
+Not needed: the month is a trial.,لازم نیست: ماه آزمایشی است.
+"Is not employed in this month, but has work on {0}.",در این ماه در استخدام نیست اما در {0} کارکرد دارد.
+Approve {0} first: this month continues its balances.,ابتدا {0} را تأیید کنید: این ماه مانده‌های آن را ادامه می‌دهد.
+Close {0} first.,ابتدا {0} را ببندید.
+Missing: {0},ناموجود: {0}
+{0} {1} is a draft. Submit or delete it.,{0} {1} پیش‌نویس است. آن را ثبت یا حذف کنید.
+{0} is {1} and continues the balances of this month. Send it back first.,وضعیت {0} «{1}» است و مانده‌های این ماه را ادامه می‌دهد. ابتدا آن را برگردانید.
+Drafts: {0},پیش‌نویس‌ها: {0}
+"{0} was employed before {1}. Enter a Payroll Opening Balance for the tax year, also if everything is zero.",{0} پیش از {1} استخدام شده است. ماندهٔ ابتدای دورهٔ حقوق را برای سال مالیاتی وارد کنید، حتی اگر همه صفر باشد.
+Choose a month.,یک ماه انتخاب کنید.
+Monthly Work Row,ردیف کارکرد ماهانه
+Days on the Site,روزهای حضور در محل خدمت
+"Calendar days, with rest days, leave and absence. Empty: every day from the first to the last.",روزهای تقویمی، با روزهای استراحت، مرخصی و غیبت. خالی: همهٔ روزها از روز اول تا روز آخر.
+Paid Leave (Days),مرخصی با حقوق (روز)
+Unpaid Leave (Days),مرخصی بدون حقوق (روز)
+Absence (Days),غیبت (روز)
+Sick or Maternity Leave Paid by Social Security (Days),مرخصی استعلاجی یا زایمان با پرداخت تأمین اجتماعی (روز)
+Mission (Days),مأموریت (روز)
+"Hours and minutes, for example 10:30. A whole number is hours.",ساعت و دقیقه، مثلاً 10:30. عدد صحیح یعنی ساعت.
+Shortfall,کسرکار
+Hours not worked and not paid.,ساعت‌هایی که کار نشده و پرداخت نمی‌شود.
+Hourly Leave,مرخصی ساعتی
+Shift Work,نوبت‌کاری
+Morning and Evening,صبح و عصر
+"Morning, Evening and Night",صبح، عصر و شب
+Night with Morning or Evening,شب با صبح یا عصر
+Shift Days,روزهای نوبت‌کاری
+Only for an Hourly Contract,فقط برای قرارداد ساعتی
+Worked Hours,ساعات کارکرد
+Insured Days,روزهای بیمه‌شده
+To Check,برای بررسی
+Payroll Month,ماه حقوق
+Correction of a Filed or Closed Month,اصلاح ماهِ ارسال‌شده یا بسته‌شده
+Replaces the rows of the listed people on this site. A Payroll Recalculation pays the difference.,جای ردیف‌های افراد فهرست‌شده در این محل خدمت را می‌گیرد. مابه‌التفاوت را محاسبهٔ مابه‌التفاوت پرداخت می‌کند.
+Work,کارکرد
+People,نفرات
+Payroll Calculation Line,ردیف سابقهٔ محاسبه
+Side,طرف
+Information,اطلاعاتی
+Carried,منتقل‌شده
+Belongs to Month,مربوط به ماه
+Payroll Calculation Record,سابقهٔ محاسبهٔ حقوق
+Last Work Site,آخرین محل خدمت
+Version of the Calculation,نسخهٔ محاسبه
+Parameter Sets,مجموعه‌های پارامتر
+Given,داده‌های محاسبه
+Monthly Run,اجرای ماهانه
+Posted and Filed from Month,صدور سند و ارسال فهرست‌ها از ماه
+"Earlier months, or all months while this is empty, are a trial beside another system: they can be closed without posting and lists.",ماه‌های پیش از آن، یا همهٔ ماه‌ها تا وقتی خالی است، آزمایشی و در کنار سامانهٔ دیگر هستند: بدون سند حسابداری و فهرست‌ها بسته می‌شوند.
+Round the Net Pay Down to,گرد کردن خالص پرداختی به پایین تا
+"In rials, for example 10,000. The rest is carried to the next month.","به ریال، مثلاً 10,000. باقی‌مانده به ماه بعد منتقل می‌شود."
+Deduction Type for Overpaid Wages,نوع کسور برای اضافه‌پرداخت حقوق
+Payroll Deduction Pause,توقف کسور حقوق
+Payroll Deduction Plan,برنامهٔ کسور حقوق
+Type of Deduction,نوع کسور
+Guarantor,ضامن
+From Month,از ماه
+The whole Jalali month counts.,کل ماه شمسی حساب می‌شود.
+Until Month,تا ماه
+"Empty: until the balance is zero, or without an end.",خالی: تا صفر شدن مانده، یا بدون پایان.
+Amount of a Month,مبلغ هر ماه
+Fixed Amount,مبلغ ثابت
+Per Covered Person,برای هر نفر تحت پوشش
+For each covered person: the employee and every family member with supplementary insurance in the month.,برای هر نفر تحت پوشش: کارمند و هر عضو خانواده که در این ماه بیمهٔ تکمیلی دارد.
+Percentage of,درصدی از
+Insurable Pay,حقوق مشمول بیمه
+Same as the Employee,مانند کارمند
+Employer Share of a Month,سهم کارفرما در هر ماه
+Percentage of the Employer,درصد کارفرما
+Loan or Debt,وام یا بدهی
+The deduction ends when the total is repaid.,کسر پس از بازپرداخت کل مبلغ پایان می‌یابد.
+Repaid before This Plan,بازپرداخت‌شده پیش از این برنامه
+Payroll Deduction Type,نوع کسور حقوق
+"If the pay is not enough, they are deducted in this order.",اگر حقوق کافی نباشد، به همین ترتیب کسر می‌شوند.
+Court Order,حکم دادگاه
+Advance,مساعده,Payroll Deduction Type
+Loan,وام
+Savings or Insurance,پس‌انداز یا بیمه
+Pay Item of the Deduction,قلم حقوقی کسور
+Pay Item of the Employer Share,قلم حقوقی سهم کارفرما
+Who gets the money. Empty if the company keeps it.,چه کسی پول را دریافت می‌کند. اگر نزد شرکت می‌ماند خالی بگذارید.
+Within the Limits of Labour Code Article 44,در حدود مادهٔ ۴۴ قانون کار
+"At most a quarter of the wage, and never below the minimum wage.",حداکثر یک‌چهارم مزد، و هرگز کمتر از حداقل مزد.
+Reduces the Taxable Pay,از درآمد مشمول مالیات کم می‌شود
+Only insurance premiums that Article 137 of the tax law names.,فقط حق بیمه‌هایی که مادهٔ ۱۳۷ قانون مالیات‌های مستقیم نام برده است.
+"What was already paid or given is insured and taxed with the month, but not paid again.",آنچه پیش‌تر پرداخت یا تحویل شده، در این ماه مشمول بیمه و مالیات می‌شود اما دوباره پرداخت نمی‌شود.
+Pay with the Slip,پرداخت با فیش
+Already Paid or Given,قبلاً پرداخت یا تحویل‌شده
+Voucher That Paid It,سند پرداخت آن
+"The number of the Journal Entry, Purchase Invoice or Payment Entry.",شمارهٔ سند حسابداری، صورتحساب خرید یا سند دریافت و پرداخت.
+Type of the Voucher,نوع سند
+Pay Item for New Rows,قلم حقوقی ردیف‌های جدید
+Payroll Item Batch Row,ردیف فهرست مبالغ موردی
+Empty: the last site of the person in the month.,خالی: آخرین محل خدمت شخص در این ماه.
+Jalali Month,ماه شمسی
+Farvardin,فروردین
+Ordibehesht,اردیبهشت
+Khordad,خرداد
+Tir,تیر
+Mordad,مرداد
+Shahrivar,شهریور
+Mehr,مهر
+Aban,آبان
+Azar,آذر
+Dey,دی
+Bahman,بهمن
+Esfand,اسفند
+Inputs Approved,ورودی‌ها تأییدشده
+Calculated,محاسبه‌شده
+Posted,سند صادرشده
+Filed,فهرست‌ها ارسال‌شده
+Needs Recalculation,نیازمند مابه‌التفاوت
+Checklist,فهرست بررسی
+Problems,مشکلات
+Changed after the Month Was Approved,تغییرات پس از تأیید ماه
+Payroll Month Change,تغییر ماه حقوق
+Empty: everybody in the month.,خالی: همهٔ افراد این ماه.
+Changed On,زمان تغییر
+The recalculation that settled it.,محاسبهٔ مابه‌التفاوتی که آن را تسویه کرد.
+Payroll Month Problem,مشکل ماه حقوق
+Payroll Month Step,مرحلهٔ ماه حقوق
+Payroll Opening Balance,ماندهٔ ابتدای دورهٔ حقوق
+Opening Balances,مانده‌های ابتدای دوره
+First Month Calculated Here,نخستین ماهی که در این سامانه محاسبه می‌شود
+The balances are those of the tax year before this month.,مانده‌ها مربوط به ماه‌های پیش از این ماه در همان سال مالیاتی است.
+Salary Tax of the Year,مالیات حقوق سال
+Tax Months,ماه‌های مالیاتی
+"How many months the taxable pay covers. A month counts as one, or by its days if the policy says so.",درآمد مشمول مالیات چند ماه را در بر می‌گیرد. هر ماه یک حساب می‌شود، یا اگر سیاست حقوق بگوید، به نسبت روزها.
+Taxable Pay,درآمد مشمول مالیات
+After insurance and premiums.,پس از کسر بیمه و حق بیمه‌ها.
+Tax Withheld,مالیات کسرشده
+Used of the Eid Exemption,بخش استفاده‌شده از معافیت عیدی
+Used of the Non-Cash Exemption,بخش استفاده‌شده از معافیت مزایای غیرنقدی
+Rounding Carried from the Last Payment,گردکردن منتقل‌شده از آخرین پرداخت
+Where the Numbers Are From,منبع اعداد
+Paid with the Month,پرداخت همراه ماه
+It must still be open.,باید هنوز باز باشد.
+Recover Overpaid Amounts in (Months),بازگرداندن اضافه‌پرداخت در (ماه)
+What Is Calculated Again,آنچه دوباره محاسبه می‌شود
+Empty: everybody whose records of these months changed.,خالی: همهٔ کسانی که سوابقشان در این ماه‌ها تغییر کرده است.
+Result by Employee,نتیجه به تفکیک کارمند
+To Recover,برای بازگرداندن
+Differences by Pay Item,مابه‌التفاوت به تفکیک قلم حقوقی
+Differences,مابه‌التفاوت‌ها
+Calculated On,زمان محاسبه
+Payroll Recalculation Employee,کارمند محاسبهٔ مابه‌التفاوت
+Payroll Recalculation Month,ماه محاسبهٔ مابه‌التفاوت
+Payroll Recalculation Person,نتیجهٔ محاسبهٔ مابه‌التفاوت
+Difference of the Pay,مابه‌التفاوت حقوق
+Treatment,نحوهٔ تسویه
+Recover,بازگرداندن
+The overpaid amount without the insurance and the tax that were withheld from it.,مبلغ اضافه‌پرداخت، بدون بیمه و مالیاتی که از آن کسر شده بود.
+Calculation Record,سابقهٔ محاسبه
+Payroll Recalculation Row,ردیف محاسبهٔ مابه‌التفاوت
+Correct,درست
+Of It Insurable,بخش مشمول بیمه
+Of It Taxable,بخش مشمول مالیات
+Choose the month and the site first.,ابتدا ماه و محل خدمت را انتخاب کنید.
+Balance after the Approved Months,مانده پس از ماه‌های تأییدشده
+The month is being worked on in the background.,ماه در پس‌زمینه در حال پردازش است.
+Something changed after the month was approved.,پس از تأیید ماه چیزی تغییر کرده است.
+Approve Inputs,تأیید ورودی‌ها
+Calculate,محاسبه
+Submit {0} salary slips? The employees can see them from now on.,{0} فیش حقوقی ثبت شود؟ از این پس کارکنان آن‌ها را می‌بینند.
+Calculate Everybody Again,محاسبهٔ دوبارهٔ همه
+A closed month never opens again. Close it?,ماه بسته‌شده دیگر باز نمی‌شود. بسته شود؟
+Send Back,برگرداندن
+Recalculate,محاسبهٔ مابه‌التفاوت
+Open Next Month,باز کردن ماه بعد
+Many people: it is done in the background.,تعداد افراد زیاد است: در پس‌زمینه انجام می‌شود.
+"The salary slips are cancelled, and the employees no longer see them.",فیش‌های حقوقی لغو می‌شوند و کارکنان دیگر آن‌ها را نمی‌بینند.
+Not Needed,لازم نیست
+Many people: it is calculated in the background.,تعداد افراد زیاد است: در پس‌زمینه محاسبه می‌شود.
+There is no difference.,مابه‌التفاوتی وجود ندارد.
+Also Without Remarks,همراه موارد بدون نکته
+Something changed after this salary slip was calculated.,پس از محاسبهٔ این فیش حقوقی چیزی تغییر کرده است.
+Explain,توضیح محاسبه
+How {0} Was Calculated,نحوهٔ محاسبهٔ حقوق {0}
+Calculation,محاسبه
+The file changes nothing.,فایل چیزی را تغییر نمی‌دهد.
+The file changes {0} rows:,فایل {0} ردیف را تغییر می‌دهد:
+Something changed after the calculation. Calculate the Payroll Month again.,پس از محاسبه چیزی تغییر کرده است. ماه حقوق را دوباره محاسبه کنید.
+Not approved yet,هنوز تأیید نشده
+"Loans, Savings and Carried Amounts",وام‌ها، پس‌انداز و مبالغ منتقل‌شده
+Still to Be Repaid,ماندهٔ بازپرداخت
+Both Shares Since {0},سهم کارمند و کارفرما از {0}
+Deduction Plans,برنامه‌های کسور
+Payroll Register,لیست حقوق
+Payroll Variance,مغایرت حقوق با ماه قبل
+Payroll Deductions,کسور حقوق
+Prepared by,تهیه‌کننده
+Checked by,بررسی‌کننده
+Approved by,تأییدکننده
+Signature,امضا
+Earnings,مزایا
+Deductions,کسور
+Paid by the Employer on Top,پرداخت کارفرما علاوه بر حقوق
+Outdated,نیازمند محاسبهٔ دوباره

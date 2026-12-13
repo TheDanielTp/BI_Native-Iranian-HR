@@ -1,0 +1,61 @@
+[
+	{
+		"name": "seniority base",
+		"set": {"segments.0.seniority": 166667},
+		"working": {"SENIORITY": "31*166667", "insurable": "BASE+SENIORITY+HOUSING+GOODS"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "SSO_EE": 16027482, "SSO_ER": 45792805, "SSO_UN": 6868921}
+	},
+	{
+		"name": "marriage allowance",
+		"set": {"segments.0.married": true},
+		"working": {"MARRIAGE": "5000000", "insurable": "BASE+HOUSING+GOODS+MARRIAGE"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "MARRIAGE": 5000000, "SSO_EE": 16015815, "SSO_ER": 45759470, "SSO_UN": 6863921}
+	},
+	{
+		"name": "two children: three days of the minimum wage each, not insured",
+		"set": {"segments.0.children": 2},
+		"working": {"CHILD": "2*3*5541850"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "CHILD": 33251100}
+	},
+	{
+		"name": "a fixed job allowance a day",
+		"set": {"segments.0.items": [{"item": "JOB", "unit": "day", "amount": 400000}]},
+		"working": {"JOB": "31*400000", "insurable": "BASE+HOUSING+GOODS+JOB"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "JOB": 12400000, "SSO_EE": 16533815, "SSO_ER": 47239470, "SSO_UN": 7085921}
+	},
+	{
+		"name": "a fixed job allowance a month, with three unpaid days",
+		"set": {"segments.0.items": [{"item": "JOB", "unit": "month", "amount": 10000000}], "segments.0.work.0.unpaid_days": 3},
+		"working": {"BASE": "28*5541850", "HOUSING": "r(30000000*28/31)", "GOODS": "r(22000000*28/31)", "JOB": "r(10000000*28/31)", "insurable": "BASE+HOUSING+GOODS+JOB"},
+		"expect": {"BASE": 155171800, "HOUSING": 27096774, "GOODS": 19870968, "JOB": 9032258, "SSO_EE": 14782026, "SSO_ER": 42234360, "SSO_UN": 6335154}
+	},
+	{
+		"name": "an amount a day outside the fixed wage is for paid days, also in an Esfand paid for 30",
+		"set": {"month": 12, "days": 29, "segments.0.last_day": 29, "segments.0.work.0.days": 29, "policy.esfand_days": 30, "segments.0.items": [{"item": "TRANSPORT", "unit": "day", "amount": 100000}]},
+		"working": {"BASE": "30*5541850", "TRANSPORT": "29*100000", "insurable": "BASE+HOUSING+GOODS+TRANSPORT"},
+		"expect": {"BASE": 166255500, "HOUSING": 30000000, "GOODS": 22000000, "TRANSPORT": 2900000, "SSO_EE": 15480885, "SSO_ER": 44231100, "SSO_UN": 6634665}
+	},
+	{
+		"name": "a housing allowance above the approved amount",
+		"set": {"segments.0.items": [{"item": "HOUSING", "unit": "month", "amount": 40000000}]},
+		"working": {"HOUSING": "40000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 40000000, "GOODS": 22000000, "SSO_EE": 16365815, "SSO_ER": 46759470, "SSO_UN": 7013921}
+	},
+	{
+		"name": "a child allowance above the approved amount is per child",
+		"set": {"segments.0.children": 2, "segments.0.items": [{"item": "CHILD", "unit": "month", "amount": 20000000}]},
+		"working": {"CHILD": "2*20000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "CHILD": 40000000}
+	},
+	{
+		"name": "a higher rate for a family member who is not registered pays nothing",
+		"set": {"segments.0.items": [{"item": "CHILD", "unit": "month", "amount": 20000000}, {"item": "MARRIAGE", "unit": "month", "amount": 9000000}]},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921}
+	},
+	{
+		"name": "the minimum wage exactly, of an older parameter set",
+		"set": {"segments.0.wage_parameters": "old", "segments.0.insurance_parameters": "old", "segments.0.wage": 4000000},
+		"working": {"BASE": "31*4000000", "HOUSING": "9000000", "GOODS": "20000000"},
+		"expect": {"BASE": 124000000, "HOUSING": 9000000, "GOODS": 20000000, "SSO_EE": 10710000, "SSO_ER": 30600000, "SSO_UN": 4590000}
+	}
+]

@@ -1,0 +1,138 @@
+[
+	{
+		"name": "a full month of 31 days",
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921}
+	},
+	{
+		"name": "a full month of 30 days",
+		"set": {"month": 7, "days": 30, "segments.0.last_day": 30, "segments.0.work.0.days": 30},
+		"working": {"BASE": "30*5541850"},
+		"expect": {"BASE": 166255500, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15277885, "SSO_ER": 43651100, "SSO_UN": 6547665}
+	},
+	{
+		"name": "Esfand of 29 days, paid for 29",
+		"set": {"month": 12, "days": 29, "segments.0.last_day": 29, "segments.0.work.0.days": 29},
+		"working": {"BASE": "29*5541850"},
+		"expect": {"BASE": 160713650, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 14889956, "SSO_ER": 42542730, "SSO_UN": 6381410}
+	},
+	{
+		"name": "Esfand of 29 days, paid for 30",
+		"set": {"month": 12, "days": 29, "segments.0.last_day": 29, "segments.0.work.0.days": 29, "policy.esfand_days": 30},
+		"working": {"BASE": "30*5541850"},
+		"insured_days": 29,
+		"expect": {"BASE": 166255500, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15277885, "SSO_ER": 43651100, "SSO_UN": 6547665}
+	},
+	{
+		"name": "Esfand of 30 days is not changed by the policy for 29 days",
+		"set": {"month": 12, "days": 30, "segments.0.last_day": 30, "segments.0.work.0.days": 30, "policy.esfand_days": 30},
+		"working": {"BASE": "30*5541850"},
+		"expect": {"BASE": 166255500, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15277885, "SSO_ER": 43651100, "SSO_UN": 6547665}
+	},
+	{
+		"name": "29 paid days of another month are not an Esfand",
+		"set": {"policy.esfand_days": 30, "segments.0.work.0.unpaid_days": 2},
+		"working": {"BASE": "29*5541850", "HOUSING": "r(30000000*29/31)", "GOODS": "r(22000000*29/31)"},
+		"expect": {"BASE": 160713650, "HOUSING": 28064516, "GOODS": 20580645, "SSO_EE": 14655117, "SSO_ER": 41871762, "SSO_UN": 6280764}
+	},
+	{
+		"name": "Esfand paid for 30, with two unpaid days",
+		"set": {"month": 12, "days": 29, "segments.0.last_day": 29, "segments.0.work.0.days": 29, "policy.esfand_days": 30, "segments.0.work.0.unpaid_days": 2},
+		"working": {"BASE": "r(5541850*27*30/29)", "HOUSING": "r(30000000*27/29)", "GOODS": "r(22000000*27/29)"},
+		"insured_days": 27,
+		"expect": {"BASE": 154789603, "HOUSING": 27931034, "GOODS": 20482759, "SSO_EE": 14224238, "SSO_ER": 40640679, "SSO_UN": 6096102}
+	},
+	{
+		"name": "three unpaid days, allowances by the days of the month",
+		"set": {"segments.0.work.0.unpaid_days": 3},
+		"working": {"BASE": "28*5541850", "HOUSING": "r(30000000*28/31)", "GOODS": "r(22000000*28/31)"},
+		"insured_days": 28,
+		"expect": {"BASE": 155171800, "HOUSING": 27096774, "GOODS": 19870968, "SSO_EE": 14149768, "SSO_ER": 40427908, "SSO_UN": 6064186}
+	},
+	{
+		"name": "three unpaid days, allowances by 30",
+		"set": {"segments.0.work.0.unpaid_days": 3, "policy.part_month": "thirty"},
+		"working": {"BASE": "28*5541850", "HOUSING": "r(30000000*28/30)", "GOODS": "r(22000000*28/30)"},
+		"expect": {"BASE": 155171800, "HOUSING": 28000000, "GOODS": 20533333, "SSO_EE": 14259359, "SSO_ER": 40741027, "SSO_UN": 6111154}
+	},
+	{
+		"name": "one unpaid day of 31, allowances by 30: nothing is lost",
+		"set": {"segments.0.work.0.unpaid_days": 1, "policy.part_month": "thirty"},
+		"working": {"BASE": "30*5541850"},
+		"expect": {"BASE": 166255500, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15277885, "SSO_ER": 43651100, "SSO_UN": 6547665}
+	},
+	{
+		"name": "a full Esfand of 29 days, allowances by 30: a full month is a full allowance",
+		"set": {"month": 12, "days": 29, "segments.0.last_day": 29, "segments.0.work.0.days": 29, "policy.part_month": "thirty"},
+		"working": {"BASE": "29*5541850"},
+		"expect": {"BASE": 160713650, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 14889956, "SSO_ER": 42542730, "SSO_UN": 6381410}
+	},
+	{
+		"name": "28 of 29 days, allowances by 30",
+		"set": {"month": 12, "days": 29, "segments.0.last_day": 29, "segments.0.work.0.days": 29, "policy.part_month": "thirty", "segments.0.work.0.unpaid_days": 1},
+		"working": {"BASE": "28*5541850", "HOUSING": "r(30000000*28/30)", "GOODS": "r(22000000*28/30)"},
+		"expect": {"BASE": 155171800, "HOUSING": 28000000, "GOODS": 20533333, "SSO_EE": 14259359, "SSO_ER": 40741027, "SSO_UN": 6111154}
+	},
+	{
+		"name": "three unpaid days, allowances not reduced",
+		"set": {"segments.0.work.0.unpaid_days": 3, "policy.part_month": "not_reduced"},
+		"working": {"BASE": "28*5541850"},
+		"expect": {"BASE": 155171800, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 14502026, "SSO_ER": 41434360, "SSO_UN": 6215154}
+	},
+	{
+		"name": "ten days of sick leave paid by the SSO",
+		"set": {"segments.0.work.0.sso_paid_days": 10},
+		"working": {"BASE": "21*5541850", "HOUSING": "r(30000000*21/31)", "GOODS": "r(22000000*21/31)"},
+		"insured_days": 21,
+		"expect": {"BASE": 116378850, "HOUSING": 20322581, "GOODS": 14903226, "SSO_EE": 10612326, "SSO_ER": 30320931, "SSO_UN": 4548140}
+	},
+	{
+		"name": "hired on the 11th",
+		"set": {"segments.0.first_day": 11, "segments.0.work.0.days": 21},
+		"working": {"BASE": "21*5541850", "HOUSING": "r(30000000*21/31)", "GOODS": "r(22000000*21/31)"},
+		"expect": {"BASE": 116378850, "HOUSING": 20322581, "GOODS": 14903226, "SSO_EE": 10612326, "SSO_ER": 30320931, "SSO_UN": 4548140}
+	},
+	{
+		"name": "left on the 12th",
+		"set": {"segments.0.last_day": 12, "segments.0.work.0.days": 12},
+		"working": {"BASE": "12*5541850", "HOUSING": "r(30000000*12/31)", "GOODS": "r(22000000*12/31)"},
+		"expect": {"BASE": 66502200, "HOUSING": 11612903, "GOODS": 8516129, "SSO_EE": 6064186, "SSO_ER": 17326246, "SSO_UN": 2598937}
+	},
+	{
+		"name": "hired on the 11th, allowances not reduced",
+		"set": {"segments.0.first_day": 11, "segments.0.work.0.days": 21, "policy.part_month": "not_reduced"},
+		"working": {"BASE": "21*5541850"},
+		"expect": {"BASE": 116378850, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 11786520, "SSO_ER": 33675770, "SSO_UN": 5051366}
+	},
+	{
+		"name": "a whole month without pay",
+		"set": {"segments.0.work.0.unpaid_days": 31},
+		"working": {"BASE": "0", "HOUSING": "0", "GOODS": "0"},
+		"insured_days": 0,
+		"expect": {}
+	},
+	{
+		"name": "an allowance that is never reduced",
+		"set": {"segments.0.work.0.unpaid_days": 3, "policy.items.3.part_month": "never"},
+		"working": {"BASE": "28*5541850", "GOODS": "r(22000000*28/31)"},
+		"expect": {"BASE": 155171800, "HOUSING": 30000000, "GOODS": 19870968, "SSO_EE": 14352994, "SSO_ER": 41008554, "SSO_UN": 6151283}
+	},
+	{
+		"name": "an allowance that is reduced although the policy does not",
+		"set": {"segments.0.work.0.unpaid_days": 3, "policy.part_month": "not_reduced", "policy.items.3.part_month": "reduce"},
+		"working": {"BASE": "28*5541850", "HOUSING": "r(30000000*28/31)"},
+		"expect": {"BASE": 155171800, "HOUSING": 27096774, "GOODS": 22000000, "SSO_EE": 14298800, "SSO_ER": 40853715, "SSO_UN": 6128057}
+	},
+	{
+		"name": "four missing hours",
+		"set": {"segments.0.work.0.shortfall_minutes": 240},
+		"working": {"BASE": "r(5541850*(31-4/(22/3)))"},
+		"insured_days": 31,
+		"expect": {"BASE": 168774523, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15454217, "SSO_ER": 44154905, "SSO_UN": 6623236}
+	},
+	{
+		"name": "four missing hours with seniority: both are paid by the day",
+		"set": {"segments.0.work.0.shortfall_minutes": 240, "segments.0.seniority": 166667},
+		"working": {"BASE": "r(5541850*(31-4/(22/3)))", "SENIORITY": "r(166667*(31-4/(22/3)))", "insurable": "BASE+SENIORITY+HOUSING+GOODS"},
+		"expect": {"BASE": 168774523, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5075768, "SSO_EE": 15809520, "SSO_ER": 45170058, "SSO_UN": 6775509}
+	}
+]

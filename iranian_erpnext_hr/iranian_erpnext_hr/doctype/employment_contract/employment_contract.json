@@ -1,0 +1,322 @@
+{
+ "actions": [],
+ "autoname": "EMPLOYMENT-CONTRACT-.#####",
+ "creation": "2026-12-08 16:00:00.000000",
+ "default_print_format": "Employment Contract Persian",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "company",
+  "column_head",
+  "contract_number",
+  "kind",
+  "term",
+  "section_period",
+  "from_date",
+  "to_date",
+  "ended_on",
+  "column_period",
+  "skilled",
+  "probation_until",
+  "renews",
+  "section_work",
+  "site",
+  "department",
+  "designation",
+  "staff_category",
+  "column_work",
+  "weekly_hours",
+  "rest_day",
+  "notice_days",
+  "section_text",
+  "duties",
+  "clauses",
+  "section_record",
+  "registration_number",
+  "registration_date",
+  "column_record",
+  "headcount_approval",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "fetch_from": "employee.company",
+   "reqd": 1,
+   "read_only": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_number",
+   "fieldtype": "Data",
+   "label": "Contract Number"
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind of Contract",
+   "options": "\nFull Time\nPart Time\nHourly\nConsultant\nBoard Member\nLabour Supply\nApprentice",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "term",
+   "fieldtype": "Select",
+   "label": "Duration of the Contract",
+   "options": "\nPermanent\nFixed Term\nSpecific Work",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_period",
+   "fieldtype": "Section Break",
+   "label": "Period"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To",
+   "in_list_view": 1,
+   "depends_on": "eval:doc.term!='Permanent'",
+   "mandatory_depends_on": "eval:doc.term=='Fixed Term'"
+  },
+  {
+   "fieldname": "ended_on",
+   "fieldtype": "Date",
+   "label": "Ended Early On",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "ended_on"
+  },
+  {
+   "fieldname": "column_period",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "skilled",
+   "fieldtype": "Check",
+   "label": "Skilled Work"
+  },
+  {
+   "fieldname": "probation_until",
+   "fieldtype": "Date",
+   "label": "Probation Until",
+   "no_copy": 1,
+   "description": "At most one month, or three months for skilled work."
+  },
+  {
+   "fieldname": "renews",
+   "fieldtype": "Link",
+   "label": "Renews",
+   "options": "Employment Contract",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_work",
+   "fieldtype": "Section Break",
+   "label": "Place and Hours of Work"
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Work Site",
+   "options": "Payroll Site",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "designation",
+   "fieldtype": "Link",
+   "label": "Designation",
+   "options": "Designation"
+  },
+  {
+   "fieldname": "staff_category",
+   "fieldtype": "Select",
+   "label": "Staff Category",
+   "options": "\nHead Office\nLine Staff"
+  },
+  {
+   "fieldname": "column_work",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "weekly_hours",
+   "fieldtype": "Float",
+   "label": "Weekly Hours",
+   "precision": "2",
+   "description": "A full week has 44 hours, 36 in a hard job."
+  },
+  {
+   "fieldname": "rest_day",
+   "fieldtype": "Select",
+   "label": "Weekly Rest Day",
+   "options": "\nSaturday\nSunday\nMonday\nTuesday\nWednesday\nThursday\nFriday"
+  },
+  {
+   "fieldname": "notice_days",
+   "fieldtype": "Int",
+   "label": "Notice (Days)"
+  },
+  {
+   "fieldname": "section_text",
+   "fieldtype": "Section Break",
+   "label": "Duties and Terms"
+  },
+  {
+   "fieldname": "duties",
+   "fieldtype": "Small Text",
+   "label": "Duties"
+  },
+  {
+   "fieldname": "clauses",
+   "fieldtype": "Text Editor",
+   "label": "Other Terms"
+  },
+  {
+   "fieldname": "section_record",
+   "fieldtype": "Section Break",
+   "label": "Record"
+  },
+  {
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Registration Number",
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "description": "If the contract is registered with the Ministry of Labour."
+  },
+  {
+   "fieldname": "registration_date",
+   "fieldtype": "Date",
+   "label": "Registration Date",
+   "no_copy": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "column_record",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "headcount_approval",
+   "fieldtype": "Link",
+   "label": "Headcount Approval",
+   "options": "Headcount Approval",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Employment Contract",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Employment Contract",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Employee",
+   "read": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "employee_name,contract_number,kind",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "employee_name",
+ "track_changes": 1
+}

@@ -1,0 +1,249 @@
+[
+	{
+		"name": "taxable pay of exactly 400 million a month",
+		"set": {"given": [{"item": "BONUS", "amount": 176202650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "176202650", "TAX": "0"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "BONUS": 176202650}
+	},
+	{
+		"name": "a thousand rials above 400 million",
+		"set": {"given": [{"item": "BONUS", "amount": 176203650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "176203650", "TAX": "0+1000*10/100"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 100, "BONUS": 176203650}
+	},
+	{
+		"name": "taxable pay of exactly 800 million a month",
+		"set": {"given": [{"item": "BONUS", "amount": 576202650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "576202650", "TAX": "40000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 40000000, "BONUS": 576202650}
+	},
+	{
+		"name": "a thousand rials above 800 million",
+		"set": {"given": [{"item": "BONUS", "amount": 576203650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "576203650", "TAX": "40000000+1000*15/100"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 40000150, "BONUS": 576203650}
+	},
+	{
+		"name": "taxable pay of exactly 1000 million a month",
+		"set": {"given": [{"item": "BONUS", "amount": 776202650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "776202650", "TAX": "70000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 70000000, "BONUS": 776202650}
+	},
+	{
+		"name": "a thousand rials above 1000 million",
+		"set": {"given": [{"item": "BONUS", "amount": 776203650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "776203650", "TAX": "70000000+1000*20/100"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 70000200, "BONUS": 776203650}
+	},
+	{
+		"name": "taxable pay of exactly 1200 million a month",
+		"set": {"given": [{"item": "BONUS", "amount": 976202650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "976202650", "TAX": "110000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 110000000, "BONUS": 976202650}
+	},
+	{
+		"name": "a thousand rials above 1200 million",
+		"set": {"given": [{"item": "BONUS", "amount": 976203650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "976203650", "TAX": "110000000+1000*25/100"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 110000250, "BONUS": 976203650}
+	},
+	{
+		"name": "taxable pay of exactly 1400 million a month",
+		"set": {"given": [{"item": "BONUS", "amount": 1176202650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "1176202650", "TAX": "160000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 160000000, "BONUS": 1176202650}
+	},
+	{
+		"name": "a thousand rials above 1400 million",
+		"set": {"given": [{"item": "BONUS", "amount": 1176203650, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "1176203650", "TAX": "160000000+1000*30/100"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 160000300, "BONUS": 1176203650}
+	},
+	{
+		"name": "half a rial of tax is rounded up",
+		"set": {"given": [{"item": "BONUS", "amount": 176202655, "site": "A", "workshop": "W1"}], "policy.insurance_in_tax": "nothing"},
+		"working": {"BONUS": "176202655", "TAX": "r(5*10/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 1, "BONUS": 176202655}
+	},
+	{
+		"name": "example 2 of the design: allowances taxed, all insurance deducted",
+		"set": {"segments.0.wage": 40000000, "segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 1},
+		"working": {"BASE": "31*40000000", "SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "3*5541850", "gross": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+CHILD", "insured": "31*38792950", "t": "gross-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)"},
+		"net": 1115958644,
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "SENIORITY": 5166677, "MARRIAGE": 5000000, "CHILD": 16625550, "TAX": 118652881}
+	},
+	{
+		"name": "example 2: allowances taxed, 2/7 of the insurance deducted",
+		"set": {"segments.0.wage": 40000000, "segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 1, "policy.insurance_in_tax": "two_sevenths"},
+		"working": {"BASE": "31*40000000", "SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "3*5541850", "gross": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+CHILD", "insured": "31*38792950", "t": "gross-r(SSO_EE*2/7)", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)"},
+		"net": 1100926375,
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "SENIORITY": 5166677, "MARRIAGE": 5000000, "CHILD": 16625550, "TAX": 133685150}
+	},
+	{
+		"name": "example 2: allowances taxed, no insurance deducted",
+		"set": {"segments.0.wage": 40000000, "segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 1, "policy.insurance_in_tax": "nothing"},
+		"working": {"BASE": "31*40000000", "SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "3*5541850", "gross": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+CHILD", "insured": "31*38792950", "t": "gross", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "SENIORITY": 5166677, "MARRIAGE": 5000000, "CHILD": 16625550, "TAX": 139698057}
+	},
+	{
+		"name": "example 2: allowances exempt, all insurance deducted",
+		"set": {"segments.0.wage": 40000000, "segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 1, "policy.allowances_in_tax": "exempt", "policy.allowances_exempt_from": "1405-01-01"},
+		"working": {"BASE": "31*40000000", "SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "3*5541850", "gross": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+CHILD", "insured": "31*38792950", "t": "gross-(HOUSING+GOODS+MARRIAGE+CHILD)-SSO_EE", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)"},
+		"net": 1132414330,
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "SENIORITY": 5166677, "MARRIAGE": 5000000, "CHILD": 16625550, "TAX": 102197195}
+	},
+	{
+		"name": "example 2: allowances exempt, 2/7 of the insurance deducted",
+		"set": {"segments.0.wage": 40000000, "segments.0.seniority": 166667, "segments.0.married": true, "segments.0.children": 1, "policy.allowances_in_tax": "exempt", "policy.allowances_exempt_from": "1405-01-01", "policy.insurance_in_tax": "two_sevenths"},
+		"working": {"BASE": "31*40000000", "SENIORITY": "31*166667", "MARRIAGE": "5000000", "CHILD": "3*5541850", "gross": "BASE+SENIORITY+HOUSING+GOODS+MARRIAGE+CHILD", "insured": "31*38792950", "t": "gross-(HOUSING+GOODS+MARRIAGE+CHILD)-r(SSO_EE*2/7)", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)"},
+		"net": 1119332763,
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "SENIORITY": 5166677, "MARRIAGE": 5000000, "CHILD": 16625550, "TAX": 115278762}
+	},
+	{
+		"name": "only the part above the approved housing allowance is taxed",
+		"set": {"segments.0.wage": 40000000, "policy.allowances_in_tax": "exempt", "policy.allowances_exempt_from": "1405-01-01", "segments.0.items": [{"item": "HOUSING", "unit": "month", "amount": 45000000}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+15000000-SSO_EE", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)", "HOUSING": "45000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 45000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 104163860}
+	},
+	{
+		"name": "the exemption of allowances has not begun",
+		"set": {"segments.0.wage": 40000000, "policy.allowances_in_tax": "exempt", "policy.allowances_exempt_from": "1405-07-01"},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825}
+	},
+	{
+		"name": "the exemption of allowances begins on the 16th",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 40000000, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 40000000, "work": [{"site": "A", "workshop": "W1", "days": 16}]}], "policy.allowances_in_tax": "exempt", "policy.allowances_exempt_from": "1405-02-16"},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+r(30000000*15/31)+r(22000000*15/31)-SSO_EE", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 106196118}
+	},
+	{
+		"name": "year to date, in the first month",
+		"set": {"segments.0.wage": 40000000, "policy.tax_method": "year_to_date", "month": 1},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825}
+	},
+	{
+		"name": "year to date, after a month with less pay",
+		"set": {"segments.0.wage": 40000000, "policy.tax_method": "year_to_date", "year_before": {"months": "1", "taxable": 300000000, "tax": 0}},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r((y-800000000)*10/100)", "y": "t+300000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 70781930}
+	},
+	{
+		"name": "year to date, after a month with more pay",
+		"set": {"segments.0.wage": 40000000, "policy.tax_method": "year_to_date", "year_before": {"months": "1", "taxable": 1300000000, "tax": 135000000}},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(80000000+60000000+80000000+(y-2400000000)*25/100)-135000000", "y": "t+1300000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825}
+	},
+	{
+		"name": "year to date, more was withheld than is due: nothing now",
+		"set": {"policy.tax_method": "year_to_date", "year_before": {"months": "1", "taxable": 900000000, "tax": 55000000}},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921}
+	},
+	{
+		"name": "year to date in Aban, hired in Mehr: two months of brackets",
+		"set": {"segments.0.wage": 40000000, "policy.tax_method": "year_to_date", "month": 8, "days": 30, "segments.0.last_day": 30, "segments.0.work.0.days": 30, "year_before": {"months": "1", "taxable": 300000000, "tax": 0}},
+		"working": {"BASE": "30*40000000", "insured": "30*38792950", "y": "BASE+HOUSING+GOODS-SSO_EE+300000000", "TAX": "r((y-800000000)*10/100)"},
+		"expect": {"BASE": 1200000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 81465195, "SSO_ER": 232757700, "SSO_UN": 34913655, "TAX": 67053481}
+	},
+	{
+		"name": "hired on the 17th, the brackets of a full month",
+		"set": {"segments.0.first_day": 17, "segments.0.work.0.days": 15, "segments.0.wage": 80000000},
+		"working": {"BASE": "15*80000000", "HOUSING": "r(30000000*15/31)", "GOODS": "r(22000000*15/31)", "insured": "15*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)"},
+		"expect": {"BASE": 1200000000, "HOUSING": 14516129, "GOODS": 10645161, "SSO_EE": 40732598, "SSO_ER": 116378850, "SSO_UN": 17456828, "TAX": 106885738}
+	},
+	{
+		"name": "hired on the 17th, the brackets by days",
+		"set": {"segments.0.first_day": 17, "segments.0.work.0.days": 15, "segments.0.wage": 80000000, "policy.part_month_exemption": "days"},
+		"working": {"BASE": "15*80000000", "HOUSING": "r(30000000*15/31)", "GOODS": "r(22000000*15/31)", "insured": "15*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "f": "15/31", "TAX": "r(f*(40000000+30000000+40000000+50000000)+(t-1400000000*f)*30/100)"},
+		"expect": {"BASE": 1200000000, "HOUSING": 14516129, "GOODS": 10645161, "SSO_EE": 40732598, "SSO_ER": 116378850, "SSO_UN": 17456828, "TAX": 229522156}
+	},
+	{
+		"name": "year to date with a part month by days",
+		"set": {"segments.0.wage": 80000000, "policy.tax_method": "year_to_date", "segments.0.first_day": 17, "segments.0.work.0.days": 15, "month": 3, "policy.part_month_exemption": "days"},
+		"working": {"BASE": "15*80000000", "HOUSING": "r(30000000*15/31)", "GOODS": "r(22000000*15/31)", "insured": "15*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "f": "15/31", "TAX": "r(f*(40000000+30000000+40000000+50000000)+(t-1400000000*f)*30/100)"},
+		"expect": {"BASE": 1200000000, "HOUSING": 14516129, "GOODS": 10645161, "SSO_EE": 40732598, "SSO_ER": 116378850, "SSO_UN": 17456828, "TAX": 229522156}
+	},
+	{
+		"name": "unpaid days do not shorten the brackets",
+		"set": {"segments.0.wage": 40000000, "policy.part_month_exemption": "days", "segments.0.work.0.unpaid_days": 10},
+		"working": {"BASE": "21*40000000", "HOUSING": "r(30000000*21/31)", "GOODS": "r(22000000*21/31)", "insured": "21*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+(t-800000000)*15/100)"},
+		"expect": {"BASE": 840000000, "HOUSING": 20322581, "GOODS": 14903226, "SSO_EE": 57025637, "SSO_ER": 162930390, "SSO_UN": 24439559, "TAX": 42730026}
+	},
+	{
+		"name": "another employer: a flat rate without exemption",
+		"set": {"tax_status": "other"},
+		"working": {"TAX": "r((insurable-SSO_EE)*10/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "TAX": 20813154}
+	},
+	{
+		"name": "a person exempt from tax",
+		"set": {"segments.0.wage": 40000000, "tax_status": "exempt"},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "0"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444}
+	},
+	{
+		"name": "Eid bonus within 1/12 of the yearly exemption",
+		"set": {"segments.0.wage": 40000000, "given": [{"item": "EID", "amount": 332511000, "site": "A", "workshop": "W1"}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "EID": "332511000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825, "EID": 332511000}
+	},
+	{
+		"name": "Eid bonus above 1/12 of the yearly exemption",
+		"set": {"segments.0.wage": 40000000, "given": [{"item": "EID", "amount": 498766500, "site": "A", "workshop": "W1"}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS+EID-400000000-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "EID": "498766500"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "EID": 498766500, "TAX": 136646450}
+	},
+	{
+		"name": "Eid bonus when part of the limit is used",
+		"set": {"segments.0.wage": 40000000, "given": [{"item": "EID", "amount": 300000000, "site": "A", "workshop": "W1"}], "year_before": {"eid_exempt": 250000000}},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS+EID-150000000-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "EID": "300000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "EID": 300000000, "TAX": 149454825}
+	},
+	{
+		"name": "benefits in kind above 2/12 of the yearly exemption, already handed over",
+		"set": {"segments.0.wage": 40000000, "given": [{"item": "INKIND", "amount": 900000000, "site": "A", "workshop": "W1", "already_paid": true}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS+INKIND-800000000-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "INKIND": "900000000"},
+		"net": 1070864473,
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "INKIND": 900000000, "TAX": 136954825}
+	},
+	{
+		"name": "benefits in kind when part of the limit is used",
+		"set": {"segments.0.wage": 40000000, "given": [{"item": "INKIND", "amount": 900000000, "site": "A", "workshop": "W1", "already_paid": true}], "year_before": {"non_cash_exempt": 50000000}},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS+INKIND-750000000-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "INKIND": "900000000"},
+		"net": 1058364473,
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "INKIND": 900000000, "TAX": 149454825}
+	},
+	{
+		"name": "benefits in kind within the limit",
+		"set": {"given": [{"item": "INKIND", "amount": 5000000, "site": "A", "workshop": "W1", "already_paid": true}]},
+		"working": {"INKIND": "5000000"},
+		"net": 208131535,
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "INKIND": 5000000}
+	},
+	{
+		"name": "severance is exempt",
+		"set": {"segments.0.wage": 40000000, "given": [{"item": "SEVERANCE", "amount": 400000000, "site": "A", "workshop": "W1"}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "SEVERANCE": "400000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825, "SEVERANCE": 400000000}
+	},
+	{
+		"name": "another payment of the month was already taxed",
+		"set": {"segments.0.wage": 40000000, "same_month": {"taxable": 500000000, "tax": 10000000}},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(160000000+(y-1400000000)*30/100)-10000000", "y": "BASE+HOUSING+GOODS-SSO_EE+500000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 242345789}
+	},
+	{
+		"name": "an insurable bonus in a month without insured days is not insured",
+		"set": {"segments.0.work.0.unpaid_days": 31, "given": [{"item": "BONUS", "amount": 50000000, "site": "A", "workshop": "W1"}], "policy.items.14.insurable": true},
+		"working": {"BASE": "0", "HOUSING": "0", "GOODS": "0", "BONUS": "50000000", "insured": "0"},
+		"insured_days": 0,
+		"expect": {"BONUS": 50000000}
+	},
+	{
+		"name": "a health insurance premium reduces the taxable pay",
+		"set": {"segments.0.wage": 40000000, "deductions": [{"reference": "P1", "item": "HEALTH", "kind": "fund", "amount": 10000000, "tax_deductible": true}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE-HEALTH", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)", "HEALTH": "10000000"},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "HEALTH": 10000000, "TAX": 109563860}
+	}
+]

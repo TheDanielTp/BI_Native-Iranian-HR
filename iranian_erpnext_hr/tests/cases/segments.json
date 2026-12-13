@@ -1,0 +1,70 @@
+[
+	{
+		"name": "a raise on the 16th",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 6000000, "work": [{"site": "A", "workshop": "W1", "days": 16}]}]},
+		"working": {"BASE": "15*5541850+16*6000000"},
+		"expect": {"BASE": 179127750, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 16178943, "SSO_ER": 46225550, "SSO_UN": 6933833}
+	},
+	{
+		"name": "a raise and a seniority base on the 16th",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 6000000, "work": [{"site": "A", "workshop": "W1", "days": 16}], "seniority": 166667}]},
+		"working": {"BASE": "15*5541850+16*6000000", "SENIORITY": "16*166667", "insurable": "BASE+SENIORITY+HOUSING+GOODS"},
+		"expect": {"BASE": 179127750, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 2666672, "SSO_EE": 16365610, "SSO_ER": 46758884, "SSO_UN": 7013833}
+	},
+	{
+		"name": "a child from the 10th",
+		"set": {"segments": [{"first_day": 1, "last_day": 9, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 9}]}, {"first_day": 10, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 22}], "children": 1}]},
+		"working": {"CHILD": "r(3*5541850*22/31)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "CHILD": 11798777}
+	},
+	{
+		"name": "married until the 9th",
+		"set": {"segments": [{"first_day": 1, "last_day": 9, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 9}], "married": true}, {"first_day": 10, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 22}]}]},
+		"working": {"MARRIAGE": "r(5000000*9/31)", "insurable": "BASE+HOUSING+GOODS+MARRIAGE"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "MARRIAGE": 1451613, "SSO_EE": 15767427, "SSO_ER": 45049793, "SSO_UN": 6757469}
+	},
+	{
+		"name": "married until the 9th, allowances not reduced: the days still share the month",
+		"set": {"segments": [{"first_day": 1, "last_day": 9, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 9}], "married": true}, {"first_day": 10, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 22}]}], "policy.part_month": "not_reduced"},
+		"working": {"MARRIAGE": "r(5000000*9/31)", "insurable": "BASE+HOUSING+GOODS+MARRIAGE"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "MARRIAGE": 1451613, "SSO_EE": 15767427, "SSO_ER": 45049793, "SSO_UN": 6757469}
+	},
+	{
+		"name": "new parameters on the 16th",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "old", "insurance_parameters": "old", "wage": 4000000, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 16}]}]},
+		"working": {"BASE": "15*4000000+16*5541850", "HOUSING": "r(9000000*15/31+30000000*16/31)", "GOODS": "r(20000000*15/31+22000000*16/31)"},
+		"expect": {"BASE": 148669600, "HOUSING": 19838710, "GOODS": 21032258, "SSO_EE": 13267840, "SSO_ER": 37908114, "SSO_UN": 5686217}
+	},
+	{
+		"name": "the ceiling of two parameter sets",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "old", "insurance_parameters": "old", "wage": 60000000, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 60000000, "work": [{"site": "A", "workshop": "W1", "days": 16}]}]},
+		"working": {"BASE": "31*60000000", "HOUSING": "r(9000000*15/31+30000000*16/31)", "GOODS": "r(20000000*15/31+22000000*16/31)", "insured": "15*28000000+16*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+50000000+(t-1400000000)*30/100)"},
+		"expect": {"BASE": 1860000000, "HOUSING": 19838710, "GOODS": 21032258, "SSO_EE": 72848104, "SSO_ER": 208137440, "SSO_UN": 31220616, "TAX": 288406859}
+	},
+	{
+		"name": "unpaid days in the second part only",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 15}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 6000000, "work": [{"site": "A", "workshop": "W1", "days": 16, "unpaid_days": 4}]}]},
+		"working": {"BASE": "15*5541850+12*6000000", "HOUSING": "r(30000000*27/31)", "GOODS": "r(22000000*27/31)"},
+		"insured_days": 27,
+		"expect": {"BASE": 155127750, "HOUSING": 26129032, "GOODS": 19161290, "SSO_EE": 14029265, "SSO_ER": 40083614, "SSO_UN": 6012542}
+	},
+	{
+		"name": "a day between two employments",
+		"set": {"segments": [{"first_day": 1, "last_day": 10, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 10}]}, {"first_day": 12, "last_day": 20, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 9}]}, {"first_day": 21, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 6000000, "work": [{"site": "A", "workshop": "W1", "days": 11}]}]},
+		"working": {"BASE": "19*5541850+11*6000000", "HOUSING": "r(30000000*30/31)", "GOODS": "r(22000000*30/31)"},
+		"expect": {"BASE": 171295150, "HOUSING": 29032258, "GOODS": 21290323, "SSO_EE": 15513241, "SSO_ER": 44323546, "SSO_UN": 6648532}
+	},
+	{
+		"name": "two sites of one workshop (example 3 of the design)",
+		"set": {"segments.0.work": [{"site": "A", "workshop": "W1", "days": 20}, {"site": "B", "workshop": "W1", "days": 11}]},
+		"sites": {"BASE": {"A": 110837000, "B": 60960350}, "HOUSING": {"A": 19354839, "B": 10645161}},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921}
+	},
+	{
+		"name": "two sites and a raise: the parts add up to the rounded item",
+		"set": {"segments": [{"first_day": 1, "last_day": 15, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 5541850, "work": [{"site": "A", "workshop": "W1", "days": 8}, {"site": "B", "workshop": "W1", "days": 7}]}, {"first_day": 16, "last_day": 31, "wage_parameters": "1405", "insurance_parameters": "1405", "wage": 6000000, "work": [{"site": "A", "workshop": "W1", "days": 5}, {"site": "B", "workshop": "W1", "days": 11}]}]},
+		"working": {"BASE": "15*5541850+16*6000000"},
+		"sites": {"BASE": {"A": 74334800, "B": 104792950}, "HOUSING": {"A": 12580645, "B": 17419355}},
+		"expect": {"BASE": 179127750, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 16178943, "SSO_ER": 46225550, "SSO_UN": 6933833}
+	}
+]

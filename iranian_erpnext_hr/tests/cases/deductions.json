@@ -1,0 +1,89 @@
+[
+	{
+		"name": "a loan instalment",
+		"set": {"deductions": [{"reference": "L1", "item": "LOAN", "kind": "loan", "amount": 20000000}]},
+		"working": {"LOAN": "20000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "LOAN": 20000000}
+	},
+	{
+		"name": "the last instalment is the balance",
+		"set": {"deductions": [{"reference": "L1", "item": "LOAN", "kind": "loan", "amount": 20000000, "balance": 7000001}]},
+		"working": {"LOAN": "7000001"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "LOAN": 7000001}
+	},
+	{
+		"name": "savings of 3% of the fixed wage, the employer adds 2%",
+		"set": {"segments.0.seniority": 166667, "deductions": [{"reference": "S1", "item": "SAVINGS", "kind": "fund", "amount": 0, "percent_of": "fixed", "percent": "3/100", "employer_item": "SAVINGS_ER", "employer_percent": "2/100"}]},
+		"working": {"SENIORITY": "31*166667", "insurable": "BASE+SENIORITY+HOUSING+GOODS", "SAVINGS": "r((BASE+SENIORITY)*3/100)", "SAVINGS_ER": "r((BASE+SENIORITY)*2/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SENIORITY": 5166677, "SSO_EE": 16027482, "SSO_ER": 45792805, "SSO_UN": 6868921, "SAVINGS": 5308921, "SAVINGS_ER": 3539281}
+	},
+	{
+		"name": "savings of 3% of the total wage",
+		"set": {"deductions": [{"reference": "S1", "item": "SAVINGS", "kind": "fund", "amount": 0, "percent_of": "total", "percent": "3/100"}]},
+		"working": {"SAVINGS": "r((BASE+HOUSING+GOODS)*3/100)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "SAVINGS": 6713921}
+	},
+	{
+		"name": "a fund of 1% of the insurable pay, and an amount from the employer",
+		"set": {"segments.0.children": 1, "deductions": [{"reference": "S1", "item": "SAVINGS", "kind": "fund", "amount": 0, "percent_of": "insurable", "percent": "1/100", "employer_item": "SAVINGS_ER", "employer_amount": 1000000}]},
+		"working": {"CHILD": "3*5541850", "SAVINGS": "r(insurable/100)", "SAVINGS_ER": "1000000"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "CHILD": 16625550, "SAVINGS": 2237974, "SAVINGS_ER": 1000000}
+	},
+	{
+		"name": "not enough pay: advances first, then loans, then savings",
+		"set": {"deductions": [{"reference": "S1", "item": "SAVINGS", "kind": "fund", "amount": 30000000, "employer_item": "SAVINGS_ER", "employer_amount": 30000000}, {"reference": "L1", "item": "LOAN", "kind": "loan", "amount": 100000000}, {"reference": "A1", "item": "ADVANCE", "kind": "advance", "amount": 150000000}]},
+		"working": {"ADVANCE": "150000000", "LOAN": "(BASE+HOUSING+GOODS-SSO_EE)-150000000", "SAVINGS_ER": "30000000"},
+		"carried": {"L1": 41868465, "S1": 30000000},
+		"net": 0,
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "ADVANCE": 150000000, "LOAN": 58131535, "SAVINGS_ER": 30000000}
+	},
+	{
+		"name": "a court order takes at most a quarter of the wage",
+		"set": {"segments.0.wage": 40000000, "deductions": [{"reference": "C1", "item": "COURT", "kind": "court", "amount": 900000000, "limited": true}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "COURT": "(BASE+HOUSING+GOODS)/4"},
+		"carried": {"C1": 577000000},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825, "COURT": 323000000}
+	},
+	{
+		"name": "a court order leaves the minimum wage",
+		"set": {"deductions": [{"reference": "C1", "item": "COURT", "kind": "court", "amount": 50000000, "limited": true}]},
+		"working": {"COURT": "(BASE+HOUSING+GOODS-SSO_EE)-31*5541850"},
+		"carried": {"C1": 13665815},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "COURT": 36334185}
+	},
+	{
+		"name": "a court order without the limit, for maintenance, comes before an advance",
+		"set": {"deductions": [{"reference": "A1", "item": "ADVANCE", "kind": "advance", "amount": 100000000}, {"reference": "C1", "item": "COURT", "kind": "court", "amount": 150000000}]},
+		"working": {"COURT": "150000000", "ADVANCE": "(BASE+HOUSING+GOODS-SSO_EE)-150000000"},
+		"carried": {"A1": 41868465},
+		"net": 0,
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "COURT": 150000000, "ADVANCE": 58131535}
+	},
+	{
+		"name": "two court orders share one quarter",
+		"set": {"segments.0.wage": 40000000, "deductions": [{"reference": "C1", "item": "COURT", "kind": "court", "amount": 200000000, "limited": true}, {"reference": "C2", "item": "COURT2", "kind": "court", "amount": 200000000, "limited": true}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "COURT": "200000000", "COURT2": "(BASE+HOUSING+GOODS)/4-200000000"},
+		"carried": {"C2": 77000000},
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825, "COURT": 200000000, "COURT2": 123000000}
+	},
+	{
+		"name": "a premium that does not fit does not reduce the tax",
+		"set": {"segments.0.wage": 40000000, "deductions": [{"reference": "A1", "item": "ADVANCE", "kind": "advance", "amount": 1090000000}, {"reference": "P1", "item": "HEALTH", "kind": "fund", "amount": 10000000, "tax_deductible": true}]},
+		"working": {"BASE": "31*40000000", "insured": "31*38792950", "t": "BASE+HOUSING+GOODS-SSO_EE", "TAX": "r(40000000+30000000+40000000+(t-1200000000)*25/100)", "ADVANCE": "1090000000", "HEALTH": "BASE+HOUSING+GOODS-SSO_EE-TAX-ADVANCE"},
+		"carried": {"P1": 4135527},
+		"net": 0,
+		"expect": {"BASE": 1240000000, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 111954825, "ADVANCE": 1090000000, "HEALTH": 5864473}
+	},
+	{
+		"name": "payment in whole thousands",
+		"set": {"net_multiple": 1000},
+		"working": {"ROUND_OUT": "(BASE+HOUSING+GOODS-SSO_EE)-1000*down((BASE+HOUSING+GOODS-SSO_EE)/1000)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "ROUND_OUT": 535}
+	},
+	{
+		"name": "the rest of the previous month comes back",
+		"set": {"net_multiple": 1000, "rounding_brought": 700},
+		"working": {"ROUND_IN": "700", "x": "(BASE+HOUSING+GOODS-SSO_EE)+700", "ROUND_OUT": "x-1000*down(x/1000)"},
+		"expect": {"BASE": 171797350, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 15665815, "SSO_ER": 44759470, "SSO_UN": 6713921, "ROUND_IN": 700, "ROUND_OUT": 235}
+	}
+]

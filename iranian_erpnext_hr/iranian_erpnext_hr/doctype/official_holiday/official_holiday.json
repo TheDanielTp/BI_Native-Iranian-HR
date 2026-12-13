@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "holiday_date",
+  "title",
+  "kind",
+  "province",
+  "for_workers"
+ ],
+ "fields": [
+  {
+   "fieldname": "holiday_date",
+   "fieldtype": "Date",
+   "label": "Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "kind",
+   "fieldtype": "Select",
+   "label": "Kind",
+   "options": "\nFixed\nLunar\nAnnounced",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "province",
+   "fieldtype": "Select",
+   "label": "Province",
+   "options": "\nآذربایجان شرقی\nآذربایجان غربی\nاردبیل\nاصفهان\nالبرز\nایلام\nبوشهر\nتهران\nچهارمحال و بختیاری\nخراسان جنوبی\nخراسان رضوی\nخراسان شمالی\nخوزستان\nزنجان\nسمنان\nسیستان و بلوچستان\nفارس\nقزوین\nقم\nکردستان\nکرمان\nکرمانشاه\nکهگیلویه و بویراحمد\nگلستان\nگیلان\nلرستان\nمازندران\nمرکزی\nهرمزگان\nهمدان\nیزد",
+   "in_list_view": 1,
+   "description": "Empty: the whole country."
+  },
+  {
+   "fieldname": "for_workers",
+   "fieldtype": "Check",
+   "label": "For Labour Code Workers",
+   "default": "1",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Official Holiday",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

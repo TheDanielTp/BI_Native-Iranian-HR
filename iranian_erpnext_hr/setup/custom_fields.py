@@ -1,0 +1,102 @@
+"""The fields this app adds to Employee and Salary Slip. The national and postal code are from ``rahparvaz``."""
+
+import frappe
+from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+
+from iranian_erpnext_hr.setup import MODULE
+
+EDUCATION = ("Below Diploma", "Diploma", "Associate Degree", "Bachelor", "Master", "Doctorate")
+MILITARY = ("Completed", "Exempt", "In Service", "Not Completed", "Not Applicable")
+
+
+def field(fieldname, fieldtype, label=None, **values):
+	return {"fieldname": fieldname, "fieldtype": fieldtype, "label": label, **values}
+
+
+def select(fieldname, label, options, **values):
+	return field(fieldname, "Select", label, options="\n".join(("", *options)), **values)
+
+
+EMPLOYEE = (
+	field("ir_personnel_tab", "Tab Break", "Iranian Personnel File"),
+	field("ir_identity_section", "Section Break", "Identity Certificate"),
+	field("ir_father_name", "Data", "Father's Name"),
+	field("ir_certificate_number", "Data", "Identity Certificate Number"),
+	field("ir_identity_column", "Column Break"),
+	field("ir_certificate_place", "Data", "Place of Issue of the Certificate"),
+	field("ir_nationality", "Link", "Nationality", options="Country"),
+	field("ir_staff_section", "Section Break", "Education and Post"),
+	select("ir_education", "Highest Education", EDUCATION),
+	select("ir_military_status", "Military Service", MILITARY),
+	field("ir_veteran_status", "Data", "Veteran Status", description="With the number of the document."),
+	field("ir_staff_column", "Column Break"),
+	field(
+		"ir_site",
+		"Link",
+		"Work Site",
+		options="Payroll Site",
+		read_only=1,
+		no_copy=1,
+		in_standard_filter=1,
+		description="From the personnel order in force, like department, designation and grade.",
+	),
+	select("ir_staff_category", "Staff Category", ("Head Office", "Line Staff"), read_only=1, no_copy=1),
+	field("ir_insurance_section", "Section Break", "Social Security"),
+	field("ir_insurance_number", "Data", "Insurance Number", no_copy=1),
+	field("ir_insurance_column", "Column Break"),
+	field("ir_sso_job_title", "Data", "Job Title in the Insurance List"),
+	field("ir_sso_job_code", "Data", "Job Code in the Insurance List"),
+	field("ir_insurance_table_section", "Section Break", hide_border=1),
+	field(
+		"ir_insurance_periods", "Table", "Insurance Status", options="Employee Insurance Period", no_copy=1
+	),
+	field("ir_tax_section", "Section Break", "Salary Tax"),
+	field(
+		"ir_tax_periods",
+		"Table",
+		"Tax Status",
+		options="Employee Tax Period",
+		no_copy=1,
+		description="A tax status begins and ends with a Jalali month.",
+	),
+	field("ir_dependants_section", "Section Break", "Family"),
+	field("ir_dependants", "Table", "Family Members", options="Employee Dependant", no_copy=1),
+	field("ir_hard_job_section", "Section Break", "Hard and Harmful Job", collapsible=1),
+	field(
+		"ir_hard_job_periods",
+		"Table",
+		"Hard and Harmful Job",
+		options="Employee Hard Job Period",
+		no_copy=1,
+		description="A full week has 36 hours, and overtime is not allowed.",
+	),
+)
+# the tab follows the last field of the Profile tab, which is before Exit
+AFTER = "internal_work_history"
+
+
+SALARY_SLIP = (
+	field(
+		"ir_outdated",
+		"Check",
+		"Outdated",
+		read_only=1,
+		no_copy=1,
+		print_hide=1,
+		in_standard_filter=1,
+		insert_after="status",
+		depends_on="ir_outdated",
+		description="Something changed after the calculation. Calculate the Payroll Month again.",
+	),
+)
+
+
+def ensure():
+	fields, previous = [], AFTER
+	for entry in EMPLOYEE:
+		fields.append({**entry, "insert_after": previous, "module": MODULE})
+		previous = entry["fieldname"]
+	slip = [{**entry, "module": MODULE} for entry in SALARY_SLIP]
+	create_custom_fields({"Employee": fields, "Salary Slip": slip}, update=True)
+	for doctype in ("Employee", "Salary Slip"):
+		frappe.clear_cache(doctype=doctype)

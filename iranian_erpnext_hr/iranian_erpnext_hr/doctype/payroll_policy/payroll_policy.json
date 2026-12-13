@@ -1,0 +1,341 @@
+{
+ "actions": [],
+ "autoname": "PAYROLL-POLICY-.####",
+ "creation": "2026-12-08 13:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "column_head",
+  "effective_from",
+  "section_days",
+  "esfand_days",
+  "column_days",
+  "part_month",
+  "section_premiums",
+  "premium_base",
+  "shift_base",
+  "hours_in_day",
+  "column_premiums",
+  "holiday_work",
+  "holiday_premium",
+  "holiday_premium_basis",
+  "section_insurance",
+  "insurance_rounding",
+  "ceiling_shared_by",
+  "column_insurance",
+  "difference_insured_in",
+  "section_tax",
+  "allowances_in_tax",
+  "allowances_exempt_from",
+  "insurance_in_tax",
+  "column_tax",
+  "tax_method",
+  "part_month_exemption",
+  "difference_taxed_in",
+  "section_part_time",
+  "part_time_housing",
+  "part_time_goods",
+  "part_time_marriage",
+  "part_time_child",
+  "column_part_time",
+  "part_time_insurance_floor",
+  "section_items",
+  "items",
+  "section_basis",
+  "decided_by",
+  "basis",
+  "column_basis",
+  "submitted_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "The first day of a Jalali month."
+  },
+  {
+   "fieldname": "section_days",
+   "fieldtype": "Section Break",
+   "label": "Days"
+  },
+  {
+   "fieldname": "esfand_days",
+   "fieldtype": "Select",
+   "label": "Full Esfand of 29 Days Is Paid For",
+   "options": "\n29 Days\n30 Days"
+  },
+  {
+   "fieldname": "column_days",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "part_month",
+   "fieldtype": "Select",
+   "label": "Monthly Allowances in a Part Month",
+   "options": "\nBy Days of the Month\nBy 30 Days\nNot Reduced"
+  },
+  {
+   "fieldname": "section_premiums",
+   "fieldtype": "Section Break",
+   "label": "Overtime, Shifts and Holidays"
+  },
+  {
+   "fieldname": "premium_base",
+   "fieldtype": "Select",
+   "label": "Base of Overtime, Night, Friday and Holiday Premiums",
+   "options": "\nFixed Wage\nTotal Wage\nNot Used"
+  },
+  {
+   "fieldname": "shift_base",
+   "fieldtype": "Select",
+   "label": "Base of the Shift Allowance",
+   "options": "\nFixed Wage\nTotal Wage\nNot Used"
+  },
+  {
+   "fieldname": "hours_in_day",
+   "fieldtype": "Select",
+   "label": "Hours in a Day for the Hourly Rate",
+   "options": "\n7.33\n44/6\nNot Used"
+  },
+  {
+   "fieldname": "column_premiums",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "holiday_work",
+   "fieldtype": "Select",
+   "label": "Work on an Official Holiday",
+   "options": "\nWith the Premium Below\nNot Used"
+  },
+  {
+   "fieldname": "holiday_premium",
+   "fieldtype": "Percent",
+   "label": "Holiday Premium",
+   "depends_on": "eval:doc.holiday_work=='With the Premium Below'"
+  },
+  {
+   "fieldname": "holiday_premium_basis",
+   "fieldtype": "Small Text",
+   "label": "Basis of the Holiday Premium",
+   "depends_on": "eval:doc.holiday_work=='With the Premium Below'"
+  },
+  {
+   "fieldname": "section_insurance",
+   "fieldtype": "Section Break",
+   "label": "Social Security"
+  },
+  {
+   "fieldname": "insurance_rounding",
+   "fieldtype": "Select",
+   "label": "Rounding of Contributions",
+   "options": "\nNearest\nUp\nDown"
+  },
+  {
+   "fieldname": "ceiling_shared_by",
+   "fieldtype": "Select",
+   "label": "Ceiling of One Person in Two Workshops",
+   "options": "\nShared by Days\nShared by Pay\nNot Used"
+  },
+  {
+   "fieldname": "column_insurance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "difference_insured_in",
+   "fieldtype": "Select",
+   "label": "Differences of Earlier Months Are Insured In",
+   "options": "\nThe Month They Belong To\nThe Month Paid\nNot Used"
+  },
+  {
+   "fieldname": "section_tax",
+   "fieldtype": "Section Break",
+   "label": "Salary Tax"
+  },
+  {
+   "fieldname": "allowances_in_tax",
+   "fieldtype": "Select",
+   "label": "Housing, Goods, Marriage and Child Allowances",
+   "options": "\nTaxed\nExempt up to the Approved Amount"
+  },
+  {
+   "fieldname": "allowances_exempt_from",
+   "fieldtype": "Date",
+   "label": "Allowances Are Exempt From",
+   "depends_on": "eval:doc.allowances_in_tax=='Exempt up to the Approved Amount'"
+  },
+  {
+   "fieldname": "insurance_in_tax",
+   "fieldtype": "Select",
+   "label": "Employee Insurance in the Taxable Pay",
+   "options": "\nDeduct All\nDeduct 2/7\nDeduct Nothing"
+  },
+  {
+   "fieldname": "column_tax",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_method",
+   "fieldtype": "Select",
+   "label": "Tax Method",
+   "options": "\nEach Month Alone\nYear to Date"
+  },
+  {
+   "fieldname": "part_month_exemption",
+   "fieldtype": "Select",
+   "label": "Tax Brackets in a Month of Hire or Exit",
+   "options": "\nFull Month\nBy Days"
+  },
+  {
+   "fieldname": "difference_taxed_in",
+   "fieldtype": "Select",
+   "label": "Differences of Earlier Months Are Taxed In",
+   "options": "\nThe Month They Belong To\nThe Month Paid\nNot Used"
+  },
+  {
+   "fieldname": "section_part_time",
+   "fieldtype": "Section Break",
+   "label": "Part-Time Staff"
+  },
+  {
+   "fieldname": "part_time_housing",
+   "fieldtype": "Select",
+   "label": "Housing Allowance",
+   "options": "\nBy Contracted Share\nIn Full\nNot Used"
+  },
+  {
+   "fieldname": "part_time_goods",
+   "fieldtype": "Select",
+   "label": "Household Goods",
+   "options": "\nBy Contracted Share\nIn Full\nNot Used"
+  },
+  {
+   "fieldname": "part_time_marriage",
+   "fieldtype": "Select",
+   "label": "Marriage Allowance",
+   "options": "\nBy Contracted Share\nIn Full\nNot Used"
+  },
+  {
+   "fieldname": "part_time_child",
+   "fieldtype": "Select",
+   "label": "Child Allowance",
+   "options": "\nBy Contracted Share\nIn Full\nNot Used"
+  },
+  {
+   "fieldname": "column_part_time",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "part_time_insurance_floor",
+   "fieldtype": "Select",
+   "label": "Minimum Insurable Wage",
+   "options": "\nBy Contracted Share\nIn Full\nNot Used"
+  },
+  {
+   "fieldname": "section_items",
+   "fieldtype": "Section Break",
+   "label": "Pay Items"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Pay Items",
+   "options": "Payroll Policy Item",
+   "description": "One row for every pay item the company uses. An item that is not listed stops the calculation."
+  },
+  {
+   "fieldname": "section_basis",
+   "fieldtype": "Section Break",
+   "label": "Basis"
+  },
+  {
+   "fieldname": "decided_by",
+   "fieldtype": "Data",
+   "label": "Decided By",
+   "description": "Who made these choices, for example a labour-law or tax adviser."
+  },
+  {
+   "fieldname": "basis",
+   "fieldtype": "Text",
+   "label": "Basis of the Choices"
+  },
+  {
+   "fieldname": "column_basis",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Datetime",
+   "label": "Submitted On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Payroll Policy",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 13:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Policy",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

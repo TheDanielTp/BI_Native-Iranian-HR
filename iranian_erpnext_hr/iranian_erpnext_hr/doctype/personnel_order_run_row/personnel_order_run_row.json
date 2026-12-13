@@ -1,0 +1,139 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 15:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "employee_name",
+  "effective_from",
+  "old_wage",
+  "new_wage",
+  "old_seniority",
+  "new_seniority",
+  "column_place",
+  "new_site",
+  "new_department",
+  "previous_order",
+  "new_order",
+  "note"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "fetch_from": "employee.employee_name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 2
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "old_wage",
+   "fieldtype": "Currency",
+   "label": "Present Wage",
+   "precision": "0",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "new_wage",
+   "fieldtype": "Currency",
+   "label": "New Wage",
+   "precision": "0",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "old_seniority",
+   "fieldtype": "Currency",
+   "label": "Present Seniority Base",
+   "precision": "0",
+   "read_only": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "new_seniority",
+   "fieldtype": "Currency",
+   "label": "New Seniority Base",
+   "precision": "0",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "column_place",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "new_site",
+   "fieldtype": "Link",
+   "label": "New Work Site",
+   "options": "Payroll Site",
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "new_department",
+   "fieldtype": "Link",
+   "label": "New Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "previous_order",
+   "fieldtype": "Link",
+   "label": "Present Order",
+   "options": "Personnel Order",
+   "reqd": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "new_order",
+   "fieldtype": "Link",
+   "label": "New Order",
+   "options": "Personnel Order",
+   "read_only": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "columns": 1
+  },
+  {
+   "fieldname": "note",
+   "fieldtype": "Small Text",
+   "label": "Note",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-08 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Personnel Order Run Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

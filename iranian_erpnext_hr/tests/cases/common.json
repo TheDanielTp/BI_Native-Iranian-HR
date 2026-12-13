@@ -1,0 +1,248 @@
+{
+	"snapshot": {
+		"year": 1405,
+		"month": 2,
+		"days": 31,
+		"policy": {
+			"items": [
+				{
+					"item": "BASE",
+					"rule": "base",
+					"in_fixed_wage": true,
+					"in_total_wage": true,
+					"insurable": true
+				},
+				{
+					"item": "SENIORITY",
+					"rule": "seniority",
+					"in_fixed_wage": true,
+					"in_total_wage": true,
+					"insurable": true
+				},
+				{
+					"item": "JOB",
+					"rule": "given",
+					"in_fixed_wage": true,
+					"in_total_wage": true,
+					"insurable": true
+				},
+				{
+					"item": "HOUSING",
+					"rule": "housing",
+					"in_total_wage": true,
+					"insurable": true,
+					"tax": "allowance"
+				},
+				{
+					"item": "GOODS",
+					"rule": "goods",
+					"in_total_wage": true,
+					"insurable": true,
+					"tax": "allowance"
+				},
+				{
+					"item": "MARRIAGE",
+					"rule": "marriage",
+					"in_total_wage": true,
+					"insurable": true,
+					"tax": "allowance"
+				},
+				{
+					"item": "CHILD",
+					"rule": "child",
+					"tax": "allowance"
+				},
+				{
+					"item": "OVERTIME",
+					"rule": "overtime",
+					"insurable": true
+				},
+				{
+					"item": "NIGHT",
+					"rule": "night",
+					"insurable": true
+				},
+				{
+					"item": "FRIDAY",
+					"rule": "friday",
+					"insurable": true
+				},
+				{
+					"item": "HOLIDAY",
+					"rule": "holiday",
+					"insurable": true
+				},
+				{
+					"item": "SHIFT",
+					"rule": "shift",
+					"insurable": true
+				},
+				{
+					"item": "MISSION",
+					"rule": "mission",
+					"tax": "exempt"
+				},
+				{
+					"item": "TRANSPORT",
+					"rule": "given",
+					"in_total_wage": true,
+					"insurable": true
+				},
+				{
+					"item": "BONUS",
+					"rule": "given"
+				},
+				{
+					"item": "INKIND",
+					"rule": "given",
+					"tax": "non_cash"
+				},
+				{
+					"item": "EID",
+					"rule": "given",
+					"tax": "eid"
+				},
+				{
+					"item": "SEVERANCE",
+					"rule": "given",
+					"tax": "exempt"
+				},
+				{
+					"item": "FEE",
+					"rule": "given",
+					"insurable": true
+				},
+				{
+					"item": "RETRO",
+					"rule": "difference"
+				},
+				{
+					"item": "SSO_EE",
+					"rule": "insurance_employee"
+				},
+				{
+					"item": "SSO_ER",
+					"rule": "insurance_employer"
+				},
+				{
+					"item": "SSO_UN",
+					"rule": "insurance_unemployment"
+				},
+				{
+					"item": "TAX",
+					"rule": "tax"
+				},
+				{
+					"item": "ROUND_IN",
+					"rule": "rounding_brought"
+				},
+				{
+					"item": "ROUND_OUT",
+					"rule": "rounding_carried"
+				}
+			],
+			"esfand_days": 29,
+			"part_month": "month_days",
+			"allowances_in_tax": "taxed",
+			"allowances_exempt_from": null,
+			"insurance_in_tax": "all",
+			"tax_method": "month",
+			"part_month_exemption": "full",
+			"insurance_rounding": "nearest",
+			"premium_base": "fixed",
+			"shift_base": "fixed",
+			"hours_in_day": "22/3",
+			"holiday_premium": "40/100"
+		},
+		"wage_parameters": {
+			"1405": {
+				"minimum_daily_wage": 5541850,
+				"housing": 30000000,
+				"goods": 22000000,
+				"marriage": 5000000,
+				"child_days": "3"
+			},
+			"old": {
+				"minimum_daily_wage": 4000000,
+				"housing": 9000000,
+				"goods": 20000000,
+				"marriage": 5000000,
+				"child_days": "3"
+			}
+		},
+		"insurance_parameters": {
+			"1405": {
+				"employee_rate": "7/100",
+				"employer_rate": "20/100",
+				"unemployment_rate": "3/100",
+				"daily_minimum": 5541850,
+				"daily_maximum": 38792950
+			},
+			"old": {
+				"employee_rate": "7/100",
+				"employer_rate": "20/100",
+				"unemployment_rate": "3/100",
+				"daily_minimum": 4000000,
+				"daily_maximum": 28000000
+			}
+		},
+		"tax_parameters": {
+			"brackets": [
+				{
+					"above": 4800000000,
+					"rate": "10/100"
+				},
+				{
+					"above": 9600000000,
+					"rate": "15/100"
+				},
+				{
+					"above": 12000000000,
+					"rate": "20/100"
+				},
+				{
+					"above": 14400000000,
+					"rate": "25/100"
+				},
+				{
+					"above": 16800000000,
+					"rate": "30/100"
+				}
+			],
+			"eid_part": "1/12",
+			"non_cash_part": "2/12",
+			"other_employer_rate": "10/100"
+		},
+		"segments": [
+			{
+				"first_day": 1,
+				"last_day": 31,
+				"wage_parameters": "1405",
+				"insurance_parameters": "1405",
+				"wage": 5541850,
+				"work": [
+					{
+						"site": "A",
+						"workshop": "W1",
+						"days": 31
+					}
+				]
+			}
+		],
+		"workshops": {
+			"W1": {},
+			"W2": {}
+		}
+	},
+	"working": {
+		"BASE": "31*5541850",
+		"HOUSING": "30000000",
+		"GOODS": "22000000",
+		"insurable": "BASE+HOUSING+GOODS",
+		"insured": "insurable",
+		"SSO_EE": "r(insured*7/100)",
+		"SSO_ER": "r(insured*20/100)",
+		"SSO_UN": "r(insured*3/100)",
+		"TAX": "0"
+	}
+}

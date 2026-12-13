@@ -1,0 +1,270 @@
+{
+ "actions": [],
+ "autoname": "PERSONNEL-ORDER-RUN-.####",
+ "creation": "2026-12-08 16:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "purpose",
+  "column_head",
+  "effective_from",
+  "from_date",
+  "to_date",
+  "issued_on",
+  "section_raise",
+  "raise_rate",
+  "raise_per_day",
+  "from_parameters",
+  "column_raise",
+  "seniority_in_raise",
+  "items_in_raise",
+  "section_transfer",
+  "new_site",
+  "column_transfer",
+  "new_department",
+  "section_filter",
+  "site",
+  "department",
+  "column_filter",
+  "contract_kind",
+  "section_rows",
+  "rows",
+  "section_record",
+  "number_of_orders",
+  "column_record",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "purpose",
+   "fieldtype": "Select",
+   "label": "Purpose",
+   "options": "\nYearly Raise\nSeniority Step\nTransfer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "effective_from",
+   "fieldtype": "Date",
+   "label": "Effective From",
+   "in_list_view": 1,
+   "depends_on": "eval:doc.purpose!='Seniority Step'",
+   "mandatory_depends_on": "eval:doc.purpose!='Seniority Step'"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "Service Anniversaries From",
+   "depends_on": "eval:doc.purpose=='Seniority Step'",
+   "mandatory_depends_on": "eval:doc.purpose=='Seniority Step'"
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "Service Anniversaries To",
+   "depends_on": "eval:doc.purpose=='Seniority Step'",
+   "mandatory_depends_on": "eval:doc.purpose=='Seniority Step'"
+  },
+  {
+   "fieldname": "issued_on",
+   "fieldtype": "Date",
+   "label": "Issued On",
+   "reqd": 1,
+   "default": "Today",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_raise",
+   "fieldtype": "Section Break",
+   "label": "Raise",
+   "depends_on": "eval:doc.purpose=='Yearly Raise'"
+  },
+  {
+   "fieldname": "raise_rate",
+   "fieldtype": "Percent",
+   "label": "Raise Percentage"
+  },
+  {
+   "fieldname": "raise_per_day",
+   "fieldtype": "Currency",
+   "label": "Raise Amount per Day",
+   "precision": "0"
+  },
+  {
+   "fieldname": "from_parameters",
+   "fieldtype": "Data",
+   "label": "Legal Parameters",
+   "read_only": 1,
+   "description": "Where the two numbers come from. They can be changed here, not below the legal minimum wage."
+  },
+  {
+   "fieldname": "column_raise",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "seniority_in_raise",
+   "fieldtype": "Select",
+   "label": "Seniority Base in the Raise",
+   "options": "\nRaised by the Percentage\nUnchanged",
+   "mandatory_depends_on": "eval:doc.purpose=='Yearly Raise'"
+  },
+  {
+   "fieldname": "items_in_raise",
+   "fieldtype": "Select",
+   "label": "Other Items of the Fixed Wage in the Raise",
+   "options": "\nRaised by the Percentage\nUnchanged",
+   "mandatory_depends_on": "eval:doc.purpose=='Yearly Raise'"
+  },
+  {
+   "fieldname": "section_transfer",
+   "fieldtype": "Section Break",
+   "label": "Transfer",
+   "depends_on": "eval:doc.purpose=='Transfer'"
+  },
+  {
+   "fieldname": "new_site",
+   "fieldtype": "Link",
+   "label": "New Work Site",
+   "options": "Payroll Site",
+   "mandatory_depends_on": "eval:doc.purpose=='Transfer'"
+  },
+  {
+   "fieldname": "column_transfer",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "new_department",
+   "fieldtype": "Link",
+   "label": "New Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "section_filter",
+   "fieldtype": "Section Break",
+   "label": "Which Employees",
+   "description": "Empty: everybody with an order in force."
+  },
+  {
+   "fieldname": "site",
+   "fieldtype": "Link",
+   "label": "Work Site",
+   "options": "Payroll Site"
+  },
+  {
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "fieldname": "column_filter",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contract_kind",
+   "fieldtype": "Select",
+   "label": "Kind of Contract",
+   "options": "\nFull Time\nPart Time\nHourly\nConsultant\nBoard Member\nApprentice"
+  },
+  {
+   "fieldname": "section_rows",
+   "fieldtype": "Section Break",
+   "label": "Personnel Orders"
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "Personnel Orders",
+   "options": "Personnel Order Run Row"
+  },
+  {
+   "fieldname": "section_record",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "number_of_orders",
+   "fieldtype": "Int",
+   "label": "Number of Orders",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_record",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Personnel Order Run",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 16:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Personnel Order Run",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

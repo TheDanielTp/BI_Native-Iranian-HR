@@ -1,0 +1,160 @@
+{
+ "actions": [],
+ "creation": "2026-12-08 15:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "company",
+  "workshop_code",
+  "column_branch",
+  "branch_code",
+  "branch_name",
+  "employer_name",
+  "section_address",
+  "address",
+  "column_tax",
+  "tax_workshop_id",
+  "section_reliefs",
+  "reliefs"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Name on the List",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "workshop_code",
+   "fieldtype": "Data",
+   "label": "Workshop Code",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "As registered with the social security organization."
+  },
+  {
+   "fieldname": "column_branch",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch_code",
+   "fieldtype": "Data",
+   "label": "Branch Code"
+  },
+  {
+   "fieldname": "branch_name",
+   "fieldtype": "Data",
+   "label": "Social Security Branch"
+  },
+  {
+   "fieldname": "employer_name",
+   "fieldtype": "Data",
+   "label": "Employer Name"
+  },
+  {
+   "fieldname": "section_address",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "column_tax",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tax_workshop_id",
+   "fieldtype": "Data",
+   "label": "Workshop ID in the Tax List"
+  },
+  {
+   "fieldname": "section_reliefs",
+   "fieldtype": "Section Break",
+   "label": "Reliefs of the Employer Share"
+  },
+  {
+   "fieldname": "reliefs",
+   "fieldtype": "Table",
+   "label": "Reliefs of the Employer Share",
+   "options": "Insurance Workshop Relief",
+   "description": "Only reliefs that the social security organization has confirmed for this workshop."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-08 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Insurance Workshop",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "HR User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "title,workshop_code",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

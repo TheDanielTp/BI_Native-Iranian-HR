@@ -1,0 +1,144 @@
+"""Salary tax of one tax month, for all its payments together."""
+
+from dataclasses import dataclass, field
+from fractions import Fraction
+
+from iranian_erpnext_hr.engine import model as m
+from iranian_erpnext_hr.engine.earnings import chosen
+from iranian_erpnext_hr.engine.errors import CalculationError
+from iranian_erpnext_hr.engine.result import DEDUCTION, EarlierTaxed, Line
+from iranian_erpnext_hr.engine.rounding import to_rial
+
+
+@dataclass
+class Tax:
+	lines: list = field(default_factory=list)
+	taxable: int = 0
+	tax: int = 0
+	months: Fraction = Fraction(0)
+	earlier: list = field(default_factory=list)  # EarlierTaxed
+
+
+def by_brackets(taxable, parameters, months):
+	"""Tax of a taxable amount that covers ``months`` of a year."""
+	tax, limits = Fraction(0), [bracket.above * months / 12 for bracket in parameters.brackets]
+	for index, bracket in enumerate(parameters.brackets):
+		above = limits[index]
+		below = limits[index + 1] if index + 1 < len(limits) else taxable
+		tax += max(min(taxable, below) - above, 0) * bracket.rate
+	return to_rial(tax)
+
+
+def tax_of(taxable, status, parameters, months):
+	taxable = max(taxable, 0)
+	if status == m.EXEMPT_PERSON:
+		return 0
+	if status == m.OTHER_EMPLOYER:
+		return to_rial(taxable * parameters.other_employer_rate)
+	return by_brackets(taxable, parameters, Fraction(months))
+
+
+def insurance_part(policy, employee):
+	"""How much of the employee's insurance reduces the taxable pay."""
+	parts = {m.DEDUCT_ALL: Fraction(1), m.DEDUCT_TWO_SEVENTHS: Fraction(2, 7), m.DEDUCT_NOTHING: Fraction(0)}
+	return to_rial(employee * parts[policy.insurance_in_tax])
+
+
+def tax_month(snapshot, items, earned, insurance, premiums):
+	"""``premiums`` are the deducted insurance premiums that Art. 137 takes out of the taxable pay."""
+	tax = Tax()
+	policy, parameters = snapshot.policy, snapshot.tax_parameters
+	gross = sum(part.taxable for part in earned)
+	earlier = {}  # month -> taxable difference that is taxed there
+	employee = insurance.employee
+	for difference in snapshot.differences:
+		month = (difference.year, difference.month)
+		if _taxed_here(snapshot, month):
+			gross += difference.taxable
+		else:
+			earlier[month] = earlier.get(month, 0) + difference.taxable
+	for month, amount in insurance.employee_by_month.items():
+		# the insurance of a difference reduces the pay of the month in which the difference is taxed
+		if month in earlier:
+			earlier[month] -= insurance_part(policy, amount)
+		else:
+			employee += amount
+	if gross < 0:
+		raise CalculationError(
+			"The taxable pay would be negative. An overpayment is recovered with a deduction."
+		)
+
+	tax.taxable = max(gross - insurance_part(policy, employee) - premiums, 0)
+	tax.months = _months(snapshot)
+	before = snapshot.same_month
+	taxable, withheld, months = tax.taxable + before.taxable, before.tax, tax.months
+	if policy.tax_method == m.YEAR_TO_DATE and snapshot.tax_status == m.MAIN_EMPLOYER:
+		year = snapshot.year_before
+		if year.months > snapshot.month - 1:
+			raise CalculationError("The tax year has {0} months before this one.", year.months)
+		taxable, withheld, months = taxable + year.taxable, withheld + year.tax, months + year.months
+	whole = tax_of(taxable, snapshot.tax_status, parameters, months)
+	# a year to date can be below what was withheld: it stays in the year and is never paid back here
+	tax.tax = max(whole - withheld, 0)
+	_add_line(items, tax, tax.tax, None, taxable, months, withheld)
+
+	then = {(entry.year, entry.month): entry for entry in snapshot.earlier_tax}
+	for month, amount in earlier.items():
+		if month not in then:
+			raise CalculationError("It is not known how {0}/{1} was taxed.", *month)
+		if amount < 0:
+			raise CalculationError(
+				"The taxable pay would be negative. An overpayment is recovered with a deduction."
+			)
+		entry = then[month]
+		taxable = entry.taxable + amount
+		whole = tax_of(taxable, entry.status, entry.parameters, entry.months)
+		due = max(whole - entry.tax, 0)
+		tax.earlier.append(EarlierTaxed(*month, amount, due))
+		_add_line(items, tax, due, month, taxable, entry.months, entry.tax)
+	return tax
+
+
+def _add_line(items, tax, amount, month, taxable, months, withheld):
+	if amount:
+		inputs = {"taxable": taxable, "months": months, "withheld": withheld}
+		tax.lines.append(
+			Line(DEDUCTION, items.of_rule(m.TAX).item, amount, m.TAX, month=month, inputs=inputs)
+		)
+
+
+def _taxed_here(snapshot, month):
+	"""Year to date, a difference of the same tax year makes no separate month: the year is taxed as a whole."""
+	if chosen(snapshot.policy, "difference_taxed_in") == m.MONTH_PAID:
+		return True
+	return snapshot.policy.tax_method == m.YEAR_TO_DATE and month[0] == snapshot.year
+
+
+def _months(snapshot):
+	employed = sum(segment.days for segment in snapshot.segments)
+	if snapshot.policy.part_month_exemption == m.BY_DAYS and 0 < employed < snapshot.days:
+		return Fraction(employed, snapshot.days)
+	return Fraction(1)
+
+
+def classify(snapshot, earned):
+	"""Set how much of each part is taxable. Returns what the yearly limits leave free: treatment -> amount."""
+	parameters, year = snapshot.tax_parameters, snapshot.year_before
+	left = {
+		m.TAX_EID: max(to_rial(parameters.exemption * parameters.eid_part) - year.eid_exempt, 0),
+		m.TAX_NON_CASH: max(
+			to_rial(parameters.exemption * parameters.non_cash_part) - year.non_cash_exempt, 0
+		),
+	}
+	exempt = dict.fromkeys(left, 0)
+	for part in earned:
+		treatment, free = part.pay_item.tax, 0
+		if treatment == m.TAX_EXEMPT:
+			free = part.amount
+		elif treatment == m.TAX_ALLOWANCE and part.allowance_exempt:
+			free = min(part.amount, part.approved_amount)
+		elif treatment in left:
+			free = min(part.amount, left[treatment] - exempt[treatment])
+			exempt[treatment] += free
+		part.taxable = part.amount - free
+	return exempt

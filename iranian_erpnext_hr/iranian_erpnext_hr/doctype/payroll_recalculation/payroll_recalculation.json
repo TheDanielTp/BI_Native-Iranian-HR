@@ -1,0 +1,224 @@
+{
+ "actions": [],
+ "autoname": "RECALCULATION-.#####",
+ "creation": "2026-12-08 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "payment_month",
+  "recovery_months",
+  "column_reason",
+  "reason",
+  "section_scope",
+  "months",
+  "column_people",
+  "employees",
+  "section_problems",
+  "problems",
+  "section_people",
+  "people",
+  "total_to_pay",
+  "column_total",
+  "total_to_recover",
+  "section_rows",
+  "rows",
+  "section_end",
+  "calculated_on",
+  "column_end",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "payment_month",
+   "fieldtype": "Link",
+   "label": "Paid with the Month",
+   "options": "Payroll Month",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "It must still be open."
+  },
+  {
+   "fieldname": "recovery_months",
+   "fieldtype": "Int",
+   "label": "Recover Overpaid Amounts in (Months)",
+   "non_negative": 1,
+   "default": "1",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_reason",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "label": "Reason",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_scope",
+   "fieldtype": "Section Break",
+   "label": "What Is Calculated Again"
+  },
+  {
+   "fieldname": "months",
+   "fieldtype": "Table",
+   "label": "Months",
+   "options": "Payroll Recalculation Month",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_people",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "employees",
+   "fieldtype": "Table",
+   "label": "Employees",
+   "options": "Payroll Recalculation Employee",
+   "description": "Empty: everybody whose records of these months changed."
+  },
+  {
+   "fieldname": "section_problems",
+   "fieldtype": "Section Break",
+   "label": "Problems",
+   "depends_on": "eval:doc.problems && doc.problems.length"
+  },
+  {
+   "fieldname": "problems",
+   "fieldtype": "Table",
+   "label": "Problems",
+   "options": "Payroll Month Problem",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_people",
+   "fieldtype": "Section Break",
+   "label": "Result by Employee"
+  },
+  {
+   "fieldname": "people",
+   "fieldtype": "Table",
+   "label": "Result by Employee",
+   "options": "Payroll Recalculation Person",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "total_to_pay",
+   "fieldtype": "Currency",
+   "label": "To Pay",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_total",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_to_recover",
+   "fieldtype": "Currency",
+   "label": "To Recover",
+   "precision": "0",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_rows",
+   "fieldtype": "Section Break",
+   "label": "Differences by Pay Item"
+  },
+  {
+   "fieldname": "rows",
+   "fieldtype": "Table",
+   "label": "Differences",
+   "options": "Payroll Recalculation Row",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_end",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "calculated_on",
+   "fieldtype": "Datetime",
+   "label": "Calculated On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_end",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Payroll Recalculation",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-08 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Recalculation",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Payroll User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "print": 1
+  },
+  {
+   "role": "Payroll Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "report": 1,
+   "print": 1,
+   "export": 1
+  },
+  {
+   "role": "Auditor",
+   "read": 1,
+   "report": 1,
+   "print": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "search_fields": "payment_month,reason",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

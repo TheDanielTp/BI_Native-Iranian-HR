@@ -8,7 +8,9 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+# Installed before this app. `rahparvaz` is in a private repository under another name, so bench cannot
+# fetch it: get it first. It supplies the Jalali calendar, Tafsili, voucher register and cheques.
+required_apps = ["frappe/erpnext", "frappe/hrms", "rahparvaz"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -279,3 +281,130 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# What this app uses
+# ------------------
+
+after_install = "iranian_erpnext_hr.setup.install.after_install"
+after_migrate = ["iranian_erpnext_hr.setup.install.after_migrate"]
+
+extend_doctype_class = {
+	"Salary Slip": ["iranian_erpnext_hr.hrms_adapter.salary_slip.SalarySlipExtension"],
+	"Payroll Entry": ["iranian_erpnext_hr.hrms_adapter.payroll_entry.PayrollEntryExtension"],
+}
+
+_only_by_month = "iranian_erpnext_hr.payroll.locks.only_by_month"
+_refuse_replaced = {"before_insert": "iranian_erpnext_hr.hrms_adapter.guards.refuse_replaced"}
+
+doc_events = {
+	"Employee": {
+		"validate": "iranian_erpnext_hr.personnel.employee.validate",
+		"on_update": "iranian_erpnext_hr.payroll.locks.employee_changed",
+	},
+	"Salary Slip": {
+		"onload": "iranian_erpnext_hr.hrms_adapter.salary_slip.tell_form",
+		"before_validate": _only_by_month,
+		"before_cancel": _only_by_month,
+		"on_update": "iranian_erpnext_hr.hrms_adapter.salary_slip.keep_record",
+		"on_submit": "iranian_erpnext_hr.hrms_adapter.salary_slip.activate_record",
+		"on_cancel": "iranian_erpnext_hr.hrms_adapter.salary_slip.supersede_record",
+		"on_trash": [_only_by_month, "iranian_erpnext_hr.hrms_adapter.salary_slip.supersede_record"],
+	},
+	"Payroll Entry": {
+		"onload": "iranian_erpnext_hr.hrms_adapter.salary_slip.tell_form",
+		"before_validate": _only_by_month,
+		"before_cancel": [
+			_only_by_month,
+			"iranian_erpnext_hr.hrms_adapter.payroll_entry.refuse_cancel_when_posted",
+		],
+		"on_trash": _only_by_month,
+	},
+	"Additional Salary": {
+		"before_submit": "iranian_erpnext_hr.payroll.locks.check_additional_salary",
+		"before_update_after_submit": "iranian_erpnext_hr.payroll.locks.check_additional_salary",
+		"before_cancel": "iranian_erpnext_hr.payroll.locks.check_additional_salary",
+	},
+	"Salary Structure Assignment": {
+		"validate": "iranian_erpnext_hr.hrms_adapter.guards.only_own_structure",
+	},
+	# the keys of hrms_adapter.guards.REPLACED
+	"Arrear": _refuse_replaced,
+	"Payroll Correction": _refuse_replaced,
+	"Gratuity": _refuse_replaced,
+	"Overtime Slip": _refuse_replaced,
+	"Salary Withholding": _refuse_replaced,
+	"Employee Benefit Application": _refuse_replaced,
+	"Employee Benefit Claim": _refuse_replaced,
+	"Employee Promotion": _refuse_replaced,
+	"Employee Transfer": _refuse_replaced,
+}
+
+jinja = {
+	"methods": [
+		"iranian_erpnext_hr.personnel.prints.first_order",
+		"iranian_erpnext_hr.personnel.prints.site_title",
+		"iranian_erpnext_hr.personnel.prints.department_title",
+		"iranian_erpnext_hr.records.payslip.payslip",
+	],
+}
+
+# a deleted slip leaves its approved calculation behind
+ignore_links_on_delete = ["Payroll Calculation Record"]
+
+scheduler_events = {
+	"daily": [
+		"iranian_erpnext_hr.personnel.terms.sync_all",
+		"iranian_erpnext_hr.personnel.reminders.send",
+	],
+}
+
+permission_query_conditions = {
+	"Employee": "iranian_erpnext_hr.access.employee_query",
+	"Salary Slip": "iranian_erpnext_hr.access.own_query",
+	"Payroll Entry": "iranian_erpnext_hr.access.payroll_query",
+	"Salary Structure Assignment": "iranian_erpnext_hr.access.payroll_query",
+	"Additional Salary": "iranian_erpnext_hr.access.payroll_query",
+	"Payroll Policy": "iranian_erpnext_hr.access.payroll_query",
+	"Payroll Month": "iranian_erpnext_hr.access.month_query",
+	"Payroll Item Batch": "iranian_erpnext_hr.access.payroll_query",
+	"Payroll Deduction Type": "iranian_erpnext_hr.access.payroll_query",
+	"Payroll Deduction Plan": "iranian_erpnext_hr.access.own_query",
+	"Payroll Calculation Record": "iranian_erpnext_hr.access.payroll_query",
+	"Payroll Opening Balance": "iranian_erpnext_hr.access.payroll_query",
+	"Payroll Recalculation": "iranian_erpnext_hr.access.payroll_query",
+	"Employment Contract": "iranian_erpnext_hr.access.own_query",
+	"Personnel Order": "iranian_erpnext_hr.access.own_query",
+	"Personnel Order Run": "iranian_erpnext_hr.access.payroll_query",
+	"Job Group Wage": "iranian_erpnext_hr.access.payroll_query",
+	"Personnel Import": "iranian_erpnext_hr.access.payroll_query",
+	"Headcount Approval": "iranian_erpnext_hr.access.headcount_query",
+}
+
+has_permission = {
+	"Employee": "iranian_erpnext_hr.access.employee_permission",
+	"Salary Slip": "iranian_erpnext_hr.access.own_permission",
+	"Payroll Entry": "iranian_erpnext_hr.access.payroll_permission",
+	"Salary Structure Assignment": "iranian_erpnext_hr.access.payroll_permission",
+	"Additional Salary": "iranian_erpnext_hr.access.payroll_permission",
+	"Payroll Policy": "iranian_erpnext_hr.access.payroll_permission",
+	"Payroll Month": "iranian_erpnext_hr.access.month_permission",
+	"Payroll Item Batch": "iranian_erpnext_hr.access.payroll_permission",
+	"Payroll Deduction Type": "iranian_erpnext_hr.access.payroll_permission",
+	"Payroll Deduction Plan": "iranian_erpnext_hr.access.own_permission",
+	"Payroll Calculation Record": "iranian_erpnext_hr.access.payroll_permission",
+	"Payroll Opening Balance": "iranian_erpnext_hr.access.payroll_permission",
+	"Payroll Recalculation": "iranian_erpnext_hr.access.payroll_permission",
+	"Employment Contract": "iranian_erpnext_hr.access.own_permission",
+	"Personnel Order": "iranian_erpnext_hr.access.own_permission",
+	"Personnel Order Run": "iranian_erpnext_hr.access.payroll_permission",
+	"Job Group Wage": "iranian_erpnext_hr.access.payroll_permission",
+	"Personnel Import": "iranian_erpnext_hr.access.payroll_permission",
+	"Headcount Approval": "iranian_erpnext_hr.access.headcount_permission",
+}
+
+doctype_js = {
+	"Payroll Entry": "public/js/payroll_entry.js",
+	"Salary Slip": "public/js/salary_slip.js",
+	"Monthly Work Summary": "public/js/sheet_input.js",
+	"Payroll Item Batch": "public/js/sheet_input.js",
+}

@@ -1,0 +1,64 @@
+[
+	{
+		"name": "half time, allowances by the contracted share",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 2770925, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "share"},
+		"working": {"BASE": "31*2770925", "HOUSING": "15000000", "GOODS": "11000000"},
+		"expect": {"BASE": 85898675, "HOUSING": 15000000, "GOODS": 11000000, "SSO_EE": 7832907, "SSO_ER": 22379735, "SSO_UN": 3356960}
+	},
+	{
+		"name": "half time, allowances in full",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 2770925, "policy.part_time_allowances": {"housing": "full", "goods": "full", "marriage": "full", "child": "full"}, "policy.part_time_insurance_floor": "share"},
+		"working": {"BASE": "31*2770925"},
+		"expect": {"BASE": 85898675, "HOUSING": 30000000, "GOODS": 22000000, "SSO_EE": 9652907, "SSO_ER": 27579735, "SSO_UN": 4136960}
+	},
+	{
+		"name": "half time, the family allowances in full and the others by share",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 2770925, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "full", "child": "full"}, "policy.part_time_insurance_floor": "share", "segments.0.married": true, "segments.0.children": 1},
+		"working": {"BASE": "31*2770925", "HOUSING": "15000000", "GOODS": "11000000", "MARRIAGE": "5000000", "CHILD": "3*5541850", "insurable": "BASE+HOUSING+GOODS+MARRIAGE"},
+		"expect": {"BASE": 85898675, "HOUSING": 15000000, "GOODS": 11000000, "MARRIAGE": 5000000, "SSO_EE": 8182907, "SSO_ER": 23379735, "SSO_UN": 3506960, "CHILD": 16625550}
+	},
+	{
+		"name": "half time, the insurance minimum in full",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 2770925, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "full"},
+		"working": {"BASE": "31*2770925", "HOUSING": "15000000", "GOODS": "11000000", "insured": "31*5541850"},
+		"expect": {"BASE": 85898675, "HOUSING": 15000000, "GOODS": 11000000, "SSO_EE": 12025815, "SSO_ER": 34359470, "SSO_UN": 5153921}
+	},
+	{
+		"name": "half time: an hour costs the same as in full time",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 2770925, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "share", "segments.0.work.0.overtime_minutes": 600},
+		"working": {"BASE": "31*2770925", "HOUSING": "15000000", "GOODS": "11000000", "OVERTIME": "r(10*5541850/(22/3)*140/100)", "insurable": "BASE+HOUSING+GOODS+OVERTIME"},
+		"expect": {"BASE": 85898675, "HOUSING": 15000000, "GOODS": 11000000, "OVERTIME": 10579895, "SSO_EE": 8573500, "SSO_ER": 24495714, "SSO_UN": 3674357}
+	},
+	{
+		"name": "half time with exempt allowances",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 40000000, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "share", "policy.allowances_in_tax": "exempt", "policy.allowances_exempt_from": "1405-01-01"},
+		"working": {"BASE": "31*40000000", "HOUSING": "15000000", "GOODS": "11000000", "insured": "31*38792950", "t": "BASE-SSO_EE", "TAX": "r(40000000+30000000+(t-1000000000)*20/100)"},
+		"expect": {"BASE": 1240000000, "HOUSING": 15000000, "GOODS": 11000000, "SSO_EE": 84180702, "SSO_ER": 240516290, "SSO_UN": 36077444, "TAX": 101163860}
+	},
+	{
+		"name": "an hourly contract: a hundred and a half hours",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 900000, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "full", "segments.0.contract": "hourly", "segments.0.work.0.worked_minutes": 6030, "segments.0.work.0.insured_days": 14},
+		"working": {"BASE": "100.5*900000", "HOUSING": "15000000", "GOODS": "11000000"},
+		"insured_days": 14,
+		"expect": {"BASE": 90450000, "HOUSING": 15000000, "GOODS": 11000000, "SSO_EE": 8151500, "SSO_ER": 23290000, "SSO_UN": 3493500}
+	},
+	{
+		"name": "overtime of an hourly contract",
+		"set": {"segments.0.contracted_share": "1/2", "segments.0.wage": 900000, "policy.part_time_allowances": {"housing": "share", "goods": "share", "marriage": "share", "child": "share"}, "policy.part_time_insurance_floor": "full", "segments.0.contract": "hourly", "segments.0.work.0.worked_minutes": 6030, "segments.0.work.0.insured_days": 14, "segments.0.work.0.overtime_minutes": 120},
+		"working": {"BASE": "100.5*900000", "HOUSING": "15000000", "GOODS": "11000000", "OVERTIME": "2*900000*140/100", "insurable": "BASE+HOUSING+GOODS+OVERTIME"},
+		"insured_days": 14,
+		"expect": {"BASE": 90450000, "HOUSING": 15000000, "GOODS": 11000000, "OVERTIME": 2520000, "SSO_EE": 8327900, "SSO_ER": 23794000, "SSO_UN": 3569100}
+	},
+	{
+		"name": "a consultant's monthly fee, insured",
+		"set": {"segments.0.contract": "fee", "segments.0.wage": 0, "segments.0.items": [{"item": "FEE", "unit": "month", "amount": 600000000}]},
+		"working": {"BASE": "0", "HOUSING": "0", "GOODS": "0", "FEE": "600000000", "insurable": "FEE", "TAX": "r((FEE-SSO_EE-400000000)*10/100)"},
+		"expect": {"FEE": 600000000, "SSO_EE": 42000000, "SSO_ER": 120000000, "SSO_UN": 18000000, "TAX": 15800000}
+	},
+	{
+		"name": "a board member's fee from another employer, not insured",
+		"set": {"segments.0.contract": "fee", "segments.0.wage": 0, "segments.0.items": [{"item": "FEE", "unit": "month", "amount": 600000000}], "segments.0.insurance_status": "exempt", "tax_status": "other"},
+		"working": {"BASE": "0", "HOUSING": "0", "GOODS": "0", "FEE": "600000000", "insurable": "FEE", "insured": "0", "TAX": "60000000"},
+		"expect": {"FEE": 600000000, "TAX": 60000000}
+	}
+]
