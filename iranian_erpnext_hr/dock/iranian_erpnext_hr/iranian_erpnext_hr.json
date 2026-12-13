@@ -1,0 +1,23 @@
+{
+ "app": "iranian_erpnext_hr",
+ "creation": "2026-12-13 12:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "icon": "users-soft",
+   "link_to": "Iranian HR",
+   "link_type": "Sidebar",
+   "title": "Iranian HR"
+  }
+ ],
+ "modified": "2026-12-13 12:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "iranian_erpnext_hr",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": ""
+}

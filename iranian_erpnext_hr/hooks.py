@@ -12,16 +12,20 @@ app_license = "mit"
 # fetch it: get it first. It supplies the Jalali calendar, Tafsili, voucher register and cheques.
 required_apps = ["frappe/erpnext", "frappe/hrms", "rahparvaz"]
 
-# Each item in the list will be shown as an app in the apps page
-# add_to_apps_screen = [
-# 	{
-# 		"name": "iranian_erpnext_hr",
-# 		"logo": "/assets/iranian_erpnext_hr/logo.png",
-# 		"title": "Iranian ERPNext HR",
-# 		"route": "/iranian_erpnext_hr",
-# 		"has_permission": "iranian_erpnext_hr.api.permission.has_app_permission",
-# 	}
-# ]
+# The app's icon on the desk's apps screen, after ERPNext (1), Frappe HR (2) and Iranian Accounting (3).
+# It opens the app's own home. The dock below is the app's own and does not mount on Frappe HR's, since
+# mounting would take the icon off the apps screen.
+app_home = "/desk/iranian-hr"
+add_to_apps_screen = [
+	{
+		"name": "iranian_erpnext_hr",
+		"logo": "/assets/iranian_erpnext_hr/images/iranian-hr-logo.svg",
+		"title": "Iranian HR",
+		"route": app_home,
+		"has_permission": "iranian_erpnext_hr.apps_screen.has_app_permission",
+		"sequence_id": 4,
+	}
+]
 
 # The dock, the rail down the left of the desk, is a document rather than a hook. Author it in
 # Manage Dock on a developer-mode site and press Export to App, and it is written to
