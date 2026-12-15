@@ -13,6 +13,7 @@
   "payroll_provision",
   "column_break_1",
   "posting_date",
+  "lock_reason",
   "totals_section",
   "number_of_slips",
   "total_earnings",
@@ -89,6 +90,14 @@
    "label": "Posting Date",
    "reqd": 1,
    "in_list_view": 1
+  },
+  {
+   "fieldname": "lock_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for a Locked Period",
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "description": "Only when the date falls in a period that accounting has made permanent, or in a closed year. Only the role that may change such periods can post or cancel there; the reason goes to the voucher register."
   },
   {
    "fieldname": "totals_section",

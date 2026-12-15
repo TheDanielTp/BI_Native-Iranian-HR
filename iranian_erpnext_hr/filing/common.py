@@ -116,7 +116,17 @@ class People:
 	)
 
 	def __init__(self):
-		self.cache = {}
+		self.cache, self.codes = {}, {}
+
+	def job_code(self, person):
+		"""The person's own insurance job code, else the one of the designation (design 15.4, P3)."""
+		if person.ir_sso_job_code or not person.designation:
+			return person.ir_sso_job_code
+		if person.designation not in self.codes:
+			self.codes[person.designation] = frappe.db.get_value(
+				"Designation", person.designation, "ir_sso_job_code"
+			)
+		return self.codes[person.designation]
 
 	def get(self, employee):
 		if employee not in self.cache:

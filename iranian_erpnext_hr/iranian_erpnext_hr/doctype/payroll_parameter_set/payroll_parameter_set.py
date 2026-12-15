@@ -28,7 +28,8 @@ OPTIONAL = {
 		"eid_cap_days",
 		"yearly_leave_days",
 		"hard_job_leave_days",
-	)
+	),
+	versions.TAX: ("reliefs",),
 }
 
 
@@ -41,6 +42,7 @@ class PayrollParameterSet(Document):
 		self.validate_numbers()
 		if self.subject == versions.TAX:
 			self.validate_brackets()
+			self.validate_reliefs()
 
 	def clear_other_subjects(self):
 		own = {*REQUIRED.get(self.subject, ()), *OPTIONAL.get(self.subject, ())}
@@ -50,7 +52,7 @@ class PayrollParameterSet(Document):
 					self.set(fieldname, [] if self.meta.get_field(fieldname).fieldtype == "Table" else 0)
 
 	def validate_numbers(self):
-		for doc in (self, *self.get("brackets"), *self.get("tiers")):
+		for doc in (self, *self.get("brackets"), *self.get("tiers"), *self.get("reliefs")):
 			for field in doc.meta.get("fields", {"fieldtype": ("in", ("Currency", "Percent", "Int"))}):
 				value = doc.get(field.fieldname) or 0
 				if value < 0 or (field.fieldtype == "Percent" and value > 100):
@@ -66,6 +68,22 @@ class PayrollParameterSet(Document):
 		limits = [row.above for row in self.brackets]
 		if limits != sorted(set(limits)):
 			frappe.throw(_("Each tax bracket must start above the one before it."))
+
+	def validate_reliefs(self):
+		"""What each relief kind does in this period (design 15.4, P1)."""
+		seen = set()
+		for row in self.reliefs:
+			if row.relief_kind in seen:
+				frappe.throw(_("{0} is in the reliefs twice.").format(row.relief_kind))
+			seen.add(row.relief_kind)
+			if row.effect == versions.REDUCED and not row.rate:
+				frappe.throw(_("{0}: enter the reduction.").format(row.relief_kind))
+			if row.effect == versions.EXEMPT_UP_TO and not row.amount:
+				frappe.throw(_("{0}: enter the amount exempt a month.").format(row.relief_kind))
+			if row.effect != versions.REDUCED:
+				row.rate = 0
+			if row.effect != versions.EXEMPT_UP_TO:
+				row.amount = 0
 
 	def before_submit(self):
 		if missing := [field for field in REQUIRED[self.subject] if not self.get(field)]:

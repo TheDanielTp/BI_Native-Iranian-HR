@@ -4,7 +4,7 @@ remittance marks them paid."""
 import frappe
 from frappe.utils import add_days
 
-from iranian_erpnext_hr.filing import state
+from iranian_erpnext_hr.filing import insurance, state
 from iranian_erpnext_hr.iranian_erpnext_hr.report.statutory_check import statutory_check
 from iranian_erpnext_hr.tests import fixtures as fx
 from iranian_erpnext_hr.tests.test_posting import COMPANY, INSURANCE_RULES, MONTH, PostingCase
@@ -14,6 +14,7 @@ IDENTITY = {
 	"ir_father_name": "_Test Father",
 	"ir_insurance_number": "123456",
 	"ir_sso_job_title": "_Test Job",
+	"ir_sso_job_code": "_T1234",
 	"last_name": "_Test Family",
 }
 
@@ -93,6 +94,37 @@ class TestFiling(PostingCase):
 		self.assertFalse(doc.problems)
 		doc.submit()
 
+	def test_overdue_kinds(self):
+		"""Design 15.4, P2: a supplementary list is overdue to this Jalali year or to an earlier one; a main list is not."""
+		self.assertIsNone(insurance.overdue_kind("Main", 1404, "2026-12-15"))
+		self.assertEqual(
+			insurance.overdue_kind("Supplementary", 1405, "2026-12-15"), insurance.OVERDUE_THIS_YEAR
+		)
+		self.assertEqual(
+			insurance.overdue_kind("Supplementary", 1404, "2026-12-15"), insurance.OVERDUE_EARLIER
+		)
+		self.assertEqual(
+			insurance.overdue_kind("Supplementary", 1404, "2025-03-20"), insurance.OVERDUE_THIS_YEAR
+		)
+
+	def test_the_job_code_of_the_designation(self):
+		"""Design 15.4, P3: a person without an insurance job code of their own is listed with their designation's."""
+		self.post()
+		self.identify()
+		if not frappe.db.exists("Designation", "_Test Welder"):
+			frappe.get_doc({"doctype": "Designation", "designation_name": "_Test Welder"}).insert()
+		frappe.db.set_value("Designation", "_Test Welder", "ir_sso_job_code", "_T7777")
+		frappe.db.set_value(
+			"Employee", self.employees[0], {"ir_sso_job_code": None, "designation": "_Test Welder"}
+		)
+		frappe.db.set_value("Employee", self.employees[1], {"ir_sso_job_code": None, "designation": None})
+		doc = self.insurance_list(submit=False)
+		codes = {row.employee: row.job_code for row in doc.rows}
+		self.assertEqual(codes[self.employees[0]], "_T7777")
+		self.assertEqual(codes[self.employees[2]], "_T1234")
+		self.assertEqual(len(doc.problems), 1)
+		self.assertIn("Job Code", doc.problems[0].message)
+
 	def test_a_pay_item_without_a_column_is_named(self):
 		self.post()
 		self.identify()
@@ -148,6 +180,7 @@ class TestFiling(PostingCase):
 				"row_number": "1",
 				"contract_number": "C-1",
 				"from_date": MONTH.start,
+				"commission_rate": 5,
 			}
 		).insert()
 		frappe.db.set_value("Payroll Site", self.other, "contract_row", row.name)
@@ -157,6 +190,7 @@ class TestFiling(PostingCase):
 		main = self.insurance_list()
 		contract = self.insurance_list(contract_row=row.name)
 		self.assertEqual((main.number_of_people, contract.number_of_people), (3, 1))
+		self.assertEqual((main.commission_rate, contract.commission_rate), (0, 5))  # design 15.4, P2
 		self.assertEqual(contract.rows[0].employee, self.employees[3])
 		self.assertEqual(
 			main.total_contributions + contract.total_contributions,
@@ -220,6 +254,7 @@ class TestFiling(PostingCase):
 		self.assertTrue(later.get("insurance_employee") and later.get("tax"))
 		supplementary = self.insurance_list(kind="Supplementary")
 		self.assertEqual((supplementary.list_number, supplementary.number_of_people), (1, 4))
+		self.assertEqual(supplementary.overdue_kind, insurance.OVERDUE_THIS_YEAR)  # design 15.4, P2
 		self.assertEqual(supplementary.employee_share, later["insurance_employee"])
 		self.assertEqual(supplementary.total_days, 0)
 		correction = self.tax_list(kind="Correction")

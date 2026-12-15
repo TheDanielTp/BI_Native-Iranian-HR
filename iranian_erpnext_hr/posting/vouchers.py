@@ -3,6 +3,10 @@
 Rows are added up by account, party, cost center, project and Tafsili values. People are put into vouchers of at most
 ``MAX_ROWS`` rows, so ERPNext never queues one, and each person's rows balance, so every voucher balances on its own.
 A voucher is made, checked and cancelled only through the payroll document that made it.
+
+A date in a period that accounting has made permanent, or in a year whose closing voucher is posted, is refused by rahparvaz
+unless the user may change it and gives a reason (design 15.4, I1). The document's ``lock_reason`` is that reason; the date
+is never moved to an open day.
 """
 
 import json
@@ -137,28 +141,93 @@ class Tafsili:
 		return self.cache[key]
 
 
+# rahparvaz collects the nature control's warnings of a voucher in this list of its flags when the caller gives one
+NATURE_WARNINGS = "rahparvaz_nature_warnings"
+
+
+# ---- Locked periods
+
+
+def locked(company, day):
+	"""Why rahparvaz refuses a posting on ``day``, or None (also when rahparvaz has no locked periods)."""
+	try:
+		from rahparvaz.register import core, lock
+	except ImportError:
+		return None
+	if not (company and day) or not core.enabled():
+		return None
+	return lock.why_locked(company, day)
+
+
+def may_post_locked():
+	try:
+		from rahparvaz.register import status
+	except ImportError:
+		return False
+	return status.may_change()
+
+
+def changer_role():
+	try:
+		from rahparvaz.register import status
+	except ImportError:
+		return ""
+	return status.changer_role()
+
+
+@contextmanager
+def reason_of(source):
+	"""While vouchers of ``source`` are made or cancelled, its reason for a locked period goes to rahparvaz."""
+	reason = ((source and source.get("lock_reason")) or "").strip()
+	before = frappe.flags.get("register_reason")
+	if reason and may_post_locked():
+		frappe.flags.register_reason = reason
+	try:
+		yield
+	finally:
+		frappe.flags.register_reason = before
+
+
+def lock_problem(source, day):
+	"""A problem when ``day`` is locked and ``source`` cannot post there, else None."""
+	why = locked(source.company, day)
+	if not why:
+		return None
+	if not may_post_locked():
+		return _("{0} Only {1} can post there, with a reason.").format(why, _(changer_role()))
+	if not (source.get("lock_reason") or "").strip():
+		return _("{0} Give the reason for posting or cancelling in a locked period.").format(why)
+	return None
+
+
 # ---- Journal Entries
 
 
-def journal_entries(source, vouchers, posting_date, remark):
-	"""Make and submit one Journal Entry per voucher, all of them or none; returns their names."""
+def journal_entries(source, vouchers, posting_date, remark, warnings=None):
+	"""Make and submit one Journal Entry per voucher, all of them or none; returns their names. ``warnings`` collects
+	rahparvaz's nature warnings instead of showing them (design 15.4, I3)."""
+	problem = lock_problem(source, posting_date)
+	if problem:
+		frappe.throw(problem, title=_("Locked Period"))
 	frappe.db.savepoint("payroll_vouchers")
 	try:
-		return [
-			make(
-				source,
-				rows,
-				posting_date,
-				remark if len(vouchers) == 1 else f"{remark} ({number}/{len(vouchers)})",
-			)
-			for number, rows in enumerate(vouchers, start=1)
-		]
+		with reason_of(source):
+			return [
+				make(
+					source,
+					rows,
+					posting_date,
+					remark if len(vouchers) == 1 else f"{remark} ({number}/{len(vouchers)})",
+					warnings,
+				)
+				for number, rows in enumerate(vouchers, start=1)
+			]
 	except Exception:
 		frappe.db.rollback(save_point="payroll_vouchers")
 		raise
 
 
-def make(source, rows, posting_date, remark):
+def make(source, rows, posting_date, remark, warnings=None):
 	entry = frappe.get_doc(
 		{
 			"doctype": "Journal Entry",
@@ -185,20 +254,29 @@ def make(source, rows, posting_date, remark):
 		}
 	)
 	entry.flags.from_payroll = True
+	if warnings is not None:
+		entry.flags[NATURE_WARNINGS] = warnings
 	entry.insert()
 	entry.submit()
 	return entry.name
 
 
-def check(source, vouchers, posting_date, remark):
-	"""Make every voucher inside a savepoint and roll it back: the problems of all of them, by voucher and row."""
+def check(source, vouchers, posting_date, remark, warnings=None):
+	"""Make every voucher inside a savepoint and roll it back: the problems of all of them, by voucher and row. ``warnings``
+	gets what rahparvaz's nature control would only warn about (design 15.4, I3); they do not stop the posting."""
+	problem = lock_problem(source, posting_date)
+	if problem:
+		return [problem]  # every voucher would be refused for it, which would hide anything else
 	problems = []
 	for number, rows in enumerate(vouchers, start=1):
+		found = []
 		with rolled_back():
 			try:
-				journal_entries(source, [rows], posting_date, remark)
+				journal_entries(source, [rows], posting_date, remark, found)
 			except Exception as error:
 				problems.append(describe(number, rows, error))
+		if warnings is not None:
+			warnings += [_("Voucher {0}, warning: {1}").format(number, strip_html(row[-1])) for row in found]
 	return problems
 
 
@@ -224,13 +302,22 @@ def rolled_back():
 		frappe.clear_document_cache("Journal Entry")
 
 
-def cancel(names):
+def refuse_locked_cancel(source, names):
+	"""``before_cancel`` of a payroll document: its vouchers in a locked period need the changer's reason."""
+	for day in {frappe.db.get_value("Journal Entry", name, "posting_date") for name in names if name}:
+		problem = lock_problem(source, day)
+		if problem:
+			frappe.throw(problem, title=_("Locked Period"))
+
+
+def cancel(names, source=None):
 	"""Cancel the vouchers of a payroll document, the last one first."""
-	for name in reversed(names):
-		if frappe.db.get_value("Journal Entry", name, "docstatus") == 1:
-			entry = frappe.get_doc("Journal Entry", name)
-			entry.flags.from_payroll = True
-			entry.cancel()
+	with reason_of(source):
+		for name in reversed(names):
+			if frappe.db.get_value("Journal Entry", name, "docstatus") == 1:
+				entry = frappe.get_doc("Journal Entry", name)
+				entry.flags.from_payroll = True
+				entry.cancel()
 
 
 def refuse_own_cancel(doc, method=None):

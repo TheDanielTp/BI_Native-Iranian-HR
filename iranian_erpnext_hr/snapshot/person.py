@@ -210,6 +210,7 @@ class PersonMonth:
 				for name in {segment.insurance_parameters for segment in segments}
 			},
 			tax_parameters=versions.tax_parameters(versions.parameter_set_on(versions.TAX, self.month.start)),
+			tax_reliefs=self.tax_reliefs(),
 			segments=segments,
 			workshops={
 				name: m.Workshop(self.relief_of(name))
@@ -217,6 +218,32 @@ class PersonMonth:
 			},
 			tax_status=TAX_STATUS[self.status_on("ir_tax_periods", parts[0].first)],
 		)
+
+	def relief_kinds(self, day):
+		return {
+			row.relief_kind for row in self.employee.get("ir_tax_reliefs") or [] if periods.covers(row, day)
+		}
+
+	def tax_reliefs(self):
+		"""The salary-tax reliefs of the month (design 15.4, P1). Year to date, the whole year is taxed under this month's
+		reliefs, so they must be the same in every month of the tax year the person was employed in."""
+		kinds = self.relief_kinds(self.month.start)
+		if self.policy.tax_method == m.YEAR_TO_DATE:
+			first = max(self.month.tax_year[0], getdate(self.employee.date_of_joining))
+			month = PayrollMonth.of(first)
+			while month < self.month:
+				if self.relief_kinds(month.start) != kinds:
+					frappe.throw(
+						_(
+							"The tax reliefs of {0} change within the tax year ({1}). Year to date, the whole year would be "
+							"taxed under the reliefs of this month; how such a year is taxed is not settled (D20)."
+						).format(self.employee.employee_name, format_jalali(month.start)),
+						title=_("Payroll Calculation"),
+					)
+				month = month.after(1)
+		if not kinds:
+			return ()
+		return versions.tax_reliefs(versions.parameter_set_on(versions.TAX, self.month.start), kinds)
 
 	def relief_of(self, workshop):
 		row = periods.row_on(frappe.get_cached_doc("Insurance Workshop", workshop).reliefs, self.month.start)

@@ -52,6 +52,12 @@ class InsuranceList(Document):
 				"address": workshop.address,
 				"year": c.jalali(self.payroll_month).year,
 				"month": c.jalali(self.payroll_month).month,
+				"overdue_kind": insurance.overdue_kind(self.kind, c.jalali(self.payroll_month).year),
+				"commission_rate": frappe.db.get_value(
+					"Insurance Contract Row", self.contract_row, "commission_rate"
+				)
+				if self.contract_row
+				else 0,
 			}
 		)
 

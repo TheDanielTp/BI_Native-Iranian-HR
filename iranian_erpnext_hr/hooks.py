@@ -292,6 +292,9 @@ add_to_apps_screen = [
 after_install = "iranian_erpnext_hr.setup.install.after_install"
 after_migrate = ["iranian_erpnext_hr.setup.install.after_migrate"]
 
+# what payroll still owes the books before rahparvaz closes a fiscal year (design 15.4, I2)
+rahparvaz_year_end_checks = ["iranian_erpnext_hr.payroll.year_end.year_end_problems"]
+
 extend_doctype_class = {
 	"Salary Slip": ["iranian_erpnext_hr.hrms_adapter.salary_slip.SalarySlipExtension"],
 	"Payroll Entry": ["iranian_erpnext_hr.hrms_adapter.payroll_entry.PayrollEntryExtension"],

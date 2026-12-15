@@ -59,6 +59,15 @@ EMPLOYEE = (
 		no_copy=1,
 		description="A tax status begins and ends with a Jalali month.",
 	),
+	field(
+		"ir_tax_reliefs",
+		"Table",
+		"Tax Reliefs",
+		options="Employee Tax Relief",
+		no_copy=1,
+		description="A tax group or exemption the person has, from and to a Jalali month. What it does is in the salary "
+		"tax parameters of the year.",
+	),
 	field("ir_dependants_section", "Section Break", "Family"),
 	field("ir_dependants", "Table", "Family Members", options="Employee Dependant", no_copy=1),
 	field("ir_hard_job_section", "Section Break", "Hard and Harmful Job", collapsible=1),
@@ -69,6 +78,16 @@ EMPLOYEE = (
 		options="Employee Hard Job Period",
 		no_copy=1,
 		description="A full week has 36 hours, and overtime is not allowed.",
+	),
+	field("ir_cost_section", "Section Break", "Cost Split", collapsible=1),
+	field(
+		"ir_cost_splits",
+		"Table",
+		"Cost Split",
+		options="Employee Cost Split",
+		no_copy=1,
+		description="Only for somebody whose cost is shared between cost centers, from and to a Jalali month; the shares "
+		"of a month add up to 100. Without it the cost goes to the work site's cost center.",
 	),
 )
 # the tab follows the last field of the Profile tab, which is before Exit
@@ -117,8 +136,18 @@ JOURNAL_ENTRY = (
 )
 
 
-# leave, attendance and shifts (design 12)
+# leave, attendance and shifts (design 12); the job code of a designation (15.4, P3)
 OTHERS = {
+	"Designation": (
+		field(
+			"ir_sso_job_code",
+			"Data",
+			"Job Code in the Insurance List",
+			insert_after="designation_name",
+			description="From the Social Security Organization's list of jobs. People of this designation without a code of "
+			"their own are listed with it.",
+		),
+	),
 	"Leave Type": (
 		field(
 			"ir_paid_by_sso",

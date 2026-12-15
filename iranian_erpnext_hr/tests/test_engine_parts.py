@@ -86,3 +86,60 @@ class TestExplain(unittest.TestCase):
 		self.assertEqual(explain(result.lines[0], lambda text: words[text]), "31 روز × 5,541,850")
 		insurance = next(line for line in result.lines if line.item == "SSO_EE")
 		self.assertTrue(explain(insurance).startswith("7% of 223,797,350"))
+
+
+class TestTaxReliefs(unittest.TestCase):
+	"""Design 15.4, P1: an exempt amount comes off the taxable pay; no tax and a reduction apply to the tax."""
+
+	def setUp(self):
+		from iranian_erpnext_hr.engine import model as m
+
+		self.m = m
+		self.parameters = m.TaxParameters(
+			brackets=(m.Bracket(120_000_000, Fraction(1, 10)), m.Bracket(240_000_000, Fraction(1, 5))),
+			eid_part=Fraction(0),
+			non_cash_part=Fraction(0),
+			other_employer_rate=Fraction(1, 10),
+		)
+
+	def relief(self, effect, combinable=False, **values):
+		return self.m.TaxRelief(kind=f"_Test {effect}", effect=effect, combinable=combinable, **values)
+
+	def tax(self, taxable, reliefs=(), status=None, months=1):
+		from iranian_erpnext_hr.engine.tax import tax_of
+
+		return tax_of(taxable, status or self.m.MAIN_EMPLOYER, self.parameters, months, reliefs)
+
+	def test_each_effect(self):
+		m = self.m
+		self.assertEqual(self.tax(30_000_000), 3_000_000)  # a month: 10% from 10m to 20m, 20% above
+		self.assertEqual(self.tax(30_000_000, (self.relief(m.NO_TAX),)), 0)
+		self.assertEqual(self.tax(30_000_000, (self.relief(m.REDUCED, rate=Fraction(1, 2)),)), 1_500_000)
+		self.assertEqual(self.tax(30_000_000, (self.relief(m.EXEMPT_UP_TO, amount=10_000_000),)), 1_000_000)
+		# half a month leaves half the amount free
+		self.assertEqual(
+			self.tax(15_000_000, (self.relief(m.EXEMPT_UP_TO, amount=10_000_000),), months=Fraction(1, 2)),
+			self.tax(10_000_000, months=Fraction(1, 2)),
+		)
+		# another employer's flat rate is reduced too
+		self.assertEqual(
+			self.tax(30_000_000, (self.relief(m.REDUCED, rate=Fraction(1, 2)),), status=m.OTHER_EMPLOYER),
+			1_500_000,
+		)
+
+	def test_together_only_when_both_allow_it(self):
+		from iranian_erpnext_hr.engine.errors import CalculationError
+
+		m = self.m
+		free = self.relief(m.EXEMPT_UP_TO, amount=10_000_000)
+		half = self.relief(m.REDUCED, rate=Fraction(1, 2))
+		with self.assertRaises(CalculationError):
+			self.tax(30_000_000, (free, half))
+		free, half = (
+			self.relief(m.EXEMPT_UP_TO, True, amount=10_000_000),
+			self.relief(m.REDUCED, True, rate=Fraction(1, 2)),
+		)
+		self.assertEqual(self.tax(30_000_000, (free, half)), 500_000)
+		# how two reductions apply together is not settled (D20)
+		with self.assertRaises(CalculationError):
+			self.tax(30_000_000, (half, self.m.TaxRelief("_Test Other", m.REDUCED, Fraction(1, 4), 0, True)))

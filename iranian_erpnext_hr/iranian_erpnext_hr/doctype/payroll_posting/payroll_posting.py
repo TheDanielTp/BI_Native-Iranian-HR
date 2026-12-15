@@ -17,6 +17,10 @@ SOURCES = ("payroll_entry", "employee_settlement", "payroll_provision")
 class PayrollPosting(Document):
 	"""Of a month (its Payroll Entry), of a settlement, or of a provision."""
 
+	def onload(self):
+		# rahparvaz refuses this date without a reason from the role that may change locked periods (design 15.4, I1)
+		self.set_onload("locked", v.locked(self.company, self.posting_date))
+
 	def validate(self):
 		if len([field for field in SOURCES if self.get(field)]) != 1:
 			frappe.throw(_("A posting is of a Payroll Entry, an Employee Settlement or a Payroll Provision."))
@@ -39,11 +43,14 @@ class PayrollPosting(Document):
 		self.check_permission("write")
 		self.set_month()
 		vouchers = self.build()
+		warnings = []
 		if not self.problems:
-			self.note(v.check(self, vouchers, self.posting_date, self.remark()))
+			self.note(v.check(self, vouchers, self.posting_date, self.remark(), warnings))
+		ok = not self.problems
+		self.note(warnings)  # shown with the problems, but they do not stop the posting (design 15.4, I3)
 		self.checked_on = now_datetime()
 		self.save()
-		return not self.problems
+		return ok
 
 	@property
 	def settlement(self):
@@ -126,6 +133,7 @@ class PayrollPosting(Document):
 
 	def before_cancel(self):
 		"""Wages paid, withholdings remitted or lists filed for the month stand on this posting; an advance does not."""
+		v.refuse_locked_cancel(self, [row.journal_entry for row in self.vouchers])
 		if self.employee_settlement:
 			return self.refuse_settlement_cancel()
 		if self.payroll_provision:
@@ -187,7 +195,7 @@ class PayrollPosting(Document):
 			)
 
 	def on_cancel(self):
-		v.cancel([row.journal_entry for row in self.vouchers])
+		v.cancel([row.journal_entry for row in self.vouchers], self)
 		if self.employee_settlement:
 			provisions.remember_usage(self.settlement, {})
 		elif self.payroll_entry:

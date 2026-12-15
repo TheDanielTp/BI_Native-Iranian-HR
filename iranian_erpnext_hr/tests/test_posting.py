@@ -288,6 +288,182 @@ class TestPosting(PostingCase):
 		self.assertEqual(frappe.db.get_value("Payroll Month", posting.payroll_month, "status"), "Approved")
 		self.assertEqual(self.balance(a.payable), 0)
 
+	def test_a_locked_month_needs_a_reason(self):
+		"""Design 15.4, I1: rahparvaz refuses a date in a permanent range; the changer posts there with a reason."""
+		from rahparvaz.register import core, lock
+
+		enabled = core.enabled()
+		frappe.db.set_single_value("Voucher Register Settings", "enabled", 1)
+		try:
+			month = fx.run_month(COMPANY, MONTH)
+			posting = frappe.get_doc("Payroll Posting", draft.find(slips.entry_of(month), 0))
+			counter = lock._counter(COMPANY, f"_Test {ABBR} 1470")
+			frappe.db.set_value(lock.COUNTER, counter, lock.LOCK_FIELD, MONTH.end)
+			self.assertTrue(v.locked(COMPANY, posting.posting_date))
+			# somebody who may not change locked periods
+			with patch.object(v, "may_post_locked", return_value=False):
+				self.assertFalse(posting.check())
+				self.assertIn("with a reason", posting.problems[0].message)
+				with self.assertRaises(frappe.ValidationError):
+					posting.submit()
+			self.assert_nothing_in_the_ledger()
+			# the changer without a reason
+			posting.reload()
+			self.assertFalse(posting.check())
+			self.assertIn("reason", posting.problems[0].message)
+			# the changer with a reason: posted on its own date, Permanent at once, the reason in the register
+			posting.reload()
+			posting.lock_reason = "A late correction of the month"
+			posting.save()
+			self.assertTrue(posting.check())
+			posting.submit()
+			entry = posting.vouchers[0].journal_entry
+			self.assertEqual(
+				str(frappe.db.get_value("Journal Entry", entry, "posting_date")), str(posting.posting_date)
+			)
+			register = core.entry_of("Journal Entry", entry)
+			self.assertEqual(frappe.db.get_value(core.ENTRY, register.name, "status"), "Permanent")
+			self.assertIn("A late correction", frappe.db.get_value(core.ENTRY, register.name, "trail"))
+			# cancelling there needs the reason too
+			posting.db_set("lock_reason", "")
+			with self.assertRaises(frappe.ValidationError):
+				posting.cancel()
+			posting.reload()
+			posting.db_set("lock_reason", "Posted twice")
+			posting.cancel()
+			self.assertEqual(frappe.db.get_value("Journal Entry", entry, "docstatus"), 2)
+		finally:
+			frappe.db.set_single_value("Voucher Register Settings", "enabled", enabled)
+			frappe.flags.register_reason = None
+
+	def test_a_tax_relief(self):
+		"""Design 15.4, P1: a relief of the person, with what the year's parameters say it does."""
+		for title in ("_Test Relief Group", "_Test Relief Unknown"):
+			if not frappe.db.exists("Salary Tax Relief Kind", title):
+				frappe.get_doc(
+					{"doctype": "Salary Tax Relief Kind", "title": title, "category": "Tax Group"}
+				).insert()
+		fx.make_parameter_set(
+			"Salary Tax",
+			MONTH.start,
+			issued_on=add_days(MONTH.start, 1),
+			reliefs=[{"relief_kind": "_Test Relief Group", "effect": "No Tax"}],
+		)
+		frappe.db.savepoint("relief")
+		taxed, relieved = self.employees[1], self.employees[0]
+		person = frappe.get_doc("Employee", relieved)
+		# a relief begins and ends with a Jalali month
+		person.append(
+			"ir_tax_reliefs", {"relief_kind": "_Test Relief Group", "from_date": add_days(MONTH.start, 3)}
+		)
+		with self.assertRaises(frappe.ValidationError):
+			person.save()
+		person = frappe.get_doc("Employee", relieved)
+		person.append("ir_tax_reliefs", {"relief_kind": "_Test Relief Group", "from_date": MONTH.start})
+		person.save()
+		self.posted()
+		tax = {line.employee: line.amount for line in self.lines(rules=("tax",))}
+		self.assertTrue(tax.get(taxed))
+		self.assertFalse(tax.get(relieved))
+		# a relief the parameters do not know stops the person, with its name
+		frappe.db.rollback(save_point="relief")
+		person = frappe.get_doc("Employee", relieved)
+		person.ir_tax_reliefs = []
+		person.append("ir_tax_reliefs", {"relief_kind": "_Test Relief Unknown", "from_date": MONTH.start})
+		person.save()
+		from iranian_erpnext_hr.payroll import calculation
+
+		month = fx.open_month(COMPANY, MONTH)
+		with self.assertRaises(frappe.ValidationError) as refused:
+			calculation.snapshot_of(relieved, month.name)
+		self.assertIn("_Test Relief Unknown", str(refused.exception))
+
+	def test_a_cost_split(self):
+		"""Design 15.4, P4: a person's cost is shared between cost centers; balances carry none."""
+		a, shared = self.accounts, self.employees[2]
+		head = frappe.get_cached_value("Payroll Site", self.head, "cost_center")
+		person = frappe.get_doc("Employee", shared)
+		person.append("ir_cost_splits", {"from_date": MONTH.start, "cost_center": head, "share": 60})
+		person.append(
+			"ir_cost_splits", {"from_date": MONTH.start, "cost_center": self.cost_center, "share": 30}
+		)
+		with self.assertRaises(frappe.ValidationError):
+			person.save()  # 90, not 100
+		person = frappe.get_doc("Employee", shared)
+		person.append("ir_cost_splits", {"from_date": MONTH.start, "cost_center": head, "share": 60})
+		person.append(
+			"ir_cost_splits", {"from_date": MONTH.start, "cost_center": self.cost_center, "share": 40}
+		)
+		person.save()
+		self.posted()
+
+		def cost(site=None, employee=None):
+			return sum(
+				line.amount
+				for line in self.lines(side=("Earning", "Employer"))
+				if (not site or line.site == site) and (not employee or line.employee == employee)
+			)
+
+		def ledger(cost_center):
+			return sum(
+				-self.balance(account, cost_center=cost_center)
+				for account in (a.wages, a.premiums, a.employer, a.plans)
+			)
+
+		moved = ledger(self.cost_center) - cost(self.other)
+		self.assertAlmostEqual(moved, cost(employee=shared) * 0.4, delta=10)
+		self.assertEqual(ledger(head) + ledger(self.cost_center), cost())
+		self.assertEqual(self.balance(a.payable, party=shared), self.net(shared))
+
+	def test_the_dry_run_names_nature_warnings(self):
+		"""Design 15.4, I3: what rahparvaz's nature control only warns about is listed by the check; it stops nothing."""
+		from rahparvaz.accounting import nature
+
+		payable = self.accounts.payable
+		frappe.db.set_value(
+			"Account", payable, {nature.NATURE_FIELD: nature.DEBIT, nature.CONTROL_FIELD: nature.WARN}
+		)
+		nature.clear_cache()
+		try:
+			month = fx.run_month(COMPANY, MONTH)
+			posting = frappe.get_doc("Payroll Posting", draft.find(slips.entry_of(month), 0))
+			self.assertTrue(posting.check())
+			warnings = [row.message for row in posting.problems]
+			self.assertTrue(warnings)
+			self.assertTrue(all("warning" in message for message in warnings), warnings)
+			self.assertTrue(any(payable in message for message in warnings), warnings)
+			self.assert_nothing_in_the_ledger()
+			posting.reload()
+			posting.submit()
+			self.assertEqual(month.reload().status, "Posted")
+		finally:
+			nature.clear_cache()
+
+	def test_year_end_needs_the_months_posted(self):
+		"""Design 15.4, I2: rahparvaz's year end is stopped by what payroll still owes the books, under the app's title."""
+		from rahparvaz.year_end import closing
+
+		from iranian_erpnext_hr.payroll import year_end
+
+		if not frappe.db.exists("Fiscal Year", f"_Test {ABBR} 1471"):
+			make_jalali_year(f"_Test {ABBR} 1471", 1471, [COMPANY])
+		doc = frappe._dict(
+			company=COMPANY, fiscal_year=f"_Test {ABBR} 1470", next_fiscal_year=f"_Test {ABBR} 1471"
+		)
+		month = fx.run_month(COMPANY, MONTH)
+		problems = closing.hooked_problems(doc)
+		self.assertTrue(
+			any(month.name in problem and problem.startswith("Iranian ERPNext HR: ") for problem in problems),
+			problems,
+		)
+		posting = frappe.get_doc("Payroll Posting", draft.find(slips.entry_of(month), 0))
+		posting.submit()
+		self.assertEqual(year_end.year_end_problems(doc), [])
+		# a kind the company provides for needs a provision in the year's last month
+		frappe.db.set_value("Payroll Company Settings", COMPANY, "eid_provision", "Yearly")
+		frappe.clear_document_cache("Payroll Company Settings", COMPANY)
+		self.assertEqual(len(year_end.year_end_problems(doc)), 1)
+
 	def test_vouchers_of_ninety_rows_or_less_that_balance(self):
 		_month, posting = self.posted(MAX_ROWS=8)
 		self.assertGreater(len(posting.vouchers), 1)

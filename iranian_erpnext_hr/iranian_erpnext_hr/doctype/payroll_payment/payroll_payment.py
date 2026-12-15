@@ -29,6 +29,10 @@ ALL, PERCENT, EACH, LIMIT, BY_HAND = (
 
 
 class PayrollPayment(Document):
+	def onload(self):
+		# rahparvaz refuses this date without a reason from the role that may change locked periods (design 15.4, I1)
+		self.set_onload("locked", v.locked(self.company, self.payment_date))
+
 	# ---- filling in
 
 	@frappe.whitelist()
@@ -266,6 +270,9 @@ class PayrollPayment(Document):
 	# ---- cancel and returns
 
 	def before_cancel(self):
+		v.refuse_locked_cancel(
+			self, [*[row.journal_entry for row in self.vouchers], *[row.return_voucher for row in self.rows]]
+		)
 		for row in self.rows:
 			if row.plan and frappe.db.get_value("Payroll Deduction Plan", row.plan, "docstatus") == 1:
 				plan = frappe.get_doc("Payroll Deduction Plan", row.plan)
@@ -274,7 +281,7 @@ class PayrollPayment(Document):
 
 	def on_cancel(self):
 		returns = [row.return_voucher for row in self.rows if row.return_voucher]
-		v.cancel([*[row.journal_entry for row in self.vouchers], *returns])
+		v.cancel([*[row.journal_entry for row in self.vouchers], *returns], self)
 
 	@frappe.whitelist()
 	def return_rows(self, rows: list):

@@ -8,6 +8,7 @@ person on two contract rows of one workshop is split where the calculation split
 from fractions import Fraction
 
 from frappe import _
+from frappe.utils import getdate
 
 from iranian_erpnext_hr.engine import model as m
 from iranian_erpnext_hr.engine.rounding import to_rial
@@ -36,7 +37,21 @@ REQUIRED = (
 	("birth_date", "Birth Date"),
 	("gender", "Sex"),
 	("job_title", "Job Title"),
+	("job_code", "Job Code"),
 )
+
+
+OVERDUE_THIS_YEAR, OVERDUE_EARLIER = "Overdue to This Year", "Overdue to Earlier Years"
+
+
+def overdue_kind(kind, year, today=None):
+	"""How the SSO sorts a supplementary list: what later records added to a month of this Jalali year, or of an earlier
+	one (design 15.4, P2). A main list is the month's own and is not overdue."""
+	if kind == MAIN:
+		return None
+	from rahparvaz.localization.calendar import to_jalali
+
+	return OVERDUE_EARLIER if year < to_jalali(getdate(today)).year else OVERDUE_THIS_YEAR
 
 
 def build(doc):
@@ -213,7 +228,7 @@ class Builder:
 			"gender": person.gender,
 			"nationality": person.ir_nationality,
 			"job_title": person.ir_sso_job_title or person.designation,
-			"job_code": person.ir_sso_job_code,
+			"job_code": self.people.job_code(person),
 			"start_date": c.day(self.start, first_day) if first_day else None,
 			"end_date": c.end_of_work(person, self.start, self.end),
 			**row,

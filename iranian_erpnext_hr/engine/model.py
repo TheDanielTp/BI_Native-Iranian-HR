@@ -142,6 +142,7 @@ DAILY, HOURLY, FEE = "daily", "hourly", "fee"
 PER_DAY, PER_MONTH = "day", "month"
 INSURED, OTHER_FUND, RETIRED, INSURANCE_EXEMPT = "insured", "other_fund", "retired", "exempt"
 MAIN_EMPLOYER, OTHER_EMPLOYER, EXEMPT_PERSON = "main", "other", "exempt"
+NO_TAX, REDUCED, EXEMPT_UP_TO = "no_tax", "reduced", "exempt_up_to"
 MORNING_EVENING, ALL_THREE, WITH_NIGHT = "morning_evening", "all_three", "with_night"
 
 
@@ -254,6 +255,17 @@ class EarlierInsurance:
 
 
 @dataclass(frozen=True)
+class TaxRelief:
+	"""A salary-tax relief of the person in this month, with what the parameters of the period say it does (15.4, P1)."""
+
+	kind: str
+	effect: str  # NO_TAX, REDUCED or EXEMPT_UP_TO
+	rate: Fraction = Fraction(0)  # REDUCED: the part of the tax that is not withheld
+	amount: int = 0  # EXEMPT_UP_TO: a whole month
+	combinable: bool = False
+
+
+@dataclass(frozen=True)
 class EarlierTax:
 	"""How an earlier month was taxed. ``months`` is how many months the taxable pay covers: 1 for a month alone."""
 
@@ -264,6 +276,7 @@ class EarlierTax:
 	months: Fraction
 	parameters: TaxParameters
 	status: str = MAIN_EMPLOYER
+	reliefs: tuple[TaxRelief, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -327,6 +340,7 @@ class Snapshot:
 	segments: tuple[Segment, ...]
 	workshops: dict[str, Workshop]
 	tax_status: str = MAIN_EMPLOYER
+	tax_reliefs: tuple[TaxRelief, ...] = ()
 	given: tuple[Given, ...] = ()
 	differences: tuple[Difference, ...] = ()
 	earlier_insurance: tuple[EarlierInsurance, ...] = ()

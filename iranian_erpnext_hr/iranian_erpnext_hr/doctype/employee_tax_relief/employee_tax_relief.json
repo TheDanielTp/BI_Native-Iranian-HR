@@ -1,0 +1,56 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "relief_kind",
+  "from_date",
+  "to_date",
+  "document"
+ ],
+ "fields": [
+  {
+   "fieldname": "relief_kind",
+   "fieldtype": "Link",
+   "label": "Relief",
+   "options": "Salary Tax Relief Kind",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "document",
+   "fieldtype": "Data",
+   "label": "Document",
+   "in_list_view": 1,
+   "description": "Number and date of the document that proves it."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Employee Tax Relief",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

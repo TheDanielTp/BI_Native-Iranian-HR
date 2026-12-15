@@ -51,6 +51,7 @@ def of_month(employee, payroll_month, month):
 					months=Fraction(result.tax_months) if months is None else months,
 					parameters=snapshot.tax_parameters,
 					status=snapshot.tax_status,
+					reliefs=snapshot.tax_reliefs,
 				)
 			)
 	return {

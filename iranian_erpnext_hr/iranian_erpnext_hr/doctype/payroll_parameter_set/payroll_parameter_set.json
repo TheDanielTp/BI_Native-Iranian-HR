@@ -44,6 +44,8 @@
   "non_cash_twelfths",
   "column_tax_limits",
   "other_employer_rate",
+  "section_tax_reliefs",
+  "reliefs",
   "section_record",
   "submitted_on",
   "column_record",
@@ -280,6 +282,19 @@
    "label": "Flat Rate for Other Employers"
   },
   {
+   "fieldname": "section_tax_reliefs",
+   "fieldtype": "Section Break",
+   "label": "Reliefs",
+   "depends_on": "eval:doc.subject=='Salary Tax'",
+   "description": "What each relief kind does in this period. A person with a relief that is not here is not calculated."
+  },
+  {
+   "fieldname": "reliefs",
+   "fieldtype": "Table",
+   "label": "Reliefs",
+   "options": "Payroll Tax Relief"
+  },
+  {
    "fieldname": "section_record",
    "fieldtype": "Section Break"
   },
@@ -308,7 +323,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-14 10:00:00.000000",
+ "modified": "2026-12-15 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Parameter Set",

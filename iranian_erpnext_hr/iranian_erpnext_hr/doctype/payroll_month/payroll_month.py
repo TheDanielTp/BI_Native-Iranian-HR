@@ -5,6 +5,9 @@ from frappe.utils import cint, get_link_to_form, getdate
 
 from iranian_erpnext_hr.hrms_adapter.switch import is_enabled
 from iranian_erpnext_hr.payroll import locks, month, run
+from iranian_erpnext_hr.posting import vouchers
+
+POSTED_OR_LATER = (locks.POSTED, locks.FILED, locks.CLOSED)
 
 
 class PayrollMonth(Document):
@@ -75,6 +78,8 @@ def get_checklist(name: str) -> dict:
 		"trial": doc.is_trial,
 		"is_last": not later,
 		"payment_month": next((row.name for row in later if row.status == locks.OPEN), None),
+		# accounting has locked the month end: its posting needs a reason from the role that may change it (15.4, I1)
+		"locked": vouchers.locked(doc.company, doc.end_date) if doc.status not in POSTED_OR_LATER else None,
 	}
 
 

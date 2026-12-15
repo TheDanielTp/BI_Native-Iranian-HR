@@ -11,6 +11,7 @@
   "contract_number",
   "client",
   "project",
+  "commission_rate",
   "section_dates",
   "from_date",
   "column_dates",
@@ -68,6 +69,12 @@
    "fieldtype": "Link",
    "label": "Project",
    "options": "Project"
+  },
+  {
+   "fieldname": "commission_rate",
+   "fieldtype": "Percent",
+   "label": "Commission Rate",
+   "description": "For a contractor's workshop (پورسانتاژ). Carried to the insurance lists of this row; how the SSO applies it waits for the official file format (D7)."
   },
   {
    "fieldname": "section_dates",

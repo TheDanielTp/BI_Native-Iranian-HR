@@ -1353,3 +1353,62 @@ Insurance and Tax,بیمه و مالیات
 Payroll Setup,تنظیمات حقوق و دستمزد
 Group Headcount and Cost,تعداد و هزینهٔ نیروی گروه
 Statutory Check,کنترل لیست‌های قانونی
+"The tax reliefs {0} do not apply together. End one of them, or say in the salary tax parameters that they apply with other reliefs.",معافیت‌های مالیاتی {0} با هم اعمال نمی‌شوند. یکی را پایان دهید، یا در پارامترهای مالیات حقوق مشخص کنید که با معافیت‌های دیگر اعمال می‌شوند.
+Two tax reliefs reduce the tax: {0}. How they apply together is not settled.,دو معافیت مالیات را کاهش می‌دهند: {0}. نحوهٔ اعمال هم‌زمان آن‌ها هنوز روشن نیست.
+{0} is in the reliefs twice.,{0} دو بار در معافیت‌ها آمده است.
+{0}: enter the reduction.,{0}: درصد کاهش را وارد کنید.
+{0}: enter the amount exempt a month.,{0}: مبلغ معاف ماهانه را وارد کنید.
+{0} The posting of this month will need a reason from the role that may change locked periods.,{0} ثبت سند این ماه به دلیلی از سوی نقشی نیاز دارد که اجازهٔ تغییر دوره‌های قطعی را دارد.
+{0} The posting of this month needs a reason from the role that may change locked periods.,{0} ثبت سند این ماه به دلیلی از سوی نقشی نیاز دارد که اجازهٔ تغییر دوره‌های قطعی را دارد.
+{0}: a share is more than 0 and at most 100.,{0}: سهم باید بیشتر از ۰ و حداکثر ۱۰۰ باشد.
+{0}: {1} is not a cost center of {2}.,{0}: {1} مرکز هزینهٔ {2} نیست.
+"{0}: the shares from {1} add up to {2}, not 100.",{0}: جمع سهم‌ها از {1} برابر {2} است، نه ۱۰۰.
+"{0} Only {1} can post there, with a reason.",{0} فقط {1} می‌تواند در آن تاریخ، با ذکر دلیل، سند ثبت کند.
+{0} Give the reason for posting or cancelling in a locked period.,{0} دلیل ثبت یا لغو سند در دورهٔ قطعی را بنویسید.
+"The tax reliefs of {0} change within the tax year ({1}). Year to date, the whole year would be taxed under the reliefs of this month; how such a year is taxed is not settled (D20).",معافیت‌های مالیاتی {0} در میانهٔ سال مالیاتی تغییر می‌کند ({1}). در روش تجمعی، مالیات کل سال با معافیت‌های این ماه محاسبه می‌شد؛ نحوهٔ محاسبهٔ چنین سالی هنوز روشن نیست (D20).
+The salary tax parameters {0} do not say what {1} does.,پارامترهای مالیات حقوق {0} اثر {1} را مشخص نکرده‌اند.
+Locked Period,دورهٔ قطعی
+Employee Cost Split,تسهیم هزینهٔ کارمند
+Empty: the work site's project.,خالی: پروژهٔ محل خدمت.
+Employee Tax Relief,معافیت مالیاتی کارمند
+Relief,معافیت
+"A supplementary list has what later calculations added to the month: of this Jalali year, or of an earlier one.",لیست مکمل آنچه محاسبات بعدی به ماه افزوده‌اند را دارد: از همین سال شمسی یا از سال‌های قبل.
+Overdue,معوقه
+Overdue to This Year,معوقهٔ سال جاری
+Overdue to Earlier Years,معوقهٔ سال‌های قبل
+Commission Rate,نرخ پورسانتاژ
+Of the contract row. How the SSO applies it waits for the official file format (D7).,از ردیف پیمان. نحوهٔ اعمال آن در سازمان تأمین اجتماعی منتظر قالب رسمی فایل است (D7).
+For a contractor's workshop (پورسانتاژ). Carried to the insurance lists of this row; how the SSO applies it waits for the official file format (D7).,برای کارگاه پیمانکاری (پورسانتاژ). به لیست‌های بیمهٔ این ردیف منتقل می‌شود؛ نحوهٔ اعمال آن در سازمان تأمین اجتماعی منتظر قالب رسمی فایل است (D7).
+Reliefs,معافیت‌ها
+What each relief kind does in this period. A person with a relief that is not here is not calculated.,اثر هر نوع معافیت در این دوره. کسی که معافیتی دارد که اینجا نیامده، محاسبه نمی‌شود.
+Reason for a Locked Period,دلیل ثبت در دورهٔ قطعی
+"Only when the date falls in a period that accounting has made permanent, or in a closed year. Only the role that may change such periods can post or cancel there; the reason goes to the voucher register.",فقط وقتی تاریخ در دوره‌ای باشد که حسابداری قطعی کرده، یا در سال بسته‌شده. فقط نقشی که اجازهٔ تغییر چنین دوره‌هایی را دارد می‌تواند آنجا سند ثبت یا لغو کند؛ دلیل در دفتر شمارهٔ اسناد ثبت می‌شود.
+Payroll Tax Relief,معافیت مالیات حقوق
+Effect,اثر
+No Tax,بدون مالیات
+Tax Reduced by a Percentage,کاهش مالیات به درصد
+Exempt up to an Amount a Month,معافیت تا مبلغی در ماه
+Reduction,کاهش
+Exempt a Month,معاف در ماه
+For a whole month; a part month takes the same part of it.,برای یک ماه کامل؛ ماه ناقص به همان نسبت.
+With Other Reliefs,با معافیت‌های دیگر
+Only when the law lets this relief apply together with another one. Two reliefs apply together only if both allow it.,فقط وقتی قانون اجازه دهد این معافیت با معافیت دیگری هم‌زمان اعمال شود. دو معافیت فقط وقتی با هم اعمال می‌شوند که هر دو اجازه دهند.
+Salary Tax Relief Kind,نوع معافیت مالیات حقوق
+A tax group is a kind of person the law treats in its own way; an exemption is a kind of income or person exempt by a law.,گروه مالیاتی گروهی از اشخاص است که قانون با آن‌ها رفتار ویژه دارد؛ معافیت نوعی درآمد یا شخص است که به حکم قانون معاف است.
+Tax Group,گروه مالیاتی
+Code in the Tax List,کد در لیست مالیات
+Only when the official list format asks for one (D7).,فقط وقتی قالب رسمی لیست آن را بخواهد (D7).
+Legal Basis,مبنای قانونی
+"The law and article, as the company's advisor confirmed it. What the relief does is in the salary tax parameters of each year.",قانون و ماده، آن‌گونه که مشاور شرکت تأیید کرده است. اثر معافیت در پارامترهای مالیات حقوق هر سال آمده است.
+Tax Reliefs,معافیت‌های مالیاتی
+Cost Split,تسهیم هزینه
+"A tax group or exemption the person has, from and to a Jalali month. What it does is in the salary tax parameters of the year.",گروه مالیاتی یا معافیتی که شخص دارد، از ابتدای یک ماه شمسی تا پایان یک ماه شمسی. اثر آن در پارامترهای مالیات حقوق همان سال آمده است.
+"Only for somebody whose cost is shared between cost centers, from and to a Jalali month; the shares of a month add up to 100. Without it the cost goes to the work site's cost center.",فقط برای کسی که هزینه‌اش میان چند مرکز هزینه تقسیم می‌شود، از ابتدای یک ماه شمسی تا پایان یک ماه شمسی؛ جمع سهم‌های هر ماه ۱۰۰ است. بدون آن، هزینه به مرکز هزینهٔ محل خدمت می‌رود.
+From the Social Security Organization's list of jobs. People of this designation without a code of their own are listed with it.,از فهرست مشاغل سازمان تأمین اجتماعی. کسانی که این سمت را دارند و کد شغل خودشان را ندارند، با این کد در لیست می‌آیند.
+The payroll month {0} is {1}. Post it before the year is closed.,ماه حقوق {0} در وضعیت {1} است. پیش از بستن سال، سند آن را ثبت کنید.
+The settlement {0} of {1} is a draft.,تسویه‌حساب {0} مربوط به {1} پیش‌نویس است.
+The provision {0} is a draft.,ذخیرهٔ {0} پیش‌نویس است.
+There is no {0} provision from {1} to {2}.,از {1} تا {2} ذخیرهٔ {0} ثبت نشده است.
+The settlement {0} of {1} is not posted.,سند تسویه‌حساب {0} مربوط به {1} ثبت نشده است.
+The provision {0} is not posted.,سند ذخیرهٔ {0} ثبت نشده است.
+"Voucher {0}, warning: {1}",سند {0}، هشدار: {1}

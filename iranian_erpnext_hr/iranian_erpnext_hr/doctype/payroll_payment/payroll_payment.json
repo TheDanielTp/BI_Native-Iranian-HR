@@ -11,6 +11,7 @@
   "recovery_months",
   "column_payment",
   "payment_date",
+  "lock_reason",
   "paid_from",
   "reference",
   "section_amount",
@@ -79,6 +80,14 @@
    "reqd": 1,
    "in_list_view": 1,
    "default": "Today"
+  },
+  {
+   "fieldname": "lock_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for a Locked Period",
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "description": "Only when the date falls in a period that accounting has made permanent, or in a closed year. Only the role that may change such periods can post or cancel there; the reason goes to the voucher register."
   },
   {
    "fieldname": "paid_from",

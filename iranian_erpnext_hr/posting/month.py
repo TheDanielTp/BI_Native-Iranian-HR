@@ -1,8 +1,13 @@
 """The vouchers of a month's payroll, built from its approved calculation records (design 9.1)."""
 
+from fractions import Fraction
+
 import frappe
 from frappe import _
+from frappe.utils import getdate
 
+from iranian_erpnext_hr.engine import rounding
+from iranian_erpnext_hr.personnel import periods
 from iranian_erpnext_hr.posting import accounts as a
 from iranian_erpnext_hr.posting import vouchers as v
 from iranian_erpnext_hr.records import ACTIVE, LINE, RECORD
@@ -44,16 +49,47 @@ def records(payroll_month=None, settlement=None, posted_settlements=False):
 	return found
 
 
-FIELDS = ["name", "employee", "employee_name", "site", "policy", "net_pay", "salary_slip", "settlement"]
+FIELDS = [
+	"name",
+	"employee",
+	"employee_name",
+	"site",
+	"policy",
+	"net_pay",
+	"salary_slip",
+	"settlement",
+	"payroll_month",
+]
+
+
+class Splits:
+	"""The cost split of each person (design 15.4, P4): [(cost center, project, share)] of a month, or none."""
+
+	def __init__(self):
+		self.rows = {}
+
+	def of(self, employee, payroll_month=None, day=None):
+		if not (payroll_month or day):
+			return []
+		if employee not in self.rows:
+			self.rows[employee] = frappe.get_all(
+				"Employee Cost Split",
+				{"parent": employee, "parenttype": "Employee", "parentfield": "ir_cost_splits"},
+				["from_date", "to_date", "cost_center", "project", "share"],
+				order_by="idx asc",
+			)
+		day = getdate(day or frappe.get_cached_value("Payroll Month", payroll_month, "start_date"))
+		return [row for row in self.rows[employee] if periods.covers(row, day)]
 
 
 def build(company, payroll_month=None, found=None, usage=None):
 	"""([voucher rows], problems) of a month, or of the records given. ``usage`` is {rule: amount} taken from provisions."""
 	resolver = a.Accounts(company)
 	tafsili = v.Tafsili(company)
+	splits = Splits()
 	people = []
 	for record in records(payroll_month) if found is None else found:
-		rows = person_rows(resolver, tafsili, record, usage or {})
+		rows = person_rows(resolver, tafsili, record, usage or {}, splits)
 		if rows is not None:
 			people.append(rows)
 	problems = list(resolver.problems)
@@ -62,8 +98,9 @@ def build(company, payroll_month=None, found=None, usage=None):
 	return [list(rows.lines()) for rows in v.group(people)], problems
 
 
-def person_rows(resolver, tafsili, record, usage=None):
+def person_rows(resolver, tafsili, record, usage=None, splits=None):
 	rows = v.Rows()
+	split = (splits or Splits()).of(record.employee, record.get("payroll_month"))
 	label = record.employee_name or record.employee
 	failures = resolver.failures
 	usage = dict(usage or {})
@@ -81,6 +118,7 @@ def person_rows(resolver, tafsili, record, usage=None):
 				record.employee,
 				line.salary_component,
 				cost[0] if cost else debit,
+				split,
 			)
 	target = resolver.wages(record.site, record.employee)
 	if target and record.net_pay:
@@ -107,18 +145,31 @@ def person_rows(resolver, tafsili, record, usage=None):
 	return rows
 
 
-def add(rows, resolver, tafsili, target, debit, credit, site, employee, what, is_cost):
-	"""A cost row carries the site's cost center and project; a balance row carries neither."""
+def add(rows, resolver, tafsili, target, debit, credit, site, employee, what, is_cost, split=()):
+	"""A cost row carries the site's cost center and project, or is shared by the person's cost split; a balance row
+	carries neither."""
 	place = resolver.site(site)
-	cost_center, project = (place.cost_center, place.project) if is_cost else (None, None)
-	layers, problem = tafsili.values(target, employee, cost_center, project)
-	if problem:
-		resolver.problem(
-			_("{0}, {1}: {2}").format(
-				frappe.db.get_value("Employee", employee, "employee_name"), target.account, problem
+	if not is_cost:
+		parts = [(debit, credit, None, None)]
+	elif not split:
+		parts = [(debit, credit, place.cost_center, place.project)]
+	else:
+		weights = [Fraction(str(row.share)) for row in split]
+		parts = [
+			(part_debit, part_credit, row.cost_center, row.project or place.project)
+			for row, part_debit, part_credit in zip(
+				split, rounding.split(debit, weights), rounding.split(credit, weights), strict=True
 			)
-		)
-	rows.add(target, debit, credit, cost_center, project, layers, what)
+		]
+	for part_debit, part_credit, cost_center, project in parts:
+		layers, problem = tafsili.values(target, employee, cost_center, project)
+		if problem:
+			resolver.problem(
+				_("{0}, {1}: {2}").format(
+					frappe.db.get_value("Employee", employee, "employee_name"), target.account, problem
+				)
+			)
+		rows.add(target, part_debit, part_credit, cost_center, project, layers, what)
 
 
 def from_provision(resolver, line, site, record, usage):

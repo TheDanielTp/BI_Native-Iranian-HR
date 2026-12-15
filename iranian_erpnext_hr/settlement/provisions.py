@@ -17,6 +17,7 @@ from iranian_erpnext_hr.engine.errors import CalculationError
 from iranian_erpnext_hr.payroll.month import PayrollMonth
 from iranian_erpnext_hr.personnel import FEES, LABOUR_SUPPLY, terms
 from iranian_erpnext_hr.posting import accounts as a
+from iranian_erpnext_hr.posting import month as posting
 from iranian_erpnext_hr.posting import vouchers as v
 from iranian_erpnext_hr.problems import own_messages
 from iranian_erpnext_hr.settlement import PROVISION, SETTLEMENT, TERMINATION
@@ -202,6 +203,7 @@ def build_posting(doc):
 	resolver = a.Accounts(doc.company)
 	tafsili = v.Tafsili(doc.company)
 	component = item_of(doc)
+	splits = posting.Splits()
 	people_rows = []
 	for row in doc.rows:
 		if not row.difference:
@@ -211,17 +213,16 @@ def build_posting(doc):
 		liability = resolver.find(site, a.CREDIT, a.PROVISION_LIABILITY, component)
 		if not (expense and liability):
 			continue
-		place = resolver.site(site)
 		rows = v.Rows()
 		amount = int(row.difference)
+		split = splits.of(row.employee, day=doc.provision_date)
 		for target, debit, credit, cost in ((expense, amount, 0, True), (liability, 0, amount, False)):
 			if debit < 0 or credit < 0:
 				debit, credit = -credit, -debit
-			cost_center, project = (place.cost_center, place.project) if cost else (None, None)
-			layers, problem = tafsili.values(target, row.employee, cost_center, project)
-			if problem:
-				resolver.problem(f"{row.employee}: {problem}")
-			rows.add(target, debit, credit, cost_center, project, layers, _(doc.kind))
+			# the expense goes to the site's cost center, or by the person's cost split (design 15.4, P4)
+			posting.add(
+				rows, resolver, tafsili, target, debit, credit, site, row.employee, _(doc.kind), cost, split
+			)
 		people_rows.append(rows)
 	if resolver.problems:
 		return [], list(resolver.problems)

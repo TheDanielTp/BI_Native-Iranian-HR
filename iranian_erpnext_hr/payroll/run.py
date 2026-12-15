@@ -13,6 +13,7 @@ from iranian_erpnext_hr.inputs import amounts, work
 from iranian_erpnext_hr.payroll import calculation, differences, locks
 from iranian_erpnext_hr.payroll.month import PayrollMonth
 from iranian_erpnext_hr.personnel import terms
+from iranian_erpnext_hr.posting import vouchers
 from iranian_erpnext_hr.problems import attempt
 
 IN_BACKGROUND_ABOVE = 30
@@ -157,6 +158,14 @@ class ApproveInputs:
 		month.status = locks.INPUTS_APPROVED
 		locks.mark_outdated(month)
 		note(month, ApproveInputs.label)
+		why = vouchers.locked(month.company, month.end_date)
+		if why:  # a warning only: the changer can still post it with a reason (design 15.4, I1)
+			frappe.msgprint(
+				_(
+					"{0} The posting of this month will need a reason from the role that may change locked periods."
+				).format(why),
+				indicator="orange",
+			)
 
 
 def check_person(employee, month):

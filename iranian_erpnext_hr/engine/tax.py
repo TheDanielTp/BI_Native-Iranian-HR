@@ -29,13 +29,42 @@ def by_brackets(taxable, parameters, months):
 	return to_rial(tax)
 
 
-def tax_of(taxable, status, parameters, months):
-	taxable = max(taxable, 0)
-	if status == m.EXEMPT_PERSON:
+def relief_exempt(reliefs, months):
+	"""What the reliefs leave free of tax in a taxable amount that covers ``months``."""
+	return to_rial(
+		sum(relief.amount for relief in reliefs if relief.effect == m.EXEMPT_UP_TO) * Fraction(months)
+	)
+
+
+def check_reliefs(reliefs):
+	if len(reliefs) > 1 and not all(relief.combinable for relief in reliefs):
+		raise CalculationError(
+			"The tax reliefs {0} do not apply together. End one of them, or say in the salary tax parameters that "
+			"they apply with other reliefs.",
+			", ".join(relief.kind for relief in reliefs),
+		)
+	if sum(1 for relief in reliefs if relief.effect == m.REDUCED) > 1:
+		# whether two reductions add up or apply one after the other is not settled (D20)
+		raise CalculationError(
+			"Two tax reliefs reduce the tax: {0}. How they apply together is not settled.",
+			", ".join(relief.kind for relief in reliefs if relief.effect == m.REDUCED),
+		)
+
+
+def tax_of(taxable, status, parameters, months, reliefs=()):
+	"""Design 15.4, P1: an exempt amount comes off the taxable pay; no tax, or a reduction, applies to the tax."""
+	check_reliefs(reliefs)
+	taxable = max(taxable - relief_exempt(reliefs, months), 0)
+	if status == m.EXEMPT_PERSON or any(relief.effect == m.NO_TAX for relief in reliefs):
 		return 0
 	if status == m.OTHER_EMPLOYER:
-		return to_rial(taxable * parameters.other_employer_rate)
-	return by_brackets(taxable, parameters, Fraction(months))
+		tax = to_rial(taxable * parameters.other_employer_rate)
+	else:
+		tax = by_brackets(taxable, parameters, Fraction(months))
+	for relief in reliefs:
+		if relief.effect == m.REDUCED:
+			tax = to_rial(tax * (1 - relief.rate))
+	return tax
 
 
 def insurance_part(policy, employee):
@@ -77,10 +106,10 @@ def tax_month(snapshot, items, earned, insurance, premiums):
 		if year.months > snapshot.month - 1:
 			raise CalculationError("The tax year has {0} months before this one.", year.months)
 		taxable, withheld, months = taxable + year.taxable, withheld + year.tax, months + year.months
-	whole = tax_of(taxable, snapshot.tax_status, parameters, months)
+	whole = tax_of(taxable, snapshot.tax_status, parameters, months, snapshot.tax_reliefs)
 	# a year to date can be below what was withheld: it stays in the year and is never paid back here
 	tax.tax = max(whole - withheld, 0)
-	_add_line(items, tax, tax.tax, None, taxable, months, withheld)
+	_add_line(items, tax, tax.tax, None, taxable, months, withheld, snapshot.tax_reliefs)
 
 	then = {(entry.year, entry.month): entry for entry in snapshot.earlier_tax}
 	for month, amount in earlier.items():
@@ -92,16 +121,19 @@ def tax_month(snapshot, items, earned, insurance, premiums):
 			)
 		entry = then[month]
 		taxable = entry.taxable + amount
-		whole = tax_of(taxable, entry.status, entry.parameters, entry.months)
+		whole = tax_of(taxable, entry.status, entry.parameters, entry.months, entry.reliefs)
 		due = max(whole - entry.tax, 0)
 		tax.earlier.append(EarlierTaxed(*month, amount, due))
-		_add_line(items, tax, due, month, taxable, entry.months, entry.tax)
+		_add_line(items, tax, due, month, taxable, entry.months, entry.tax, entry.reliefs)
 	return tax
 
 
-def _add_line(items, tax, amount, month, taxable, months, withheld):
+def _add_line(items, tax, amount, month, taxable, months, withheld, reliefs=()):
 	if amount:
 		inputs = {"taxable": taxable, "months": months, "withheld": withheld}
+		if reliefs:
+			inputs["reliefs"] = ", ".join(relief.kind for relief in reliefs)
+			inputs["relief_exempt"] = relief_exempt(reliefs, months)
 		tax.lines.append(
 			Line(DEDUCTION, items.of_rule(m.TAX).item, amount, m.TAX, month=month, inputs=inputs)
 		)

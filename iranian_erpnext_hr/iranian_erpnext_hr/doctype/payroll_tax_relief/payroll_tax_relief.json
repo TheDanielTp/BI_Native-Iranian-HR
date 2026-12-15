@@ -1,0 +1,72 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "relief_kind",
+  "effect",
+  "rate",
+  "amount",
+  "combinable"
+ ],
+ "fields": [
+  {
+   "fieldname": "relief_kind",
+   "fieldtype": "Link",
+   "label": "Relief",
+   "options": "Salary Tax Relief Kind",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "effect",
+   "fieldtype": "Select",
+   "label": "Effect",
+   "options": "\nNo Tax\nTax Reduced by a Percentage\nExempt up to an Amount a Month",
+   "reqd": 1,
+   "in_list_view": 1,
+   "columns": 3
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Percent",
+   "label": "Reduction",
+   "in_list_view": 1,
+   "columns": 1,
+   "depends_on": "eval:doc.effect=='Tax Reduced by a Percentage'"
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Exempt a Month",
+   "in_list_view": 1,
+   "columns": 2,
+   "depends_on": "eval:doc.effect=='Exempt up to an Amount a Month'",
+   "description": "For a whole month; a part month takes the same part of it."
+  },
+  {
+   "fieldname": "combinable",
+   "fieldtype": "Check",
+   "label": "With Other Reliefs",
+   "in_list_view": 1,
+   "columns": 1,
+   "description": "Only when the law lets this relief apply together with another one. Two reliefs apply together only if both allow it."
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Payroll Tax Relief",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

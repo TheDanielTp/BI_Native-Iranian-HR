@@ -122,6 +122,7 @@ TABLES = (
 	("ir_dependants", "insured_from", "insured_to", ()),
 	("ir_insurance_periods", "from_date", "to_date", ("status",)),
 	("ir_tax_periods", "from_date", "to_date", ("status",)),
+	("ir_tax_reliefs", "from_date", "to_date", ("relief_kind",)),
 	("ir_hard_job_periods", "from_date", "to_date", ()),
 )
 

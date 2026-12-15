@@ -11,6 +11,7 @@
   "contract_row",
   "column_head",
   "kind",
+  "overdue_kind",
   "list_number",
   "status",
   "section_workshop",
@@ -19,6 +20,7 @@
   "employer_name",
   "column_workshop",
   "branch_code",
+  "commission_rate",
   "address",
   "year",
   "month",
@@ -107,6 +109,15 @@
    "description": "A supplementary list adds what later calculations added to the month."
   },
   {
+   "fieldname": "overdue_kind",
+   "fieldtype": "Select",
+   "label": "Overdue",
+   "options": "\nOverdue to This Year\nOverdue to Earlier Years",
+   "read_only": 1,
+   "depends_on": "eval:doc.kind=='Supplementary'",
+   "description": "A supplementary list has what later calculations added to the month: of this Jalali year, or of an earlier one."
+  },
+  {
    "fieldname": "list_number",
    "fieldtype": "Int",
    "label": "List Number",
@@ -163,6 +174,14 @@
    "label": "Branch Code",
    "read_only": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "commission_rate",
+   "fieldtype": "Percent",
+   "label": "Commission Rate",
+   "read_only": 1,
+   "depends_on": "eval:doc.contract_row",
+   "description": "Of the contract row. How the SSO applies it waits for the official file format (D7)."
   },
   {
    "fieldname": "address",

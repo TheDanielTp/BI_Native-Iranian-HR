@@ -21,6 +21,10 @@ EMPLOYEE_SIDE = ("Deduction",)
 
 
 class PayrollRemittance(Document):
+	def onload(self):
+		# rahparvaz refuses this date without a reason from the role that may change locked periods (design 15.4, I1)
+		self.set_onload("locked", v.locked(self.company, self.payment_date))
+
 	def validate(self):
 		self.check_account()
 		if not o.is_posted(self.payroll_month):
@@ -155,6 +159,9 @@ class PayrollRemittance(Document):
 	def on_submit(self):
 		state.refresh_paid(self.payroll_month)
 
+	def before_cancel(self):
+		v.refuse_locked_cancel(self, [row.journal_entry for row in self.vouchers])
+
 	def on_cancel(self):
-		v.cancel([row.journal_entry for row in self.vouchers])
+		v.cancel([row.journal_entry for row in self.vouchers], self)
 		state.refresh_paid(self.payroll_month)

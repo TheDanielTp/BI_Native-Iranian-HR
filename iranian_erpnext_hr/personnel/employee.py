@@ -18,10 +18,42 @@ def validate(doc, method=None):
 	for fieldname in ("ir_insurance_periods", "ir_tax_periods", "ir_hard_job_periods"):
 		periods.check_no_overlap(doc.get(fieldname) or [], _(doc.meta.get_label(fieldname)))
 	periods.check_whole_months(doc.get("ir_tax_periods") or [], _(doc.meta.get_label("ir_tax_periods")))
+	check_reliefs(doc)
+	check_cost_splits(doc)
 	for row in doc.get("ir_dependants") or []:
 		check_dependant(doc, row)
 	if not doc.is_new() and doc.has_value_changed("company"):
 		refuse_company_change(doc)
+
+
+def check_reliefs(doc):
+	"""Design 15.4, P1: a relief begins and ends with a Jalali month, and one kind does not overlap itself."""
+	rows, label = doc.get("ir_tax_reliefs") or [], _(doc.meta.get_label("ir_tax_reliefs"))
+	periods.check_whole_months(rows, label)
+	for kind in {row.relief_kind for row in rows}:
+		periods.check_no_overlap([row for row in rows if row.relief_kind == kind], f"{label}: {kind}")
+
+
+def check_cost_splits(doc):
+	"""Design 15.4, P4: from and to a Jalali month, and the shares of every month add up to 100."""
+	rows, label = doc.get("ir_cost_splits") or [], _(doc.meta.get_label("ir_cost_splits"))
+	periods.check_whole_months(rows, label)
+	for row in rows:
+		periods.check_order(row, label)
+		if not 0 < (row.share or 0) <= 100:
+			frappe.throw(_("{0}: a share is more than 0 and at most 100.").format(label))
+		if frappe.db.get_value("Cost Center", row.cost_center, "company") != doc.company:
+			frappe.throw(
+				_("{0}: {1} is not a cost center of {2}.").format(label, row.cost_center, doc.company)
+			)
+	for day in sorted(set(periods.change_days(rows))):
+		shares = [row.share for row in rows if periods.covers(row, day)]
+		if shares and round(sum(shares), 6) != 100:
+			frappe.throw(
+				_("{0}: the shares from {1} add up to {2}, not 100.").format(
+					label, format_jalali(day), sum(shares)
+				)
+			)
 
 
 def check_iban(doc):

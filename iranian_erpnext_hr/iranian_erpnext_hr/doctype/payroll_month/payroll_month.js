@@ -13,6 +13,15 @@ frappe.ui.form.on("Payroll Month", {
 			frm.dashboard.set_headline(__("The month is being worked on in the background."), "blue");
 			return;
 		}
+		if (state.locked) {
+			// accounting has locked the month end; posting it needs a reason (design 15.4, I1)
+			frm.dashboard.set_headline(
+				__("{0} The posting of this month needs a reason from the role that may change locked periods.", [
+					frappe.utils.escape_html(state.locked),
+				]),
+				"orange"
+			);
+		}
 		if (frm.doc.needs_recalculation) {
 			frm.dashboard.set_headline(__("Something changed after the month was approved."), "orange");
 		}

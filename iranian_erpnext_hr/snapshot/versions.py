@@ -13,6 +13,9 @@ from iranian_erpnext_hr.snapshot import choices
 
 PARAMETER_SET, POLICY = "Payroll Parameter Set", "Payroll Policy"
 WAGE, INSURANCE, TAX = "Wage", "Social Security", "Salary Tax"
+# what a salary-tax relief does (design 15.4, P1)
+NO_TAX, REDUCED, EXEMPT_UP_TO = "No Tax", "Tax Reduced by a Percentage", "Exempt up to an Amount a Month"
+RELIEF_EFFECTS = {NO_TAX: m.NO_TAX, REDUCED: m.REDUCED, EXEMPT_UP_TO: m.EXEMPT_UP_TO}
 
 
 # ---- which one -------------------------------------------------------------------------------------------------------
@@ -101,6 +104,28 @@ def tax_parameters(name):
 		eid_part=Fraction(doc.eid_twelfths, 12),
 		non_cash_part=Fraction(doc.non_cash_twelfths, 12),
 		other_employer_rate=percent(doc.other_employer_rate),
+	)
+
+
+def tax_reliefs(name, kinds):
+	"""The engine's reliefs of ``kinds`` under the salary tax parameters ``name``."""
+	doc = frappe.get_cached_doc(PARAMETER_SET, name)
+	rows = {row.relief_kind: row for row in doc.get("reliefs") or []}
+	missing = sorted(set(kinds) - set(rows))
+	if missing:
+		frappe.throw(
+			_("The salary tax parameters {0} do not say what {1} does.").format(name, ", ".join(missing)),
+			title=_("Payroll Calculation"),
+		)
+	return tuple(
+		m.TaxRelief(
+			kind=kind,
+			effect=RELIEF_EFFECTS[rows[kind].effect],
+			rate=percent(rows[kind].rate),
+			amount=rial(rows[kind].amount),
+			combinable=bool(rows[kind].combinable),
+		)
+		for kind in sorted(kinds)
 	)
 
 
