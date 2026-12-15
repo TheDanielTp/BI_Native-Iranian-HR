@@ -18,6 +18,8 @@ class EmployeeSettlement(Document):
 		self.company = company
 		if self.purpose != TERMINATION:
 			self.reason = None
+		elif not self.reason:
+			self.reason = reason_of_end(self.employee)
 		for row in self.lines:
 			if not row.amount:
 				frappe.throw(_("Row {0}: enter the amount.").format(row.idx))
@@ -67,3 +69,15 @@ class EmployeeSettlement(Document):
 
 	def on_trash(self):
 		run.supersede(self)
+
+
+def reason_of_end(employee):
+	"""Why work ended, as the End order of the last day of work says."""
+	left = frappe.db.get_value("Employee", employee, "relieving_date")
+	if not left:
+		return None
+	return frappe.db.get_value(
+		"Personnel Order",
+		{"employee": employee, "docstatus": 1, "kind": "End", "last_day": left},
+		"end_reason",
+	)

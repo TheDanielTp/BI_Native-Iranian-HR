@@ -8,7 +8,7 @@ from frappe.utils import getdate
 from rahparvaz.cheque.opening import parse_date
 
 from iranian_erpnext_hr.payroll.month import PayrollMonth
-from iranian_erpnext_hr.personnel import END, terms, workbook
+from iranian_erpnext_hr.personnel import END, NO_TERMS, terms, workbook
 from iranian_erpnext_hr.problems import attempt
 from iranian_erpnext_hr.setup.permissions import PAY_FIELDS
 
@@ -202,11 +202,11 @@ class Importer:
 		)
 		order.issued_on = values.get("issued_on") or day
 		for field in ("site", "department", "designation", "staff_category"):
-			if not order.get(field) and order.kind != END:
+			if not order.get(field) and order.kind not in NO_TERMS:
 				order.set(field, frappe.db.get_value(terms.CONTRACT, contract.name, field))
 		rest = []
 		for line, item in self.items.get(number, []):
-			if getdate(item["effective_from"]) == getdate(day) and order.kind != END:
+			if getdate(item["effective_from"]) == getdate(day) and order.kind not in NO_TERMS:
 				order.append("items", {key: item[key] for key in ("salary_component", "unit", "amount")})
 			else:
 				rest.append((line, item))

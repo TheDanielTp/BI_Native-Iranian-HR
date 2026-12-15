@@ -16,6 +16,8 @@
   "section_period",
   "effective_from",
   "last_day",
+  "end_reason",
+  "dismissal_opinion",
   "column_period",
   "contract",
   "section_place",
@@ -87,10 +89,11 @@
    "fieldname": "kind",
    "fieldtype": "Select",
    "label": "Kind of Order",
-   "options": "\nHire\nYearly Raise\nSeniority Step\nPromotion\nTransfer\nCorrection\nRenewal\nEnd",
+   "options": "\nHire\nYearly Raise\nSeniority Step\nPromotion\nTransfer\nCorrection\nRenewal\nSuspension\nReturn to Work\nEnd",
    "reqd": 1,
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "description": "A Suspension stops pay and insured days from its date, and the person stays employed; a Return or an End follows it."
   },
   {
    "fieldname": "order_number",
@@ -129,6 +132,22 @@
    "no_copy": 1
   },
   {
+   "fieldname": "end_reason",
+   "fieldtype": "Select",
+   "label": "Why Work Ended",
+   "options": "\nContract End\nResignation\nDismissal (Art. 27)\nRetirement\nDisability\nDeath\nUnjustified Dismissal (Art. 165)",
+   "depends_on": "eval:doc.kind=='End'",
+   "in_standard_filter": 1,
+   "description": "The settlement takes it from here."
+  },
+  {
+   "fieldname": "dismissal_opinion",
+   "fieldtype": "Small Text",
+   "label": "Opinion of the Labour Council or Decision of the Board",
+   "depends_on": "eval:doc.kind=='End' && doc.end_reason=='Dismissal (Art. 27)'",
+   "description": "Number, date and result of the positive opinion of the Islamic Labour Council or the guild association, or of the dispute board's decision."
+  },
+  {
    "fieldname": "column_period",
    "fieldtype": "Column Break"
   },
@@ -143,7 +162,7 @@
    "fieldname": "section_place",
    "fieldtype": "Section Break",
    "label": "Place and Position",
-   "depends_on": "eval:doc.kind!='End'"
+   "depends_on": "eval:!['End','Suspension'].includes(doc.kind)"
   },
   {
    "fieldname": "site",
@@ -151,7 +170,7 @@
    "label": "Work Site",
    "options": "Payroll Site",
    "in_standard_filter": 1,
-   "mandatory_depends_on": "eval:doc.kind!='End'"
+   "mandatory_depends_on": "eval:!['End','Suspension'].includes(doc.kind)"
   },
   {
    "fieldname": "department",
@@ -191,7 +210,7 @@
    "fieldname": "section_pay",
    "fieldtype": "Section Break",
    "label": "Wage and Pay Items",
-   "depends_on": "eval:doc.kind!='End'"
+   "depends_on": "eval:!['End','Suspension'].includes(doc.kind)"
   },
   {
    "fieldname": "wage",
@@ -214,7 +233,7 @@
    "fieldname": "section_items",
    "fieldtype": "Section Break",
    "hide_border": 1,
-   "depends_on": "eval:doc.kind!='End'"
+   "depends_on": "eval:!['End','Suspension'].includes(doc.kind)"
   },
   {
    "fieldname": "items",
@@ -227,7 +246,7 @@
    "fieldname": "section_comparison",
    "fieldtype": "Section Break",
    "label": "Comparison",
-   "depends_on": "eval:doc.kind!='End'"
+   "depends_on": "eval:!['End','Suspension'].includes(doc.kind)"
   },
   {
    "fieldname": "previous_order",
@@ -286,7 +305,7 @@
    "fieldname": "section_monthly_items",
    "fieldtype": "Section Break",
    "hide_border": 1,
-   "depends_on": "eval:doc.monthly_items && doc.monthly_items.length"
+   "depends_on": "eval:!['End','Suspension'].includes(doc.kind)"
   },
   {
    "fieldname": "monthly_items",
@@ -303,7 +322,8 @@
   {
    "fieldname": "reason",
    "fieldtype": "Small Text",
-   "label": "Reason"
+   "label": "Reason",
+   "mandatory_depends_on": "eval:doc.kind=='Suspension'"
   },
   {
    "fieldname": "section_record",

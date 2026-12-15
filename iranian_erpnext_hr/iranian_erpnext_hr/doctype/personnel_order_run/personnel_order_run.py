@@ -8,11 +8,11 @@ from iranian_erpnext_hr.iranian_erpnext_hr.doctype.job_group_wage.job_group_wage
 from iranian_erpnext_hr.iranian_erpnext_hr.doctype.personnel_order.personnel_order import copy_terms
 from iranian_erpnext_hr.payroll.month import PayrollMonth, months_later
 from iranian_erpnext_hr.personnel import (
-	END,
 	FEES,
 	HIRE,
 	HOURLY,
 	LABOUR_SUPPLY,
+	NO_TERMS,
 	SENIORITY_STEP,
 	YEARLY_RAISE,
 	names,
@@ -183,7 +183,7 @@ class PersonnelOrderRun(Document):
 		):
 			for day in anniversaries(terms.hired_on(employee, last), first, last):
 				present = terms.order_on(employee, day)
-				pair = present and present.kind != END and self.fitting(present.name, day)
+				pair = present and present.kind not in NO_TERMS and self.fitting(present.name, day)
 				if pair and pair[1].kind not in NO_WAGE and not self.has_step(employee, day):
 					yield self.step(*pair, day)
 

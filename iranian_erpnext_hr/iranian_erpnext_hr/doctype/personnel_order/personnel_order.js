@@ -11,6 +11,7 @@ frappe.ui.form.on("Personnel Order", {
 	},
 	refresh(frm) {
 		if (frm.doc.docstatus === 1 && frm.doc.kind !== "End" && frappe.model.can_create("Personnel Order")) {
+			// after a Suspension the next order is a Return or an End (design 15.4, P6)
 			frm.add_custom_button(__("Next Order"), () =>
 				frappe.new_doc("Personnel Order", { employee: frm.doc.employee })
 			);
@@ -27,8 +28,9 @@ frappe.ui.form.on("Personnel Order", {
 			{ employee, day: frm.doc.effective_from }
 		);
 		if (frm.doc.employee !== employee) return;
-		const { items, employed, ...values } = present;
+		const { items, employed, suspended, ...values } = present;
 		if (!employed) values.kind = "Hire";
+		if (suspended) values.kind = "Return to Work";
 		await frm.set_value(values);
 		frm.clear_table("items");
 		items.forEach((row) => frm.add_child("items", row));

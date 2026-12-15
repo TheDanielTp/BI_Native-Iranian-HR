@@ -12,6 +12,8 @@
   "default_site",
   "column_headcount",
   "headcount_control",
+  "dismissal_control",
+  "warnings_before_dismissal",
   "section_run",
   "live_from",
   "column_run",
@@ -75,6 +77,22 @@
    "default": "Off",
    "reqd": 1,
    "description": "What happens when a new contract is above the approved headcount."
+  },
+  {
+   "fieldname": "dismissal_control",
+   "fieldtype": "Select",
+   "label": "Check of a Dismissal under Article 27",
+   "options": "Off\nWarn\nRefuse",
+   "default": "Warn",
+   "reqd": 1,
+   "description": "What happens when an End order for a dismissal under Article 27 has fewer written warnings than below, or no opinion of the labour council or decision of the board."
+  },
+  {
+   "fieldname": "warnings_before_dismissal",
+   "fieldtype": "Int",
+   "label": "Written Warnings before a Dismissal",
+   "non_negative": 1,
+   "description": "As the company's approved disciplinary regulations require. 0 checks only the opinion."
   },
   {
    "fieldname": "section_run",

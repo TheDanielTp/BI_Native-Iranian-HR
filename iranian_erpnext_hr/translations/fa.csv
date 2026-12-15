@@ -1412,3 +1412,37 @@ There is no {0} provision from {1} to {2}.,از {1} تا {2} ذخیرهٔ {0} ث
 The settlement {0} of {1} is not posted.,سند تسویه‌حساب {0} مربوط به {1} ثبت نشده است.
 The provision {0} is not posted.,سند ذخیرهٔ {0} ثبت نشده است.
 "Voucher {0}, warning: {1}",سند {0}، هشدار: {1}
+Enter the reason of the suspension.,علت تعلیق را وارد کنید.
+These group orders were made while the person was suspended and left them out: {0}. Give what they gave in this order.,این احکام گروهی در زمان تعلیق این شخص صادر شده‌اند و او را در بر نگرفته‌اند: {0}. آنچه را داده‌اند در همین حکم بدهید.
+Dismissal under Article 27,اخراج طبق ماده ۲۷
+The incident is after the day the record was issued.,تاریخ رویداد بعد از تاریخ صدور سابقه است.
+The record was given to the employee before it was issued.,تاریخ ابلاغ به کارمند پیش از تاریخ صدور است.
+Enter the day the warning was given to the employee. A warning the employee never got counts for nothing.,تاریخ ابلاغ تذکر به کارمند را وارد کنید. تذکری که به کارمند ابلاغ نشده اعتباری ندارد.
+"Enter the positive opinion of the Islamic Labour Council or the guild association, or the decision of the dispute board.",نظر مثبت شورای اسلامی کار یا انجمن صنفی، یا رأی هیئت تشخیص را وارد کنید.
+{0} written warnings were given to the employee up to {1}; the company's disciplinary regulations need {2}.,تا {1}، {0} تذکر کتبی به کارمند ابلاغ شده است؛ آیین‌نامه انضباطی شرکت {2} تذکر لازم می‌داند.
+The person is suspended on {0}. The next order is a Return or an End.,این شخص در {0} در حال تعلیق است. حکم بعدی باید بازگشت به کار یا پایان کار باشد.
+"The person is not suspended on {0}, so there is nothing to return from.",این شخص در {0} در حال تعلیق نیست، پس بازگشتی در کار نیست.
+Disciplinary Record,سابقه انضباطی
+"A written warning, filed or not, counts toward a dismissal under Article 27 of the Labour Code.",تذکر کتبی، با درج در پرونده یا بدون آن، در اخراج طبق ماده ۲۷ قانون کار شمرده می‌شود.
+Verbal Warning,تذکر شفاهی
+Written Warning,تذکر کتبی
+Written Warning Filed,تذکر کتبی با درج در پرونده
+Other Action,اقدام دیگر
+Date of the Incident,تاریخ رویداد
+Given to the Employee On,تاریخ ابلاغ به کارمند
+Needed before submitting a written warning.,برای ثبت تذکر کتبی لازم است.
+What Happened,شرح رویداد
+Rule of the Workshop's Disciplinary Regulations,ماده آیین‌نامه انضباطی کارگاه
+The article of the company's approved disciplinary regulations that was broken.,ماده‌ای از آیین‌نامه انضباطی مصوب شرکت که نقض شده است.
+Employee's Response,پاسخ کارمند
+Signed Copy,نسخه امضاشده
+Check of a Dismissal under Article 27,کنترل اخراج طبق ماده ۲۷
+"What happens when an End order for a dismissal under Article 27 has fewer written warnings than below, or no opinion of the labour council or decision of the board.",وقتی حکم پایان کار برای اخراج طبق ماده ۲۷ تذکر کتبی کمتر از عدد زیر دارد، یا نظر شورای کار یا رأی هیئت در آن نیست، چه شود.
+Written Warnings before a Dismissal,تعداد تذکر کتبی پیش از اخراج
+As the company's approved disciplinary regulations require. 0 checks only the opinion.,طبق آیین‌نامه انضباطی مصوب شرکت. صفر یعنی فقط نظر شورا یا هیئت کنترل شود.
+"A Suspension stops pay and insured days from its date, and the person stays employed; a Return or an End follows it.",تعلیق از تاریخ خود حقوق و روزهای بیمه را قطع می‌کند و شخص همچنان شاغل می‌ماند؛ پس از آن حکم بازگشت به کار یا پایان کار می‌آید.
+Suspension,تعلیق
+Return to Work,بازگشت به کار
+The settlement takes it from here.,تسویه حساب آن را از اینجا برمی‌دارد.
+Opinion of the Labour Council or Decision of the Board,نظر شورای کار یا رأی هیئت
+"Number, date and result of the positive opinion of the Islamic Labour Council or the guild association, or of the dispute board's decision.",شماره، تاریخ و نتیجه نظر مثبت شورای اسلامی کار یا انجمن صنفی، یا رأی هیئت تشخیص.

@@ -172,6 +172,43 @@ class TestPersonnelOrder(OrderTestCase):
 		with self.refused("employed already"):
 			end.cancel()
 
+	def test_suspension_and_return(self):
+		"""Design 15.4, P6: no pay while suspended, the person stays employed, and a Return or an End follows."""
+		person = self.hired(wage=8_000_000)
+		day = PayrollMonth(1470, 3).start
+		with self.refused("reason"):
+			fx.make_order(person, "Suspension", effective_from=day)
+		suspension = fx.make_order(person, "Suspension", effective_from=day, reason="_Test inquiry")
+		self.assertFalse(suspension.wage or suspension.site or suspension.items)
+		self.assertIsNone(frappe.db.get_value("Employee", person, "relieving_date"))
+		self.assertNotIn(person, terms.people_of_month(COMPANY, PayrollMonth(1470, 3)))
+		with self.refused("suspended"):
+			fx.make_order(person, "Promotion", effective_from=add_days(day, 10))
+		back = add_days(day, 20)
+		with self.refused("nothing to return from"):
+			fx.make_order(person, "Return to Work", effective_from=PayrollMonth(1470, 1).start)
+		# a Return starts from the terms before the suspension, and is compared with them
+		from iranian_erpnext_hr.iranian_erpnext_hr.doctype.personnel_order.personnel_order import (
+			present_terms,
+		)
+
+		present = present_terms(person, str(add_days(day, 5)))
+		self.assertTrue(present["suspended"])
+		self.assertEqual(present["wage"], 8_000_000)
+		draft = fx.make_order(person, "Return to Work", submit=False, effective_from=back, wage=8_000_000)
+		self.assertEqual(draft.previous_wage, 8_000_000)
+		terms.sync_employee(person, add_days(day, 1))
+		self.assertEqual(frappe.db.get_value("Employee", person, "status"), "Suspended")
+		draft.submit()
+		terms.sync_employee(person, back)
+		self.assertEqual(frappe.db.get_value("Employee", person, "status"), "Active")
+		self.assertIn(person, terms.people_of_month(COMPANY, PayrollMonth(1470, 3)))
+		self.assertEqual(terms.order_on(person, back).kind, "Return to Work")
+		# an End is possible while suspended
+		other = self.hired()
+		fx.make_order(other, "Suspension", effective_from=day, reason="_Test inquiry")
+		fx.make_order(other, "End", last_day=PayrollMonth(1470, 3).end)
+
 	def test_cancelling_an_end(self):
 		person = self.hired()
 		end = fx.make_order(person, "End", last_day=PayrollMonth(1470, 3).end)
@@ -333,6 +370,18 @@ class TestPersonMonth(OrderTestCase):
 			[(part.first, part.last) for part in self.parts(person)], [(self.day(5), self.day(20))]
 		)
 		self.assertEqual(self.earned(person)[m.BASE], 16 * MINIMUM)
+
+	def test_no_pay_and_no_insured_days_while_suspended(self):
+		person = self.hired()
+		fx.make_order(person, "Suspension", effective_from=self.day(11), reason="_Test inquiry")
+		fx.make_order(person, "Return to Work", effective_from=self.day(21), wage=MINIMUM)
+		self.assertEqual(
+			[(part.first, part.last) for part in self.parts(person)],
+			[(self.day(1), self.day(10)), (self.day(21), self.day(31))],
+		)
+		self.assertEqual(self.earned(person)[m.BASE], 21 * MINIMUM)
+		snapshot = PersonMonth(person, self.month).snapshot()
+		self.assertEqual(sum(entry.days for segment in snapshot.segments for entry in segment.work), 21)
 
 	def test_new_legal_numbers_inside_a_month(self):
 		person = self.hired(9_000_000)
@@ -598,3 +647,90 @@ class TestOrderAccess(OrderTestCase):
 			with self.set_user(user):
 				html = frappe.get_print(doc.doctype, doc.name, f"{doc.doctype} Persian")
 			self.assertEqual(wage in html, shown, (user, doc.doctype))
+
+
+class TestDiscipline(OrderTestCase):
+	"""Design 15.6, 7a: disciplinary records and the check of a dismissal under Article 27."""
+
+	def record(self, person, action="Written Warning", day=None, submit=True, **values):
+		day = day or PayrollMonth(1470, 2).start
+		doc = frappe.get_doc(
+			{
+				"doctype": "Disciplinary Record",
+				"employee": person,
+				"action": action,
+				"incident_date": day,
+				"issued_on": day,
+				"notified_on": day,
+				"description": "_Test late",
+				**values,
+			}
+		).insert()
+		if submit:
+			doc.submit()
+		return doc
+
+	def dismissal(self, person, submit=True, **values):
+		return fx.make_order(
+			person,
+			"End",
+			submit=submit,
+			last_day=PayrollMonth(1470, 3).end,
+			**{"end_reason": "Dismissal (Art. 27)", **values},
+		)
+
+	def control(self, value, warnings=0):
+		frappe.db.set_value(
+			"Payroll Company Settings",
+			COMPANY,
+			{"dismissal_control": value, "warnings_before_dismissal": warnings},
+		)
+
+	def test_a_record(self):
+		person = self.hired()
+		day = PayrollMonth(1470, 2).start
+		with self.refused("after the day"):
+			self.record(person, incident_date=add_days(day, 3))
+		with self.refused("given to the employee"):
+			self.record(person, notified_on=None)
+		self.record(person, "Verbal Warning", notified_on=None)
+		self.assertEqual(frappe.db.get_value("Disciplinary Record", {"employee": person}, "company"), COMPANY)
+
+	def test_a_dismissal_needs_the_warnings_and_the_opinion(self):
+		self.control("Refuse", warnings=2)
+		person = self.hired()
+		self.record(person)
+		self.record(person, "Verbal Warning", notified_on=None)
+		with self.refused("1 written warnings"):
+			self.dismissal(person, dismissal_opinion="_Test council 12")
+		self.record(person, "Written Warning Filed", day=PayrollMonth(1470, 3).start)
+		with self.refused("Islamic Labour Council"):
+			self.dismissal(person)
+		end = self.dismissal(person, dismissal_opinion="_Test council 12")
+		self.assertEqual(end.docstatus, 1)
+		# another reason is not checked, and Warn does not refuse
+		self.assertEqual(self.dismissal(self.hired(), end_reason="Resignation").docstatus, 1)
+		self.control("Warn", warnings=2)
+		self.assertEqual(self.dismissal(self.hired()).docstatus, 1)
+		# the settlement takes the reason from the End order
+		from iranian_erpnext_hr.iranian_erpnext_hr.doctype.employee_settlement.employee_settlement import (
+			reason_of_end,
+		)
+
+		self.assertEqual(reason_of_end(person), "Dismissal (Art. 27)")
+
+	def test_the_employee_sees_only_their_own_submitted_records(self):
+		own_user = make_user("discipline worker", "Employee")
+		worker = fx.make_employee(COMPANY, "discipline worker", user=own_user)
+		colleague = self.hired()
+		self.record(worker)
+		self.record(worker, submit=False, action="Other Action")
+		self.record(colleague)
+		with self.set_user(own_user):
+			rows = frappe.get_list("Disciplinary Record", fields=["employee", "docstatus"], limit=0)
+			self.assertEqual({(row.employee, row.docstatus) for row in rows}, {(worker, 1)})
+			self.assertFalse(frappe.has_permission("Disciplinary Record", "create"))
+		hr_user = make_user("discipline hr user", "HR User", company=COMPANY)
+		with self.set_user(hr_user):
+			self.assertEqual(len(frappe.get_list("Disciplinary Record", limit=0)), 3)
+			self.assertFalse(frappe.has_permission("Disciplinary Record", "create"))

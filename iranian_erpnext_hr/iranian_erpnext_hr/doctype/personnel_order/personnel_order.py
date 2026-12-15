@@ -14,7 +14,18 @@ from iranian_erpnext_hr.hrms_adapter.switch import is_enabled
 from iranian_erpnext_hr.iranian_erpnext_hr.doctype.job_group_wage.job_group_wage import wage_of
 from iranian_erpnext_hr.payroll import locks
 from iranian_erpnext_hr.payroll.month import PayrollMonth
-from iranian_erpnext_hr.personnel import END, FEES, HIRE, LABOUR_SUPPLY, names, terms
+from iranian_erpnext_hr.personnel import (
+	END,
+	FEES,
+	HIRE,
+	LABOUR_SUPPLY,
+	NO_TERMS,
+	RETURN,
+	SUSPENSION,
+	discipline,
+	names,
+	terms,
+)
 from iranian_erpnext_hr.problems import attempt
 from iranian_erpnext_hr.snapshot import choices, messages, person, versions
 
@@ -28,23 +39,27 @@ class PersonnelOrder(Document):
 
 	def validate(self):
 		self.company = frappe.db.get_value("Employee", self.employee, "company")
-		if self.kind == END:
+		if self.kind in NO_TERMS:
 			self.clear_terms()
+		if self.kind == SUSPENSION and not (self.reason or "").strip():
+			frappe.throw(_("Enter the reason of the suspension."))
 		names.check_company(self, "contract", "site", "department")
 		self.validate_dates()
 		self.validate_contract()
 		self.validate_amounts()
 		self.set_previous()
-		if self.kind != END:
+		if self.kind not in NO_TERMS:
 			self.validate_site()
 			self.set_wage_of_group()
 			self.compare_pay()
+		if self.kind == RETURN and self.docstatus == 0:
+			self.name_missed_runs()
 
 	def clear_terms(self):
 		for field in (*PAY, *POST, "monthly_pay", "previous_monthly_pay", "pay_difference"):
 			self.set(field, None)
 		self.items, self.monthly_items = [], []
-		if self.last_day:
+		if self.kind == END and self.last_day:
 			self.effective_from = getdate(self.last_day) + timedelta(days=1)
 
 	def validate_dates(self):
@@ -52,7 +67,7 @@ class PersonnelOrder(Document):
 			label = "last_day" if self.kind == END else "effective_from"
 			frappe.throw(_("Enter {0}.").format(_(self.meta.get_label(label))))
 		if self.kind != END:
-			self.last_day = None
+			self.last_day = self.end_reason = self.dismissal_opinion = None
 		joined = frappe.db.get_value("Employee", self.employee, "date_of_joining")
 		if getdate(self.effective_from) < getdate(joined):
 			frappe.throw(
@@ -67,7 +82,11 @@ class PersonnelOrder(Document):
 		last = min(getdate(contract.to_date or terms.NEVER), getdate(contract.ended_on or terms.NEVER))
 		if not getdate(contract.from_date) <= day <= last:
 			frappe.throw(_("{0} is outside the contract {1}.").format(format_jalali(day), self.contract))
-		if self.kind != END and contract.kind in (*FEES, LABOUR_SUPPLY) and (self.wage or self.seniority):
+		if (
+			self.kind not in NO_TERMS
+			and contract.kind in (*FEES, LABOUR_SUPPLY)
+			and (self.wage or self.seniority)
+		):
 			frappe.throw(_("A contract of the kind {0} has no wage.").format(_(contract.kind)))
 		if contract.kind == LABOUR_SUPPLY and self.items:
 			frappe.throw(_("Supplied workers are paid by their own employer, so the order has no pay items."))
@@ -105,8 +124,10 @@ class PersonnelOrder(Document):
 			)
 		self.previous_order = previous_order
 		previous = frappe._dict()
-		if previous_order and self.kind != HIRE:
-			previous = frappe.db.get_value(self.doctype, previous_order, PAY, as_dict=True)
+		# a Return is compared with the order before the suspension
+		with_terms = next((row.name for row in reversed(before) if row.kind not in NO_TERMS), None)
+		if with_terms and self.kind != HIRE:
+			previous = frappe.db.get_value(self.doctype, with_terms, PAY, as_dict=True)
 		self.previous_wage, self.previous_seniority = previous.wage, previous.seniority
 
 	def set_wage_of_group(self):
@@ -117,6 +138,28 @@ class PersonnelOrder(Document):
 		elif wage and self.wage < wage:
 			frappe.throw(
 				_("The wage is below {0}, the wage of the job group {1}.").format(f"{wage:,}", self.job_group)
+			)
+
+	def name_missed_runs(self):
+		"""A group order run leaves out whoever is suspended on its date, so the Return has to carry what it gave."""
+		suspended = terms.order_on(self.employee, getdate(self.effective_from) - timedelta(days=1))
+		if not suspended or suspended.kind != SUSPENSION:
+			return
+		runs = frappe.get_all(
+			"Personnel Order Run",
+			{
+				"company": self.company,
+				"docstatus": 1,
+				"effective_from": ("between", (suspended.effective_from, self.effective_from)),
+			},
+			pluck="name",
+		)
+		if runs:
+			frappe.msgprint(
+				_(
+					"These group orders were made while the person was suspended and left them out: {0}. Give what they gave in this order."
+				).format(", ".join(runs)),
+				indicator="orange",
 			)
 
 	# ---- what it pays
@@ -139,7 +182,7 @@ class PersonnelOrder(Document):
 			frappe.msgprint(
 				_("The order can be saved, but not submitted yet: {0}").format(problem), indicator="orange"
 			)
-		if self.kind != HIRE:
+		if self.kind not in (HIRE, RETURN):
 			before, _problem = attempt(
 				lambda: monthly_pay(self.employee, day - timedelta(days=1), month=month)
 			)
@@ -150,15 +193,17 @@ class PersonnelOrder(Document):
 	def before_submit(self):
 		if frappe.db.get_value("Employment Contract", self.contract, "docstatus") != 1:
 			frappe.throw(_("Submit the contract {0} first.").format(self.contract))
-		if self.kind != END:
+		if self.kind not in NO_TERMS:
 			monthly_pay(self.employee, getdate(self.effective_from), draft=self)
+		if self.kind == END:
+			discipline.check_dismissal(self)
 		self.submitted_on = now_datetime()
 
 	def on_submit(self):
 		if self.kind == END:
 			frappe.db.set_value("Employment Contract", self.contract, "ended_on", self.last_day)
 			frappe.db.set_value("Employee", self.employee, "relieving_date", self.last_day)
-		elif is_enabled(self.company):
+		elif self.kind != SUSPENSION and is_enabled(self.company):
 			structure.assign(self.employee, self.effective_from)
 		terms.sync_employee(self.employee)
 		self.name_later_orders()
@@ -225,6 +270,11 @@ def present_terms(employee: str, day: str | None = None) -> dict:
 	day = getdate(day)
 	order, contract = terms.order_on(employee, day), terms.contract_on(employee, day)
 	result = frappe.new_doc("Personnel Order")
+	suspended = bool(order and order.kind == SUSPENSION)
+	if suspended:  # a Return starts from the terms before the suspension
+		order = next(
+			(row for row in reversed(terms.orders_of(employee, day)) if row.kind not in NO_TERMS), None
+		)
 	if order and order.kind != END:
 		source = frappe.get_doc("Personnel Order", order.name)
 		source.check_permission("read")
@@ -246,6 +296,7 @@ def present_terms(employee: str, day: str | None = None) -> dict:
 		],
 		"contract": contract.name if contract else None,
 		"employed": bool(order and order.kind != END),
+		"suspended": suspended,
 	}
 
 

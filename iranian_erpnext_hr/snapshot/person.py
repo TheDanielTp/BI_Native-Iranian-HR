@@ -12,7 +12,7 @@ from rahparvaz.localization.calendar import format_jalali, to_jalali
 from iranian_erpnext_hr.engine import model as m
 from iranian_erpnext_hr.engine.segments import cut
 from iranian_erpnext_hr.payroll.month import PayrollMonth
-from iranian_erpnext_hr.personnel import END, FEES, HOURLY, LABOUR_SUPPLY, periods, terms
+from iranian_erpnext_hr.personnel import FEES, HOURLY, LABOUR_SUPPLY, NO_TERMS, periods, terms
 from iranian_erpnext_hr.snapshot import versions
 
 INSURANCE_STATUS = {
@@ -120,8 +120,8 @@ class PersonMonth:
 
 	def terms_on(self, day):
 		rows = [row for row in self.orders if getdate(row.effective_from) <= day]
-		if not rows or rows[-1].kind == END:
-			return None
+		if not rows or rows[-1].kind in NO_TERMS:
+			return None  # not employed, or suspended: no pay and no insured days
 		order = self.document(rows[-1].name)
 		signed = frappe.get_cached_doc(terms.CONTRACT, order.contract)
 		contract = periods.row_on([frappe._dict(row, to_date=row.until) for row in self.contracts], day)

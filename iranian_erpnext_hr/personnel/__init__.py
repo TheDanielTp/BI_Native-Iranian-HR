@@ -13,5 +13,8 @@ FEES = (CONSULTANT, BOARD_MEMBER)
 # kinds of Personnel Order
 HIRE, YEARLY_RAISE, SENIORITY_STEP, TRANSFER = "Hire", "Yearly Raise", "Seniority Step", "Transfer"
 CORRECTION, END = "Correction", "End"
+# suspension (design 15.4, P6): the person stays employed, without pay and insured days, until a Return or an End
+SUSPENSION, RETURN = "Suspension", "Return to Work"
+NO_TERMS = (END, SUSPENSION)
 
 FULL_WEEK, HARD_JOB_WEEK = 44, 36  # Labour Code Arts. 51 and 52

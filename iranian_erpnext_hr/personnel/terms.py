@@ -14,7 +14,10 @@ from iranian_erpnext_hr.personnel import (
 	HIRE,
 	HOURLY,
 	LABOUR_SUPPLY,
+	NO_TERMS,
 	PART_TIME,
+	RETURN,
+	SUSPENSION,
 	periods,
 )
 
@@ -36,22 +39,29 @@ def orders_of(employee, until=None):
 
 
 def check_sequence(rows):
-	"""A person is hired first, and hired again only after an end."""
-	employed = False
+	"""A person is hired first, and hired again only after an end. A suspension is followed by a Return or an End."""
+	employed = suspended = False
 	for row in rows:
+		day = format_jalali(row.effective_from)
 		if row.kind == HIRE and employed:
 			frappe.throw(
 				_(
 					"The person is employed already on {0}, so an order of the kind Hire is not possible."
-				).format(format_jalali(row.effective_from))
+				).format(day)
 			)
 		if row.kind != HIRE and not employed:
 			frappe.throw(
-				_("The person is not employed on {0}. The first order must be of the kind Hire.").format(
-					format_jalali(row.effective_from)
-				)
+				_("The person is not employed on {0}. The first order must be of the kind Hire.").format(day)
 			)
-		employed = row.kind != END
+		if suspended and row.kind not in (RETURN, END):
+			frappe.throw(
+				_("The person is suspended on {0}. The next order is a Return or an End.").format(day)
+			)
+		if row.kind == RETURN and not suspended:
+			frappe.throw(
+				_("The person is not suspended on {0}, so there is nothing to return from.").format(day)
+			)
+		employed, suspended = row.kind != END, row.kind == SUSPENSION
 
 
 def first_order_date(employee):
@@ -108,7 +118,7 @@ def in_force(company, day):
 		order_by="effective_from, submitted_on",
 	):
 		current[row.employee] = row
-	return {employee: row.name for employee, row in current.items() if row.kind != END}
+	return {employee: row.name for employee, row in current.items() if row.kind not in NO_TERMS}
 
 
 def orders_of_month(company, month):
@@ -122,7 +132,7 @@ def orders_of_month(company, month):
 			{
 				"company": company,
 				"docstatus": 1,
-				"kind": ("!=", END),
+				"kind": ("not in", NO_TERMS),
 				"effective_from": ("between", (month.start, month.end)),
 				"name": ("not in", list(names) or [""]),
 			},
@@ -161,7 +171,9 @@ def hard_job_on(employee_doc, day):
 def sync_employee(employee, today=None):
 	"""Copy the post of the order in force to the employee, where ERPNext and HRMS look for it."""
 	order = order_on(employee, getdate(today))
-	if not order or order.kind == END:
+	if order:
+		sync_suspension(employee, order.kind)
+	if not order or order.kind in NO_TERMS:
 		return
 	post = frappe.db.get_value(
 		ORDER, order.name, ["site", "department", "designation", "grade", "staff_category"], as_dict=True
@@ -179,6 +191,15 @@ def sync_employee(employee, today=None):
 	current = frappe.db.get_value("Employee", employee, list(values), as_dict=True)
 	if changed := {key: value for key, value in values.items() if (current[key] or None) != (value or None)}:
 		frappe.db.set_value("Employee", employee, changed)
+
+
+def sync_suspension(employee, kind):
+	"""HRMS's status Suspended follows the suspension; an End leaves the status to HRMS's own exit."""
+	status = frappe.db.get_value("Employee", employee, "status")
+	if kind == SUSPENSION and status == "Active":
+		frappe.db.set_value("Employee", employee, "status", "Suspended")
+	elif kind not in NO_TERMS and status == "Suspended":
+		frappe.db.set_value("Employee", employee, "status", "Active")
 
 
 def sync_all():

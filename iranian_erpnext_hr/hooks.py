@@ -400,6 +400,7 @@ permission_query_conditions = {
 	"Job Group Wage": "iranian_erpnext_hr.access.payroll_query",
 	"Personnel Import": "iranian_erpnext_hr.access.payroll_query",
 	"Headcount Approval": "iranian_erpnext_hr.access.headcount_query",
+	"Disciplinary Record": "iranian_erpnext_hr.access.own_query",
 }
 
 has_permission = {
@@ -422,6 +423,7 @@ has_permission = {
 	"Job Group Wage": "iranian_erpnext_hr.access.payroll_permission",
 	"Personnel Import": "iranian_erpnext_hr.access.payroll_permission",
 	"Headcount Approval": "iranian_erpnext_hr.access.headcount_permission",
+	"Disciplinary Record": "iranian_erpnext_hr.access.own_permission",
 }
 
 doctype_js = {
