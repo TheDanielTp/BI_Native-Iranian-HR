@@ -19,9 +19,15 @@ class Tax:
 	earlier: list = field(default_factory=list)  # EarlierTaxed
 
 
-def by_brackets(taxable, parameters, months):
-	"""Tax of a taxable amount that covers ``months`` of a year."""
-	tax, limits = Fraction(0), [bracket.above * months / 12 for bracket in parameters.brackets]
+def by_brackets(taxable, parameters, months, brackets=m.ALL_BRACKETS):
+	"""Tax of a taxable amount that covers ``months`` of a year. In a part month, all limits are scaled, or only the
+	exemption is and the brackets above it keep their monthly width (R5; with each month taxed alone only)."""
+	if brackets == m.EXEMPTION_ONLY and months < 1:
+		cut = parameters.exemption * (1 - months) / 12
+		limits = [bracket.above / 12 - cut for bracket in parameters.brackets]
+	else:
+		limits = [bracket.above * months / 12 for bracket in parameters.brackets]
+	tax = Fraction(0)
 	for index, bracket in enumerate(parameters.brackets):
 		above = limits[index]
 		below = limits[index + 1] if index + 1 < len(limits) else taxable
@@ -51,16 +57,24 @@ def check_reliefs(reliefs):
 		)
 
 
-def tax_of(taxable, status, parameters, months, reliefs=()):
-	"""Design 15.4, P1: an exempt amount comes off the taxable pay; no tax, or a reduction, applies to the tax."""
+def tax_of(taxable, status, parameters, months, reliefs=(), brackets=m.ALL_BRACKETS, other_reduced=True):
+	"""Design 15.4, P1: an exempt amount comes off the taxable pay; no tax, or a reduction, applies to the tax. Whether a
+	reduction applies to the other-employer rate is the policy's choice (R11)."""
 	check_reliefs(reliefs)
 	taxable = max(taxable - relief_exempt(reliefs, months), 0)
 	if status == m.EXEMPT_PERSON or any(relief.effect == m.NO_TAX for relief in reliefs):
 		return 0
 	if status == m.OTHER_EMPLOYER:
 		tax = to_rial(taxable * parameters.other_employer_rate)
+		if any(relief.effect == m.REDUCED for relief in reliefs) and other_reduced is None:
+			raise CalculationError(
+				"The policy says a tax reduction on the other-employer rate is not used, but {0} has one.",
+				", ".join(relief.kind for relief in reliefs if relief.effect == m.REDUCED),
+			)
+		if not other_reduced:
+			return tax
 	else:
-		tax = by_brackets(taxable, parameters, Fraction(months))
+		tax = by_brackets(taxable, parameters, Fraction(months), brackets)
 	for relief in reliefs:
 		if relief.effect == m.REDUCED:
 			tax = to_rial(tax * (1 - relief.rate))
@@ -106,7 +120,15 @@ def tax_month(snapshot, items, earned, insurance, premiums):
 		if year.months > snapshot.month - 1:
 			raise CalculationError("The tax year has {0} months before this one.", year.months)
 		taxable, withheld, months = taxable + year.taxable, withheld + year.tax, months + year.months
-	whole = tax_of(taxable, snapshot.tax_status, parameters, months, snapshot.tax_reliefs)
+	whole = tax_of(
+		taxable,
+		snapshot.tax_status,
+		parameters,
+		months,
+		snapshot.tax_reliefs,
+		policy.part_month_brackets or m.ALL_BRACKETS,
+		policy.reduction_other_employer,
+	)
 	# a year to date can be below what was withheld: it stays in the year and is never paid back here
 	tax.tax = max(whole - withheld, 0)
 	_add_line(items, tax, tax.tax, None, taxable, months, withheld, snapshot.tax_reliefs)
@@ -121,7 +143,15 @@ def tax_month(snapshot, items, earned, insurance, premiums):
 			)
 		entry = then[month]
 		taxable = entry.taxable + amount
-		whole = tax_of(taxable, entry.status, entry.parameters, entry.months, entry.reliefs)
+		whole = tax_of(
+			taxable,
+			entry.status,
+			entry.parameters,
+			entry.months,
+			entry.reliefs,
+			entry.brackets,
+			entry.reduction_other_employer,
+		)
 		due = max(whole - entry.tax, 0)
 		tax.earlier.append(EarlierTaxed(*month, amount, due))
 		_add_line(items, tax, due, month, taxable, entry.months, entry.tax, entry.reliefs)
@@ -151,6 +181,14 @@ def _months(snapshot):
 		return snapshot.same_month.months  # a settlement after the slip of its month
 	employed = sum(segment.days for segment in snapshot.segments)
 	if snapshot.policy.part_month_exemption == m.BY_DAYS and 0 < employed < snapshot.days:
+		chosen(snapshot.policy, "part_month_brackets")
+		if chosen(snapshot.policy, "part_month_days") == m.PAID_DAYS:
+			paid = sum(work.paid_days for segment in snapshot.segments for work in segment.work)
+			if not paid:
+				raise CalculationError(
+					"The tax brackets are scaled by paid days, and the month has none. Pay this in another month."
+				)
+			return Fraction(min(paid, snapshot.days), snapshot.days)
 		return Fraction(employed, snapshot.days)
 	return Fraction(1)
 

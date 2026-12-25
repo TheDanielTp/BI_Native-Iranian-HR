@@ -52,6 +52,11 @@ def insure(snapshot, items, earned):
 		)
 	for name, workshop in workshops.items():
 		if workshop.pay and not workshop.days:
+			if snapshot.policy.no_insured_days == m.REFUSE:
+				raise CalculationError(
+					"{0} has insurable pay but no insured days. Enter the insured days, as the policy asks.",
+					name,
+				)
 			insurance.notes.append(("{0} has insurable pay but no insured days, so it is not insured.", name))
 	if parameters:
 		_this_month(snapshot, items, insurance, workshops, parameters)

@@ -154,19 +154,23 @@ def set_rights(doctype, role, level, rights):
 
 def protect_self_service():
 	"""HRMS lets a self-service user write their own Employee record, bank account included. It repeats that whenever it sets
-	the user type up again, so this also runs after every migration."""
+	the user type up again, so this also runs after every migration. A site may allow it in Iranian HR Settings (design
+	15.9, R12); then this gives the write back and a migration keeps it."""
 	if not frappe.db.exists("User Type", SELF_SERVICE):
 		return
+	allowed = 1 if frappe.db.get_single_value("Iranian HR Settings", "self_service_edits_employee") else 0
 	user_type = frappe.get_doc("User Type", SELF_SERVICE)
-	rows = [row for row in user_type.user_doctypes if row.document_type == "Employee" and row.write]
+	rows = [
+		row for row in user_type.user_doctypes if row.document_type == "Employee" and row.write != allowed
+	]
 	if rows:
 		for row in rows:
-			row.write = 0
+			row.write = allowed
 		user_type.flags.ignore_links = True
 		user_type.save(ignore_permissions=True)
 	# saving the user type brings the permission of its role up to date, but only while users have that type
 	for name in frappe.get_all(
-		"Custom DocPerm", {"parent": "Employee", "role": SELF_SERVICE, "write": 1}, pluck="name"
+		"Custom DocPerm", {"parent": "Employee", "role": SELF_SERVICE, "write": 1 - allowed}, pluck="name"
 	):
-		frappe.db.set_value("Custom DocPerm", name, "write", 0)
+		frappe.db.set_value("Custom DocPerm", name, "write", allowed)
 	frappe.clear_cache(doctype="Employee")

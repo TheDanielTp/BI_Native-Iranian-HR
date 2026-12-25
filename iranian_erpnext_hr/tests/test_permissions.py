@@ -208,6 +208,20 @@ class TestPayAccess(fx.PayrollTestCase):
 			employee.save()
 		self.assertEqual(frappe.db.get_value("Employee", self.worker, "bank_ac_no"), "123")
 
+	def test_a_site_may_let_self_service_write_employee(self):
+		"""Design 15.9, R12: the site setting gives the write back, and a migration keeps it."""
+		settings = frappe.get_single("Iranian HR Settings")
+		settings.self_service_edits_employee = 1
+		settings.save()
+		self.addCleanup(
+			lambda: frappe.get_single("Iranian HR Settings").update({"self_service_edits_employee": 0}).save()
+		)
+		permissions.protect_self_service()  # as a migration does
+		user_type = frappe.get_doc("User Type", permissions.SELF_SERVICE)
+		self.assertEqual(
+			[row.write for row in user_type.user_doctypes if row.document_type == "Employee"], [1]
+		)
+
 	def test_self_service_never_writes_employee(self):
 		"""Also after HRMS sets its user type up again."""
 		from hrms.setup import add_non_standard_user_types

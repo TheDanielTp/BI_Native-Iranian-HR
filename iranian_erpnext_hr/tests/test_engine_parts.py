@@ -127,6 +127,21 @@ class TestTaxReliefs(unittest.TestCase):
 			1_500_000,
 		)
 
+	def test_a_policy_may_keep_reductions_off_the_other_employer_rate(self):
+		"""Design 15.9, R11."""
+		from iranian_erpnext_hr.engine.errors import CalculationError
+		from iranian_erpnext_hr.engine.tax import tax_of
+
+		m, half = self.m, (self.relief(self.m.REDUCED, rate=Fraction(1, 2)),)
+		self.assertEqual(
+			tax_of(30_000_000, m.OTHER_EMPLOYER, self.parameters, 1, half, other_reduced=False), 3_000_000
+		)
+		self.assertEqual(
+			tax_of(30_000_000, m.MAIN_EMPLOYER, self.parameters, 1, half, other_reduced=False), 1_500_000
+		)
+		with self.assertRaises(CalculationError):
+			tax_of(30_000_000, m.OTHER_EMPLOYER, self.parameters, 1, half, other_reduced=None)
+
 	def test_together_only_when_both_allow_it(self):
 		from iranian_erpnext_hr.engine.errors import CalculationError
 

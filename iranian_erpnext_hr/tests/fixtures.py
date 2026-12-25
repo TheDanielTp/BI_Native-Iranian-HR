@@ -11,6 +11,7 @@ from iranian_erpnext_hr.engine.result import DEDUCTION, EARNING, EMPLOYER, Line,
 from iranian_erpnext_hr.payroll import calculation, run
 from iranian_erpnext_hr.payroll.month import PayrollMonth
 from iranian_erpnext_hr.personnel import terms
+from iranian_erpnext_hr.snapshot import choices
 
 BASE, HOUSING = "_Test Base Wage", "_Test Housing"
 INSURANCE, TAX, EMPLOYER_SHARE = "_Test Insurance", "_Test Salary Tax", "_Test Employer Insurance"
@@ -519,6 +520,7 @@ ANSWERS = {
 	"eid_base": "Fixed Wage",
 	"leave_pay_base": "Fixed Wage",
 	"leave_above_limit": "Is Paid",
+	**choices.EARLIER_ANSWERS,
 	"decided_by": "Test",
 	"basis": "Test",
 }

@@ -6,6 +6,7 @@ from frappe.utils import add_days
 from iranian_erpnext_hr.payroll import locks, run
 from iranian_erpnext_hr.payroll.month import PayrollMonth
 from iranian_erpnext_hr.records import ACTIVE, RECORD, SUPERSEDED
+from iranian_erpnext_hr.snapshot import choices
 from iranian_erpnext_hr.tests import fixtures as fx
 from iranian_erpnext_hr.tests.test_month import MonthTestCase
 
@@ -360,6 +361,16 @@ class TestRecalculation(LockTestCase):
 		fourth = fx.open_month(COMPANY, PayrollMonth(1470, 4))
 		again = self.recalculate(fourth, first, people=(self.person, self.rich), submit=False)
 		self.assertFalse(again.people)
+
+	def test_an_overpayment_left_to_be_settled_by_hand(self):
+		"""Design 15.9, R8: a policy may refuse to turn an overpaid month into a deduction plan."""
+		first = self.closed_with_housing(30_000_000)
+		self.new_housing(9_000_000)
+		second = fx.open_month(COMPANY, SECOND)
+		for name in frappe.get_all("Payroll Policy", {"company": COMPANY, "docstatus": 1}, pluck="name"):
+			frappe.db.set_value("Payroll Policy", name, "overpayment", choices.OVERPAID_BY_HAND)
+		doc = self.recalculate(second, first, submit=False, expected=("settled by hand", "settled by hand"))
+		self.assertFalse(doc.people)
 
 	def test_a_second_change_starts_from_the_first(self):
 		first = self.closed_with_housing(9_000_000)

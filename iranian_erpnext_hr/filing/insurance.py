@@ -107,6 +107,7 @@ class Builder:
 			}
 		row = self.people_rows[record.employee]
 		row["records"].append(record.name)
+		row["policy"] = record.get("policy") or row.get("policy")
 		return row
 
 	# ---- the month's own records
@@ -219,6 +220,7 @@ class Builder:
 		base = max(row.pop("bases"), default=0) if self.doc.kind == MAIN else sum(row.pop("bases"))
 		wage = row.pop("wage_lines")
 		first_day = row.pop("first_day")
+		policy = row.pop("policy", None)
 		out = {
 			**self.people.identity(employee),
 			"father_name": person.ir_father_name,
@@ -230,7 +232,7 @@ class Builder:
 			"job_title": person.ir_sso_job_title or person.designation,
 			"job_code": self.people.job_code(person),
 			"start_date": c.day(self.start, first_day) if first_day else None,
-			"end_date": c.end_of_work(person, self.start, self.end),
+			"end_date": c.end_of_work(person, self.start, self.end, policy),
 			**row,
 			"base": base,
 			"monthly_wage": wage,

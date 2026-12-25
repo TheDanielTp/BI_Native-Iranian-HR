@@ -646,7 +646,7 @@ Deducted,کسرشده
 Employer Share,سهم کارفرما
 Carried to the Next Month,منتقل به ماه بعد
 Balance after the Month,مانده پس از این ماه
-Paid Days,روزهای کارکرد
+Paid Days,روزهای پرداختی
 Employer Cost on Top,هزینهٔ کارفرما علاوه بر حقوق
 {0} (Already Given),{0} (پرداخت‌شده از قبل)
 The net pay changed,خالص پرداختی تغییر کرده است
@@ -1501,3 +1501,55 @@ New Mission,مأموریت جدید
 New Change Request,درخواست تغییر جدید
 My Requests,درخواست‌های من
 Self Service,خدمات کارکنان
+"Scaling only the exemption in a month of hire or exit works with each month taxed alone, not with a year to date.",کاهش فقط معافیت در ماه استخدام یا ترک کار با محاسبهٔ هر ماه جداگانه کار می‌کند، نه با محاسبهٔ تجمعی از آغاز سال.
+"The insurance status changes inside the month, and the policy does not say which one an amount given once follows. Pay it in another month or settle it by hand.",وضعیت بیمه در میانهٔ ماه تغییر می‌کند و سیاست حقوق نمی‌گوید مبلغ یک‌باره از کدام وضعیت پیروی کند. آن را در ماه دیگری بپردازید یا دستی تسویه کنید.
+"{0} has insurable pay but no insured days. Enter the insured days, as the policy asks.",{0} حقوق مشمول بیمه دارد اما روز بیمه‌شده ندارد. روزهای بیمه‌شده را وارد کنید؛ سیاست حقوق چنین می‌خواهد.
+"The policy says a tax reduction on the other-employer rate is not used, but {0} has one.",در سیاست حقوق، کاهش مالیات بر نرخ کارفرمای فرعی «استفاده نمی‌شود» است، اما {0} چنین کاهشی دارد.
+"The tax brackets are scaled by paid days, and the month has none. Pay this in another month.",پله‌های مالیاتی به نسبت روزهای پرداختی کاهش می‌یابند و این ماه روز پرداختی ندارد. این مبلغ را در ماه دیگری بپردازید.
+{0} was overpaid by {1}. The payroll policy of that month leaves an overpayment to be settled by hand.,در {0} مبلغ {1} اضافه پرداخت شده است. سیاست حقوق آن ماه تسویهٔ اضافه‌پرداخت را به عهدهٔ کاربر گذاشته است.
+Iranian HR Settings,تنظیمات منابع انسانی
+Self-Service Users Edit Their Own Employee Record,کاربران خدمات کارکنان پروندهٔ کارمندی خود را ویرایش کنند
+"Off: an employee changes their address, dependants or Sheba with an Employee Change Request that HR approves. On: users of the type Employee Self Service may also edit their own Employee record, bank fields included. A migration keeps this choice.",خاموش: کارمند نشانی، افراد تحت تکفل یا شبای خود را با درخواست تغییر اطلاعات کارمند تغییر می‌دهد و منابع انسانی آن را تأیید می‌کند. روشن: کاربران نوع Employee Self Service می‌توانند پروندهٔ کارمندی خود، از جمله اطلاعات بانکی، را مستقیم ویرایش کنند. به‌روزرسانی سامانه این انتخاب را نگه می‌دارد.
+"An Esfand of 29 Days Paid as 30, in a Part Month",اسفند ۲۹ روزه که ۳۰ روز پرداخت می‌شود، در ماه ناقص
+"A whole Esfand of 29 days paid as 30 always gets 30 days. In a part month, each paid day counts 30/29, or the days are paid as they are.",اسفند ۲۹ روزهٔ کامل که ۳۰ روز پرداخت می‌شود همیشه ۳۰ روز می‌گیرد. در ماه ناقص، یا هر روز پرداختی ۳۰/۲۹ روز حساب می‌شود، یا روزها همان‌طور که هستند پرداخت می‌شوند.
+Each Paid Day Counts 30/29,هر روز پرداختی ۳۰/۲۹ روز حساب می‌شود
+Only a Whole Month Is Paid as 30,فقط ماه کامل ۳۰ روز پرداخت می‌شود
+A Monthly Item in a Daily Base Is Divided By,تقسیم مبلغ ماهانه در مبنای روزانه بر
+"For overtime, shifts and missions, a monthly amount in the daily wage is divided by this.",برای اضافه‌کار، نوبت‌کاری و مأموریت، مبلغ ماهانه‌ای که در مزد روزانه است بر این عدد تقسیم می‌شود.
+As Monthly Allowances in a Part Month,مانند مزایای ماهانه در ماه ناقص
+The Days of the Month,روزهای ماه
+Missing Hours Reduce,کسر کار کم می‌کند
+Missing hours always reduce the wage. This says whether monthly allowances and items go down in the same share.,کسر کار همیشه مزد را کم می‌کند. این گزینه می‌گوید مزایا و اقلام ماهانه هم به همان نسبت کم شوند یا نه.
+The Wage Only,فقط مزد را
+The Wage and Monthly Items,مزد و اقلام ماهانه را
+"An Amount Given Once, When the Insurance Status Changes in the Month",مبلغ یک‌باره، وقتی وضعیت بیمه در میانهٔ ماه تغییر می‌کند
+"When a person's insurance status changes inside a month, an amount given once, such as a bonus, follows the status on the last day, or the month is refused for that person.",وقتی وضعیت بیمهٔ کسی در میانهٔ ماه تغییر می‌کند، مبلغ یک‌باره مانند پاداش یا از وضعیت روز آخر پیروی می‌کند، یا محاسبهٔ آن ماه برای او رد می‌شود.
+Follows the Status on the Last Day,از وضعیت روز آخر پیروی می‌کند
+Is Refused,رد می‌شود
+Insurable Pay without an Insured Day,حقوق مشمول بیمه بدون روز بیمه‌شده
+Insurable pay in a workshop where the person has no insured day.,حقوق مشمول بیمه در کارگاهی که شخص در آن روز بیمه‌شده ندارد.
+"Not Insured, with a Note",بیمه نمی‌شود و یادداشت می‌گیرد
+A Suspension in the Insurance List,تعلیق در لیست بیمه
+"Insured days stay zero while a person is suspended. The insurance list shows no leaving date, or the last day before the suspension.",در مدت تعلیق روز بیمه‌شده صفر است. لیست بیمه یا تاریخ ترک کار نشان نمی‌دهد، یا روز پیش از تعلیق را نشان می‌دهد.
+No Leaving Date,بدون تاریخ ترک کار
+The Last Day before It as the Leaving Date,روز پیش از آن به‌عنوان تاریخ ترک کار
+Scaled in a Month of Hire or Exit,کاهش در ماه استخدام یا ترک کار
+Used when the tax brackets of a month of hire or exit go by days. Scaling only the exemption works with each month taxed alone.,وقتی پله‌های مالیاتی ماه استخدام یا ترک کار به نسبت روزهاست به کار می‌رود. کاهش فقط معافیت با محاسبهٔ هر ماه جداگانه کار می‌کند.
+All Brackets,همهٔ پله‌ها
+Only the Exemption,فقط معافیت
+Scaled By,به نسبت
+Used when the tax brackets of a month of hire or exit go by days.,وقتی پله‌های مالیاتی ماه استخدام یا ترک کار به نسبت روزهاست به کار می‌رود.
+Employed Days,روزهای اشتغال
+An Overpaid Earlier Month,اضافه‌پرداخت یک ماه گذشته
+A recalculation that finds an earlier month paid too high.,محاسبهٔ دوباره‌ای که نشان می‌دهد ماهی در گذشته بیش از اندازه پرداخت شده است.
+Net Pay Recovered by a Deduction Plan,خالص پرداختی با برنامهٔ کسور بازگردانده می‌شود
+"Refused, Settled by Hand",رد می‌شود و دستی تسویه می‌شود
+A Tax Reduction and the Other-Employer Rate,کاهش مالیات و نرخ کارفرمای فرعی
+Whether a percentage tax relief also reduces the flat rate of a person whose main employer is another one.,آیا کاهش درصدی مالیات، نرخ ثابت کسی را که کارفرمای اصلی‌اش جای دیگری است هم کم می‌کند.
+Applies to It Too,بر آن هم اعمال می‌شود
+Main-Employer Brackets Only,فقط پله‌های کارفرمای اصلی
+Loans and Advances at a Termination,وام و مساعده هنگام پایان کار
+Open loans and advances when work ends. What is not deducted stays receivable in the ledger.,مانده وام‌ها و مساعده‌ها هنگام پایان کار. آنچه کسر نشود در دفاتر به‌عنوان طلب باقی می‌ماند.
+The Whole Balance Is Deducted,کل مانده کسر می‌شود
+Not Deducted by the Settlement,در تسویه حساب کسر نمی‌شود
+Refused,رد می‌شود,Payroll Policy

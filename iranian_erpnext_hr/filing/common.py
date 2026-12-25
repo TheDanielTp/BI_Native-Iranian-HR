@@ -7,7 +7,9 @@ from frappe import _
 from frappe.utils import getdate
 
 from iranian_erpnext_hr.engine import model as m
+from iranian_erpnext_hr.personnel import SUSPENSION, terms
 from iranian_erpnext_hr.records import ACTIVE, LINE, RECORD, store
+from iranian_erpnext_hr.snapshot.choices import LAST_DAY_BEFORE
 
 INSURANCE_RULES = {
 	m.INSURANCE_EMPLOYEE: "employee_share",
@@ -98,6 +100,7 @@ def listed(doctype, payroll_month, filters, leave_out=None):
 
 class People:
 	FIELDS = (
+		"name",
 		"employee_name",
 		"first_name",
 		"last_name",
@@ -196,9 +199,17 @@ def day(start, number):
 	return start + timedelta(days=number - 1)
 
 
-def end_of_work(person, start, end):
+def end_of_work(person, start, end, policy=None):
+	"""The leaving date of the month. A suspension gives one only if the policy says so (design 15.9, R10)."""
 	left = person.relieving_date and getdate(person.relieving_date)
-	return left if left and start <= left <= end else None
+	if left and start <= left <= end:
+		return left
+	if policy and frappe.get_cached_value("Payroll Policy", policy, "suspension_leaving") == LAST_DAY_BEFORE:
+		for order in terms.orders_of(person.name, end + timedelta(days=1)):
+			day = getdate(order.effective_from) - timedelta(days=1)
+			if order.kind == SUSPENSION and start <= day <= end:
+				return day
+	return None
 
 
 def check_header(doc):

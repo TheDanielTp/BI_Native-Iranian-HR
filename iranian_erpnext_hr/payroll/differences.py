@@ -52,6 +52,8 @@ def of_month(employee, payroll_month, month):
 					parameters=snapshot.tax_parameters,
 					status=snapshot.tax_status,
 					reliefs=snapshot.tax_reliefs,
+					brackets=snapshot.policy.part_month_brackets or m.ALL_BRACKETS,
+					reduction_other_employer=snapshot.policy.reduction_other_employer,
 				)
 			)
 	return {

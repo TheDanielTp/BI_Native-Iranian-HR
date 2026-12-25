@@ -68,6 +68,12 @@ def earn(snapshot, items):
 	for segment in snapshot.segments:
 		parts += SegmentPay(snapshot, items, segment).parts()
 	last = bool(snapshot.segments) and snapshot.segments[-1].insurance_status == m.INSURED
+	changes = len({segment.insurance_status for segment in snapshot.segments}) > 1
+	if snapshot.given and changes and snapshot.policy.given_status == m.REFUSE:
+		raise CalculationError(
+			"The insurance status changes inside the month, and the policy does not say which one an amount given once "
+			"follows. Pay it in another month or settle it by hand."
+		)
 	for given in snapshot.given:
 		pay_item = items.named(given.item)
 		if pay_item.rule not in (m.GIVEN, *m.SETTLEMENT_RULES):
@@ -207,22 +213,36 @@ class SegmentPay:
 
 	@property
 	def esfand(self):
-		"""An Esfand of 29 days that is paid like 30: each paid day counts for 30/29."""
+		"""An Esfand of 29 days that is paid like 30: each paid day counts for 30/29, or only a whole month does (R1)."""
 		if self.snapshot.month == 12 and self.snapshot.days == 29 and self.policy.esfand_days == 30:
-			return Fraction(30, 29)
+			if self.paid_days_of_month == self.snapshot.days:
+				return Fraction(30, 29)
+			if chosen(self.policy, "esfand_part") == m.EACH_DAY:
+				return Fraction(30, 29)
 		return Fraction(1)
+
+	def missing_days(self, work):
+		"""Missing hours as a part of a day."""
+		if not work.shortfall_minutes:
+			return Fraction(0)
+		return Fraction(work.shortfall_minutes, 60) / (self.hours_in_day * self.segment.contracted_share)
 
 	def wage_days(self, work):
 		"""Paid days of the wage. Missing hours are a part of a day that is not paid."""
-		days = work.paid_days * self.esfand
-		if work.shortfall_minutes:
-			days -= Fraction(work.shortfall_minutes, 60) / (self.hours_in_day * self.segment.contracted_share)
+		days = work.paid_days * self.esfand - self.missing_days(work)
 		if days < 0:
 			raise CalculationError("On {0} more hours are missing than were to be worked.", work.site)
 		return days
 
 	def month_share(self, work, pay_item):
-		"""How much of a monthly amount is due for the days of this part."""
+		"""How much of a monthly amount is due for the days of this part. Missing hours reduce it only when the policy says
+		so (R4)."""
+		share = self._month_share(work, pay_item)
+		if share and work.shortfall_minutes and chosen(self.policy, "shortfall_reduces") == m.WITH_MONTHLY:
+			share *= max(1 - self.missing_days(work) / work.paid_days, 0)
+		return share
+
+	def _month_share(self, work, pay_item):
 		if not work.paid_days:
 			return Fraction(0)
 		method = self.policy.part_month
@@ -238,9 +258,13 @@ class SegmentPay:
 		return Fraction(work.paid_days, total)
 
 	def day_of(self, amount, unit):
+		"""One day of an amount, for a daily base. A monthly amount is divided as the policy says (R3)."""
 		if unit == m.PER_DAY:
 			return Fraction(amount)
-		return Fraction(amount) / (30 if self.policy.part_month == m.BY_THIRTY else self.snapshot.days)
+		divisor = self.policy.daily_divisor
+		if divisor == m.AS_PART_MONTH:
+			divisor = m.BY_THIRTY if self.policy.part_month == m.BY_THIRTY else m.BY_MONTH_DAYS
+		return Fraction(amount) / (30 if divisor == m.BY_THIRTY else self.snapshot.days)
 
 	def daily_base(self, which):
 		"""Fixed or total wage of one day."""

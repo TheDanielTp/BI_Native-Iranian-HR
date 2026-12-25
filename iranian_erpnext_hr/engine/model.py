@@ -71,6 +71,18 @@ MONTH_IT_BELONGS_TO, MONTH_PAID = "belongs", "paid"
 BY_DAYS, BY_PAY = "days", "pay"
 FULL_MONTH = "full"
 BY_SHARE, IN_FULL = "share", "full"
+# design 15.9: single readings that became choices; the defaults are what the engine did before, so older snapshots read
+# back the same
+EACH_DAY, FULL_MONTH_ONLY = "each_day", "full_month_only"  # R1, an Esfand of 29 days paid as 30
+AS_PART_MONTH = (
+	"as_part_month"  # R3, the divisor of a monthly item in a daily base: or BY_THIRTY, BY_MONTH_DAYS
+)
+WAGE_ONLY, WITH_MONTHLY = "wage_only", "with_monthly"  # R4, what missing hours reduce
+ALL_BRACKETS, EXEMPTION_ONLY = "all", "exemption"  # R5, what a month of hire or exit scales
+EMPLOYED_DAYS, PAID_DAYS = "employed", "paid"  # R5, and by which days
+LAST_DAY, REFUSE = "last_day", "refuse"  # R6 an amount given once; R7 and R8 can be refused too
+NOT_INSURED = "not_insured"  # R7, insurable pay without an insured day
+NET_PLAN = "net_plan"  # R8, an overpaid month
 
 
 @dataclass(frozen=True)
@@ -95,6 +107,17 @@ class Policy:
 	difference_taxed_in: str | None = None
 	part_time_allowances: dict[str, str] = field(default_factory=dict)  # allowance -> BY_SHARE or IN_FULL
 	part_time_insurance_floor: str | None = None  # BY_SHARE or IN_FULL
+	esfand_part: str | None = EACH_DAY  # R1
+	daily_divisor: str = AS_PART_MONTH  # R3
+	shortfall_reduces: str | None = WAGE_ONLY  # R4
+	part_month_brackets: str | None = ALL_BRACKETS  # R5
+	part_month_days: str | None = EMPLOYED_DAYS  # R5
+	given_status: str = LAST_DAY  # R6
+	no_insured_days: str = NOT_INSURED  # R7
+	overpayment: str = NET_PLAN  # R8
+	reduction_other_employer: bool | None = (
+		True  # R11: a percentage reduction applies to the other-employer rate too
+	)
 
 
 # ---- what the law fixes ----------------------------------------------------------------------------------------------
@@ -277,6 +300,8 @@ class EarlierTax:
 	parameters: TaxParameters
 	status: str = MAIN_EMPLOYER
 	reliefs: tuple[TaxRelief, ...] = ()
+	brackets: str = ALL_BRACKETS  # R5, as the policy of that month said
+	reduction_other_employer: bool | None = True  # R11, as the policy of that month said
 
 
 @dataclass(frozen=True)

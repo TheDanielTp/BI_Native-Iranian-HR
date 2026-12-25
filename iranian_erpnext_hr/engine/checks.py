@@ -20,6 +20,16 @@ CHOICES = {
 	"difference_insured_in": (m.MONTH_IT_BELONGS_TO, m.MONTH_PAID, None),
 	"difference_taxed_in": (m.MONTH_IT_BELONGS_TO, m.MONTH_PAID, None),
 	"part_time_insurance_floor": (m.BY_SHARE, m.IN_FULL, None),
+	# design 15.9
+	"esfand_part": (m.EACH_DAY, m.FULL_MONTH_ONLY, None),
+	"daily_divisor": (m.AS_PART_MONTH, m.BY_THIRTY, m.BY_MONTH_DAYS),
+	"shortfall_reduces": (m.WAGE_ONLY, m.WITH_MONTHLY, None),
+	"part_month_brackets": (m.ALL_BRACKETS, m.EXEMPTION_ONLY, None),
+	"part_month_days": (m.EMPLOYED_DAYS, m.PAID_DAYS, None),
+	"given_status": (m.LAST_DAY, m.REFUSE),
+	"no_insured_days": (m.NOT_INSURED, m.REFUSE),
+	"overpayment": (m.NET_PLAN, m.REFUSE),
+	"reduction_other_employer": (True, False, None),
 }
 SEGMENT_CHOICES = {
 	"contract": (m.DAILY, m.HOURLY, m.FEE),
@@ -67,6 +77,11 @@ def check_policy(policy):
 		)
 	if policy.esfand_days not in (29, 30):
 		raise CalculationError("Esfand is paid for 29 or 30 days, not {0}.", policy.esfand_days)
+	if policy.part_month_brackets == m.EXEMPTION_ONLY and policy.tax_method == m.YEAR_TO_DATE:
+		raise CalculationError(
+			"Scaling only the exemption in a month of hire or exit works with each month taxed alone, not with a year to "
+			"date."
+		)
 
 
 def check_snapshot(snapshot):

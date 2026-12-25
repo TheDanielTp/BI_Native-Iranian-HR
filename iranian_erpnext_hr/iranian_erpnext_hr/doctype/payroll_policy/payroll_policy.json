@@ -10,8 +10,11 @@
   "effective_from",
   "section_days",
   "esfand_days",
+  "esfand_part",
   "column_days",
   "part_month",
+  "daily_divisor",
+  "shortfall_reduces",
   "section_premiums",
   "premium_base",
   "shift_base",
@@ -22,9 +25,12 @@
   "holiday_premium_basis",
   "section_insurance",
   "insurance_rounding",
+  "given_status",
   "ceiling_shared_by",
   "column_insurance",
   "difference_insured_in",
+  "no_insured_days",
+  "suspension_leaving",
   "section_tax",
   "allowances_in_tax",
   "allowances_exempt_from",
@@ -32,7 +38,11 @@
   "column_tax",
   "tax_method",
   "part_month_exemption",
+  "part_month_brackets",
+  "part_month_days",
   "difference_taxed_in",
+  "overpayment",
+  "reduction_other_employer",
   "section_part_time",
   "part_time_housing",
   "part_time_goods",
@@ -43,6 +53,7 @@
   "section_settlement",
   "severance_base",
   "yearly_severance",
+  "termination_debts",
   "service_by",
   "resignation_severance",
   "resignation_days",
@@ -95,6 +106,13 @@
    "options": "\n29 Days\n30 Days"
   },
   {
+   "fieldname": "esfand_part",
+   "fieldtype": "Select",
+   "label": "An Esfand of 29 Days Paid as 30, in a Part Month",
+   "options": "\nEach Paid Day Counts 30/29\nOnly a Whole Month Is Paid as 30\nNot Used",
+   "description": "A whole Esfand of 29 days paid as 30 always gets 30 days. In a part month, each paid day counts 30/29, or the days are paid as they are."
+  },
+  {
    "fieldname": "column_days",
    "fieldtype": "Column Break"
   },
@@ -103,6 +121,20 @@
    "fieldtype": "Select",
    "label": "Monthly Allowances in a Part Month",
    "options": "\nBy Days of the Month\nBy 30 Days\nNot Reduced"
+  },
+  {
+   "fieldname": "daily_divisor",
+   "fieldtype": "Select",
+   "label": "A Monthly Item in a Daily Base Is Divided By",
+   "options": "\nAs Monthly Allowances in a Part Month\n30\nThe Days of the Month",
+   "description": "For overtime, shifts and missions, a monthly amount in the daily wage is divided by this."
+  },
+  {
+   "fieldname": "shortfall_reduces",
+   "fieldtype": "Select",
+   "label": "Missing Hours Reduce",
+   "options": "\nThe Wage Only\nThe Wage and Monthly Items\nNot Used",
+   "description": "Missing hours always reduce the wage. This says whether monthly allowances and items go down in the same share."
   },
   {
    "fieldname": "section_premiums",
@@ -161,6 +193,13 @@
    "options": "\nNearest\nUp\nDown"
   },
   {
+   "fieldname": "given_status",
+   "fieldtype": "Select",
+   "label": "An Amount Given Once, When the Insurance Status Changes in the Month",
+   "options": "\nFollows the Status on the Last Day\nIs Refused",
+   "description": "When a person's insurance status changes inside a month, an amount given once, such as a bonus, follows the status on the last day, or the month is refused for that person."
+  },
+  {
    "fieldname": "ceiling_shared_by",
    "fieldtype": "Select",
    "label": "Ceiling of One Person in Two Workshops",
@@ -175,6 +214,20 @@
    "fieldtype": "Select",
    "label": "Differences of Earlier Months Are Insured In",
    "options": "\nThe Month They Belong To\nThe Month Paid\nNot Used"
+  },
+  {
+   "fieldname": "no_insured_days",
+   "fieldtype": "Select",
+   "label": "Insurable Pay without an Insured Day",
+   "options": "\nNot Insured, with a Note\nRefused",
+   "description": "Insurable pay in a workshop where the person has no insured day."
+  },
+  {
+   "fieldname": "suspension_leaving",
+   "fieldtype": "Select",
+   "label": "A Suspension in the Insurance List",
+   "options": "\nNo Leaving Date\nThe Last Day before It as the Leaving Date",
+   "description": "Insured days stay zero while a person is suspended. The insurance list shows no leaving date, or the last day before the suspension."
   },
   {
    "fieldname": "section_tax",
@@ -216,10 +269,38 @@
    "options": "\nFull Month\nBy Days"
   },
   {
+   "fieldname": "part_month_brackets",
+   "fieldtype": "Select",
+   "label": "Scaled in a Month of Hire or Exit",
+   "options": "\nAll Brackets\nOnly the Exemption\nNot Used",
+   "description": "Used when the tax brackets of a month of hire or exit go by days. Scaling only the exemption works with each month taxed alone."
+  },
+  {
+   "fieldname": "part_month_days",
+   "fieldtype": "Select",
+   "label": "Scaled By",
+   "options": "\nEmployed Days\nPaid Days\nNot Used",
+   "description": "Used when the tax brackets of a month of hire or exit go by days."
+  },
+  {
    "fieldname": "difference_taxed_in",
    "fieldtype": "Select",
    "label": "Differences of Earlier Months Are Taxed In",
    "options": "\nThe Month They Belong To\nThe Month Paid\nNot Used"
+  },
+  {
+   "fieldname": "overpayment",
+   "fieldtype": "Select",
+   "label": "An Overpaid Earlier Month",
+   "options": "\nNet Pay Recovered by a Deduction Plan\nRefused, Settled by Hand",
+   "description": "A recalculation that finds an earlier month paid too high."
+  },
+  {
+   "fieldname": "reduction_other_employer",
+   "fieldtype": "Select",
+   "label": "A Tax Reduction and the Other-Employer Rate",
+   "options": "\nApplies to It Too\nMain-Employer Brackets Only\nNot Used",
+   "description": "Whether a percentage tax relief also reduces the flat rate of a person whose main employer is another one."
   },
   {
    "fieldname": "section_part_time",
@@ -278,6 +359,13 @@
    "label": "Yearly Payment of Severance",
    "options": "\nNot Paid Yearly\nFinal\nOn Account",
    "description": "Final: a later termination counts the service from the last yearly payment. On account: it counts the whole service and subtracts what was paid."
+  },
+  {
+   "fieldname": "termination_debts",
+   "fieldtype": "Select",
+   "label": "Loans and Advances at a Termination",
+   "options": "\nThe Whole Balance Is Deducted\nNot Deducted by the Settlement",
+   "description": "Open loans and advances when work ends. What is not deducted stays receivable in the ledger."
   },
   {
    "fieldname": "service_by",
@@ -384,7 +472,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-13 19:00:00.000000",
+ "modified": "2026-12-25 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Policy",

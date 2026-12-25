@@ -5,6 +5,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_datetime, now_datetime
 
+from iranian_erpnext_hr.engine import model as m
 from iranian_erpnext_hr.payroll import locks
 from iranian_erpnext_hr.payroll.calculation import jalali
 from iranian_erpnext_hr.payroll.compare import PAY, RECOVER, compare
@@ -133,6 +134,13 @@ class PayrollRecalculation(Document):
 				_("The person has left, so {0} cannot be paid or deducted with a salary slip.").format(
 					f"{found.amount:,}"
 				)
+			)
+		if found.treatment == RECOVER and found.calculation.snapshot.policy.overpayment == m.REFUSE:
+			frappe.throw(
+				_(
+					"{0} was overpaid by {1}. The payroll policy of that month leaves an overpayment to be settled by "
+					"hand."
+				).format(payroll_month, f"{found.amount:,}")
 			)
 		earlier, payment = jalali(payroll_month), jalali(self.payment_month)
 		if (

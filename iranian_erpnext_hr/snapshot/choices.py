@@ -16,6 +16,7 @@ DIFFERENCES = {
 }
 PART_TIME = {"By Contracted Share": m.BY_SHARE, "In Full": m.IN_FULL, NOT_USED: None}
 
+OVERPAID_BY_HAND = "Refused, Settled by Hand"
 # fields of Payroll Policy that have the same name in the engine's Policy
 SWITCHES = {
 	"esfand_days": {"29 Days": 29, "30 Days": 30},
@@ -43,6 +44,39 @@ SWITCHES = {
 	"part_month_exemption": {"Full Month": m.FULL_MONTH, "By Days": m.BY_DAYS},
 	"difference_taxed_in": DIFFERENCES,
 	"part_time_insurance_floor": PART_TIME,
+	# design 15.9: what the engine did with one reading before
+	"esfand_part": {
+		"Each Paid Day Counts 30/29": m.EACH_DAY,
+		"Only a Whole Month Is Paid as 30": m.FULL_MONTH_ONLY,
+		NOT_USED: None,
+	},
+	"daily_divisor": {
+		"As Monthly Allowances in a Part Month": m.AS_PART_MONTH,
+		"30": m.BY_THIRTY,
+		"The Days of the Month": m.BY_MONTH_DAYS,
+	},
+	"shortfall_reduces": {
+		"The Wage Only": m.WAGE_ONLY,
+		"The Wage and Monthly Items": m.WITH_MONTHLY,
+		NOT_USED: None,
+	},
+	"given_status": {"Follows the Status on the Last Day": m.LAST_DAY, "Is Refused": m.REFUSE},
+	"no_insured_days": {"Not Insured, with a Note": m.NOT_INSURED, "Refused": m.REFUSE},
+	"part_month_brackets": {
+		"All Brackets": m.ALL_BRACKETS,
+		"Only the Exemption": m.EXEMPTION_ONLY,
+		NOT_USED: None,
+	},
+	"part_month_days": {"Employed Days": m.EMPLOYED_DAYS, "Paid Days": m.PAID_DAYS, NOT_USED: None},
+	"overpayment": {
+		"Net Pay Recovered by a Deduction Plan": m.NET_PLAN,
+		OVERPAID_BY_HAND: m.REFUSE,
+	},
+	"reduction_other_employer": {
+		"Applies to It Too": True,
+		"Main-Employer Brackets Only": False,
+		NOT_USED: None,
+	},
 }
 # the other questions of the form
 PART_TIME_ALLOWANCES = {f"part_time_{rule}": rule for rule in m.ALLOWANCES}
@@ -58,6 +92,13 @@ SETTLEMENT = {
 	"leave_pay_base": BASES,
 	"leave_above_limit": {"Lapses": s.LAPSES, "Is Paid": s.IS_PAID, NOT_USED: None},
 }
+# what the documents around the engine do (design 15.9, R9 and R10)
+WHOLE_BALANCE, NOT_DEDUCTED = "The Whole Balance Is Deducted", "Not Deducted by the Settlement"
+NO_LEAVING_DATE, LAST_DAY_BEFORE = "No Leaving Date", "The Last Day before It as the Leaving Date"
+PROCESS = {
+	"termination_debts": {WHOLE_BALANCE: True, NOT_DEDUCTED: False},
+	"suspension_leaving": {NO_LEAVING_DATE: False, LAST_DAY_BEFORE: True},
+}
 PURPOSES = {"Termination": s.TERMINATION, "Yearly": s.YEARLY}
 REASONS = {
 	"Contract End": law.CONTRACT_END,
@@ -72,8 +113,24 @@ SETTLEMENT_KINDS = {"Eid": s.EID_KIND, "Severance": s.SEVERANCE_KIND, "Unused Le
 QUESTIONS = {
 	**SWITCHES,
 	**SETTLEMENT,
+	**PROCESS,
 	**dict.fromkeys(PART_TIME_ALLOWANCES, PART_TIME),
 	"holiday_work": {WITH_PREMIUM: True, NOT_USED: None},
+}
+
+# design 15.9: a policy from before these questions was calculated with these answers
+EARLIER_ANSWERS = {
+	"esfand_part": "Each Paid Day Counts 30/29",
+	"daily_divisor": "As Monthly Allowances in a Part Month",
+	"shortfall_reduces": "The Wage Only",
+	"given_status": "Follows the Status on the Last Day",
+	"no_insured_days": "Not Insured, with a Note",
+	"part_month_brackets": "All Brackets",
+	"part_month_days": "Employed Days",
+	"overpayment": "Net Pay Recovered by a Deduction Plan",
+	"reduction_other_employer": "Applies to It Too",
+	"termination_debts": WHOLE_BALANCE,
+	"suspension_leaving": NO_LEAVING_DATE,
 }
 
 RULES = {

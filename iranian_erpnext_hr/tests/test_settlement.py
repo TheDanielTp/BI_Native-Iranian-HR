@@ -10,6 +10,7 @@ from iranian_erpnext_hr.engine.rounding import to_rial
 from iranian_erpnext_hr.iranian_erpnext_hr.report.group_headcount_and_cost import group_headcount_and_cost
 from iranian_erpnext_hr.posting import owed
 from iranian_erpnext_hr.settlement import bulk, case
+from iranian_erpnext_hr.snapshot import choices
 from iranian_erpnext_hr.tests import fixtures as fx
 from iranian_erpnext_hr.tests.test_posting import COMPANY, MONTH, PostingCase, make_account
 
@@ -96,6 +97,17 @@ class TestSettlement(SettlementCase):
 		self.assertFalse(any(row.owed for row in owed.settlements_owed(COMPANY).values()))
 		with self.assertRaises(frappe.ValidationError):
 			doc.reload().cancel()
+
+	def test_a_termination_may_leave_the_loan_receivable(self):
+		"""Design 15.9, R9: the policy may leave loans and advances out of a termination."""
+		self.posted()
+		person = self.employees[3]  # has a loan
+		self.leaves(person)
+		for name in frappe.get_all("Payroll Policy", {"company": COMPANY, "docstatus": 1}, pluck="name"):
+			frappe.db.set_value("Payroll Policy", name, "termination_debts", choices.NOT_DEDUCTED)
+		doc = self.settlement(person, leave_days=5)
+		self.assertEqual(doc.total_deductions, 0)
+		self.assertEqual(doc.net_pay, doc.total_earnings)
 
 	def test_unanswered_questions_stop_the_settlement(self):
 		self.posted()

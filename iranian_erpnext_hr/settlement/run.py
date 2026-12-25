@@ -134,7 +134,12 @@ def work_out(doc, month):
 	last = c.last_day_of_work(doc.employee, doc.settlement_date)
 	jalali = PayrollMonth.of(getdate(doc.settlement_date))
 	policy_name = versions.policy_of(doc.company, PayrollMonth.of(last))
-	policy = versions.policy(frappe.get_cached_doc(versions.POLICY, policy_name))
+	policy_doc = frappe.get_cached_doc(versions.POLICY, policy_name)
+	policy = versions.policy(policy_doc)
+	# design 15.9, R9: the whole open balance, or nothing; what is not deducted stays receivable in the ledger
+	takes_debts = (
+		doc.purpose == TERMINATION and choices.PROCESS["termination_debts"][policy_doc.termination_debts]
+	)
 	if doc.purpose == CLAIM and policy.difference_taxed_in == m.MONTH_IT_BELONGS_TO:
 		raise CalculationError(
 			"The policy taxes differences in the month they belong to. A claim cannot be taxed that way yet."
@@ -163,7 +168,7 @@ def work_out(doc, month):
 			m.Given(row.salary_component, int(row.amount), site, workshop or "", source=doc.name)
 			for row in doc.lines
 		),
-		deductions=tuple(cleared(doc, jalali)) if doc.purpose == TERMINATION else (),
+		deductions=tuple(cleared(doc, jalali)) if takes_debts else (),
 		same_month=history.same_month(doc.employee, month.name, leave_out=doc.name),
 		year_before=history.year_before(doc.employee, jalali),
 	)

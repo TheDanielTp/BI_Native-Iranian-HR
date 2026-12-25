@@ -10,9 +10,11 @@ from rahparvaz.tests.fixtures import make_jalali_year
 
 from iranian_erpnext_hr.engine import model as m
 from iranian_erpnext_hr.engine.calculate import calculate
+from iranian_erpnext_hr.filing.common import People, end_of_work
 from iranian_erpnext_hr.payroll.month import PayrollMonth
 from iranian_erpnext_hr.personnel import terms
 from iranian_erpnext_hr.personnel.order_run import anniversaries, raised_wage
+from iranian_erpnext_hr.snapshot import choices, versions
 from iranian_erpnext_hr.snapshot.person import PersonMonth
 from iranian_erpnext_hr.tests import fixtures as fx
 from iranian_erpnext_hr.tests.fixtures import make_user
@@ -382,6 +384,18 @@ class TestPersonMonth(OrderTestCase):
 		self.assertEqual(self.earned(person)[m.BASE], 21 * MINIMUM)
 		snapshot = PersonMonth(person, self.month).snapshot()
 		self.assertEqual(sum(entry.days for segment in snapshot.segments for entry in segment.work), 21)
+
+	def test_a_suspension_in_the_insurance_list_follows_the_policy(self):
+		"""Design 15.9, R10: no leaving date, or the last day before the suspension."""
+		person = self.hired()
+		fx.make_order(person, "Suspension", effective_from=self.day(11), reason="_Test inquiry")
+		fx.make_order(person, "Return to Work", effective_from=self.day(21), wage=MINIMUM)
+		policy = versions.policy_of(COMPANY, self.month)
+		facts = People().get(person)
+		self.assertIsNone(end_of_work(facts, self.month.start, self.month.end, policy))
+		frappe.db.set_value("Payroll Policy", policy, "suspension_leaving", choices.LAST_DAY_BEFORE)
+		self.assertEqual(end_of_work(facts, self.month.start, self.month.end, policy), self.day(10))
+		self.assertIsNone(end_of_work(facts, self.day(12), self.month.end, policy), "another month")
 
 	def test_new_legal_numbers_inside_a_month(self):
 		person = self.hired(9_000_000)
