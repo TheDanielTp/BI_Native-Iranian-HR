@@ -30,7 +30,7 @@ frappe.pages["self-service"].on_page_load = function (wrapper) {
 		const state = (row) => esc(STATES[row.docstatus]);
 		const person = data.employee;
 		body.html(`
-			<p class="text-muted">${esc(person.employee_name)} · ${esc(person.designation || "")} · ${esc(person.company)}
+			<p class="text-muted" style="padding: 0 16px; margin: var(--margin-md) 0">${esc(person.employee_name)} · ${esc(person.designation || "")} · ${esc(person.company)}
 			${person.iban ? ` · ${esc(__("Sheba"))} ${esc(person.iban)}` : ""} · ${esc(data.today)}</p>
 			${table("Payslips", data.slips, [
 				["Month", (row) => esc(row.month)],
@@ -77,7 +77,7 @@ frappe.pages["self-service"].on_page_load = function (wrapper) {
 				button("New Mission", "Mission Order")
 			)}
 			${table("Loans and Deductions", data.loans, [
-				["Deduction Type", (row) => link("Payroll Deduction Plan", row.name, row.deduction_type)],
+				["Type of Deduction", (row) => link("Payroll Deduction Plan", row.name, row.deduction_type)],
 				["Total", (row) => money(row.total)],
 				["Balance", (row) => money(row.balance)],
 			])}
