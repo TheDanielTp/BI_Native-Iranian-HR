@@ -1,0 +1,83 @@
+{
+ "app": "iranian_erpnext_hr",
+ "charts": [],
+ "content": "[{\"id\": \"ssmyreq001\", \"type\": \"card\", \"data\": {\"card_name\": \"My Requests\", \"col\": 4}}]",
+ "creation": "2026-12-15 20:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "wallet",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "My Pay and Leave",
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "My Requests",
+   "link_count": 3,
+   "hidden": 0,
+   "is_query_report": 0,
+   "onboard": 0,
+   "dependencies": "",
+   "link_type": "DocType"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee Change Request",
+   "link_count": 0,
+   "link_to": "Employee Change Request",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hourly Leave",
+   "link_count": 0,
+   "link_to": "Hourly Leave",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Mission Order",
+   "link_count": 0,
+   "link_to": "Mission Order",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-15 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Self Service",
+ "name": "My Pay and Leave",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "restrict_to_domain": "",
+ "roles": [
+  {
+   "role": "Employee"
+  },
+  {
+   "role": "Employee Self Service"
+  }
+ ],
+ "sequence_id": 50.0,
+ "shortcuts": [],
+ "standard": 1,
+ "title": "My Pay and Leave",
+ "type": "Workspace"
+}

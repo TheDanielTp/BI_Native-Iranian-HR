@@ -4,6 +4,7 @@
   HRMS relies on a user permission for that, so an employee without one would see everybody.
 - A payroll role shows only the companies the user has a user permission for. Without one it shows nothing. The same holds
   for everybody who reads personnel orders, because they show pay.
+- An employee writes their own change requests, hourly leave and missions, and sees them in any state; HR decides them.
 - A headcount approval is seen by the company it is for and by the company that approves it.
 """
 
@@ -43,6 +44,21 @@ def own_permission(doc, ptype=None, user=None, debug=False):
 	if _sees_others(doc.doctype, user):
 		return True
 	return doc.docstatus == 1 and frappe.db.get_value("Employee", doc.employee, "user_id") == user
+
+
+def own_draft_query(user=None, doctype=None):
+	"""For requests an employee writes: their own, in any state."""
+	user = user or frappe.session.user
+	if _sees_others(doctype, user):
+		return ""
+	return f"`tab{doctype}`.employee in (select name from `tabEmployee` where user_id = {frappe.db.escape(user)})"
+
+
+def own_draft_permission(doc, ptype=None, user=None, debug=False):
+	user = user or frappe.session.user
+	if _sees_others(doc.doctype, user):
+		return True
+	return bool(doc.employee) and frappe.db.get_value("Employee", doc.employee, "user_id") == user
 
 
 def payroll_query(user=None, doctype=None):

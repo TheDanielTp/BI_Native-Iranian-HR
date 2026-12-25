@@ -17,7 +17,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Personnel",
-   "link_count": 9,
+   "link_count": 10,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -72,6 +72,17 @@
    "label": "Disciplinary Record",
    "link_count": 0,
    "link_to": "Disciplinary Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee Change Request",
+   "link_count": 0,
+   "link_to": "Employee Change Request",
    "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
@@ -538,7 +549,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-13 12:00:00.000000",
+ "modified": "2026-12-15 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Iranian HR",

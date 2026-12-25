@@ -1446,3 +1446,58 @@ Return to Work,بازگشت به کار
 The settlement takes it from here.,تسویه حساب آن را از اینجا برمی‌دارد.
 Opinion of the Labour Council or Decision of the Board,نظر شورای کار یا رأی هیئت
 "Number, date and result of the positive opinion of the Islamic Labour Council or the guild association, or of the dispute board's decision.",شماره، تاریخ و نتیجه نظر مثبت شورای اسلامی کار یا انجمن صنفی، یا رأی هیئت تشخیص.
+The request changes nothing. Fill in what changes.,درخواست چیزی را تغییر نمی‌دهد. آنچه تغییر می‌کند را وارد کنید.
+Family row {0},ردیف {0} خانواده
+Nobody decides their own request.,هیچ‌کس درباره درخواست خودش تصمیم نمی‌گیرد.
+A new Sheba is approved by whoever may change the bank fields of the employee file (the Payroll Manager).,شبای جدید را کسی تأیید می‌کند که اجازه تغییر اطلاعات بانکی پرونده کارمند را دارد (مدیر حقوق و دستمزد).
+An approved request is not cancelled. A new request changes the file again.,درخواست تأییدشده لغو نمی‌شود. با درخواست جدید پرونده دوباره تغییر می‌کند.
+Say why the request is rejected.,علت رد درخواست را بنویسید.
+{0}: enter the last day and why it ends.,{0}: روز آخر و علت پایان را وارد کنید.
+"{0}: the last day is before {1}, the first.",{0}: روز آخر پیش از {1}، روز اول، است.
+"Family row {0}: the file has {1} members of that relation with this name or national code, not one.",ردیف {0} خانواده: پرونده {1} عضو با این نسبت و این نام یا کد ملی دارد، نه یکی.
+{0} is already {1}.,{0} هم‌اکنون {1} است.
+The postal code {0} is not valid.,کد پستی {0} معتبر نیست.
+The mobile number {0} is not valid: 11 digits beginning with 09.,شماره همراه {0} معتبر نیست: ۱۱ رقم که با ۰۹ شروع شود.
+{0}: enter the date of birth or the day from which the person counts.,{0}: تاریخ تولد یا روزی را که از آن مشمول می‌شود وارد کنید.
+Your user is not linked to an employee.,کاربر شما به هیچ کارمندی وصل نیست.
+Employee Change Request,درخواست تغییر اطلاعات کارمند
+Requested On,تاریخ درخواست
+Address and Telephone,نشانی و تلفن
+Fill in only what changes.,فقط آنچه تغییر می‌کند را وارد کنید.
+New Current Address,نشانی فعلی جدید
+New Permanent Address,نشانی دائم جدید
+New Postal Code,کد پستی جدید
+New Mobile Number,شماره همراه جدید
+New Sheba,شبای جدید
+An account in the employee's own name. Approved by whoever may change the bank fields.,حسابی به نام خود کارمند. کسی آن را تأیید می‌کند که اجازه تغییر اطلاعات بانکی را دارد.
+Family Members to Add or End,اعضای خانواده برای افزودن یا پایان
+Supporting Document,مدرک پشتیبان
+"A birth or marriage certificate, a bank letter, a utility bill.",شناسنامه یا سند ازدواج، نامه بانک، قبض.
+Decision,تصمیم
+Note of the Decision,توضیح تصمیم
+Decided On,تاریخ تصمیم
+Values before the Change,مقادیر پیش از تغییر
+Employee Change Request Member,عضو خانواده در درخواست تغییر
+The day of the marriage or the birth.,روز ازدواج یا تولد.
+Why It Ends,علت پایان
+Set by HR,توسط منابع انسانی
+Submitting approves the request and changes the employee file.,ثبت، درخواست را تأیید می‌کند و پرونده کارمند را تغییر می‌دهد.
+Why,علت
+Reject the Request,رد درخواست
+My Pay and Leave,حقوق و مرخصی من
+Nothing yet.,هنوز چیزی نیست.
+Yearly leave left: {0} days,مانده مرخصی سالانه: {0} روز
+Add or End,افزودن یا پایان
+Set Last Day,تعیین روز آخر
+Approved,تأییدشده,Employee Change Request
+Requested,درخواست‌شده,Employee Change Request
+Payslips,فیش‌های حقوقی
+Missions,مأموریت‌ها
+Loans and Deductions,وام‌ها و کسور
+Change Requests,درخواست‌های تغییر
+New Leave,مرخصی جدید
+New Hourly Leave,مرخصی ساعتی جدید
+New Mission,مأموریت جدید
+New Change Request,درخواست تغییر جدید
+My Requests,درخواست‌های من
+Self Service,خدمات کارکنان

@@ -21,7 +21,8 @@ add_to_apps_screen = [
 		"name": "iranian_erpnext_hr",
 		"logo": "/assets/iranian_erpnext_hr/images/iranian-hr-logo.svg",
 		"title": "Iranian HR",
-		"route": app_home,
+		# not a desk route, so the desk opens it as it is and it sends each user to their own landing
+		"route": "/iranian-hr",
 		"has_permission": "iranian_erpnext_hr.apps_screen.has_app_permission",
 		"sequence_id": 4,
 	}
@@ -401,6 +402,9 @@ permission_query_conditions = {
 	"Personnel Import": "iranian_erpnext_hr.access.payroll_query",
 	"Headcount Approval": "iranian_erpnext_hr.access.headcount_query",
 	"Disciplinary Record": "iranian_erpnext_hr.access.own_query",
+	"Employee Change Request": "iranian_erpnext_hr.access.own_draft_query",
+	"Hourly Leave": "iranian_erpnext_hr.access.own_draft_query",
+	"Mission Order": "iranian_erpnext_hr.access.own_draft_query",
 }
 
 has_permission = {
@@ -424,6 +428,9 @@ has_permission = {
 	"Personnel Import": "iranian_erpnext_hr.access.payroll_permission",
 	"Headcount Approval": "iranian_erpnext_hr.access.headcount_permission",
 	"Disciplinary Record": "iranian_erpnext_hr.access.own_permission",
+	"Employee Change Request": "iranian_erpnext_hr.access.own_draft_permission",
+	"Hourly Leave": "iranian_erpnext_hr.access.own_draft_permission",
+	"Mission Order": "iranian_erpnext_hr.access.own_draft_permission",
 }
 
 doctype_js = {
