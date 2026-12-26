@@ -204,6 +204,30 @@ class TestStatus(LoanTestCase):
 		plan.reload().cancel()
 		self.assertEqual(self.status(plan), plans.CANCELLED)
 
+	def test_a_request_that_is_no_longer_allowed_can_be_rejected(self):
+		"""Another loan reached the limit, or the type was disabled or changed since: likely reasons to reject it."""
+		person = self.hired("no longer")
+		kind = self.loan_type(highest_loan=100_000_000)
+		first, second = (
+			fx.make_plan(person, kind, FIRST.start, submit=False, total=80_000_000, instalments=3)
+			for _number in range(2)
+		)
+		first.submit()
+		second.reload()
+		second.total = 1_000  # what was typed and not saved is not part of the request
+		second.reject("Over the limit")
+		second.reload()
+		self.assertEqual((second.status, second.total), (plans.REJECTED, 80_000_000))
+		with self.refused("would owe"):
+			second.save()
+		second.reload().delete()
+		third = fx.make_plan(person, kind, FIRST.start, submit=False, total=1_000_000, instalments=3)
+		doc = frappe.get_doc(plans.TYPE, kind)
+		doc.update({"disabled": 1, "instalment_unit": 1_000}).save()
+		third.reload().reject("No longer offered")
+		third.reload()
+		self.assertEqual((third.status, third.amount, third.remainder), (plans.REJECTED, 333_333, 1))
+
 	def test_only_who_may_approve_may_reject(self):
 		plan = fx.make_plan(self.hired("asks"), self.loan_type(), FIRST.start, submit=False, amount=1_000)
 		with self.set_user(fx.make_user("loan clerk", "Payroll User", company=COMPANY)):

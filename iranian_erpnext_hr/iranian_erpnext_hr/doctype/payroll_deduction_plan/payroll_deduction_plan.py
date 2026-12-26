@@ -34,7 +34,7 @@ class PayrollDeductionPlan(Document):
 		self.set_payment()
 		self.check_cap()
 		if self.docstatus == 0:  # saving a rejected plan asks again
-			self.status = plans.REJECTED if self.flags.reject else plans.REQUESTED
+			self.status = plans.REQUESTED
 
 	def set_whole_months(self):
 		self.from_date = PayrollMonth.of(self.from_date).start
@@ -147,16 +147,19 @@ class PayrollDeductionPlan(Document):
 
 	@frappe.whitelist()
 	def reject(self, reason: str) -> None:
-		"""The request stays as a draft. Whoever wrote it can change it, and saving it asks again."""
+		"""The request stays as a draft. Whoever wrote it can change it, and saving it asks again. What is rejected is the
+		request as it was saved, also when its type would no longer allow it: that may be why."""
+		self.reload()
 		self.check_permission("submit")
 		if self.docstatus != 0:
 			frappe.throw(_("Only a request can be rejected."))
 		if not (reason or "").strip():
 			frappe.throw(_("Enter the reason for the rejection."))
 		self.rejection_reason = reason.strip()
-		self.flags.reject = True
+		self.status = plans.REJECTED
+		self.flags.ignore_validate = True
 		self.save()
-		self.flags.reject = False
+		self.flags.ignore_validate = False
 
 	def before_submit(self):
 		if self.get_db_value("status") == plans.REJECTED:
