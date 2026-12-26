@@ -137,6 +137,11 @@ def deducted(reference, employee, before=None):
 	)
 
 
+def has_lines(reference, employee, before):
+	"""Whether an approved month before this one took or carried something for it."""
+	return any(line.reference == reference for line in _lines_of_references(employee, before))
+
+
 def paid_into(reference, employee, before):
 	"""Both shares of a plan in the approved months before this one."""
 	return sum(

@@ -1554,3 +1554,42 @@ The Whole Balance Is Deducted,کل مانده کسر می‌شود
 Not Deducted by the Settlement,در تسویه حساب کسر نمی‌شود
 Refused,رد می‌شود,Payroll Policy
 "{0} has no submitted Payroll Policy for {1}, so no pay item can be added to the order. Submit a Payroll Policy first.",{0} برای {1} سیاست حقوق و دستمزد ثبت‌شده ندارد، پس نمی‌توان قلم حقوقی به حکم افزود. نخست یک سیاست حقوق و دستمزد ثبت کنید.
+The number of instalments cannot be below zero.,تعداد اقساط نمی‌تواند منفی باشد.
+A number of instalments needs a fixed amount.,تعیین تعداد اقساط فقط با مبلغ ثابت ممکن است.
+Enter the total of the loan. The instalments are worked out from what is still owed.,مبلغ کل وام را وارد کنید. اقساط از ماندهٔ بدهی محاسبه می‌شوند.
+The day the loan was paid cannot be in the future.,تاریخ پرداخت وام نمی‌تواند در آینده باشد.
+Only a request can be rejected.,فقط درخواست را می‌توان رد کرد.
+Enter the reason for the rejection.,دلیل رد را وارد کنید.
+"{0} in {1} instalments, rounded down to {2} rials, leaves nothing for a month.",مبلغ {0} در {1} قسط، با گرد کردن رو به پایین به {2} ریال، برای هر ماه چیزی باقی نمی‌گذارد.
+{0} has a limit. Enter the total of the loan.,{0} سقف دارد. مبلغ کل وام را وارد کنید.
+{0} was rejected. Save it again first to ask once more.,{0} رد شده است. برای درخواست دوباره، نخست آن را ذخیره کنید.
+"With this loan {0} would owe {1}, and {2} allows {3}. Lower the loan, or enter the reason for exceeding the limit.",با این وام بدهی {0} به {1} می‌رسد، در حالی که سقف {2} برابر {3} است. مبلغ وام را کم کنید یا دلیل عبور از سقف را وارد کنید.
+Waiting for Payment,در انتظار پرداخت وام
+Being Deducted,در حال کسر
+Repaid,بازپرداخت‌شده
+Ended,پایان‌یافته
+Reason for the Rejection,دلیل رد
+Number of Instalments,تعداد اقساط
+For what is still owed when this plan begins. The amount of a month is worked out from it. Empty: enter the amount yourself.,برای بدهی باقی‌مانده در آغاز این برنامه. مبلغ هر ماه از آن محاسبه می‌شود. خالی: مبلغ را خودتان وارد کنید.
+Rounding Remainder,باقی‌ماندهٔ گرد کردن
+Rounding Remainder Is Added to,باقی‌ماندهٔ گرد کردن افزوده شود به
+Empty: as the type of deduction says.,خالی: همان‌گونه که در نوع کسور آمده است.
+Last Instalment,قسط آخر
+First Instalment,قسط اول
+Deducted Only after the Loan Is Paid,کسر فقط پس از پرداخت وام
+Loan Paid On,تاریخ پرداخت وام
+Nothing is deducted before the month of this day.,پیش از ماهِ این تاریخ چیزی کسر نمی‌شود.
+Reason for Exceeding the Limit,دلیل عبور از سقف
+Only if the person owes more with this loan than the type of deduction allows.,فقط اگر بدهی شخص با این وام از سقف نوع کسور بیشتر شود.
+Loans,وام‌ها
+Highest Amount a Person May Owe,سقف بدهی هر شخص
+All loans of this type of one person together. Zero: no limit. A loan above it needs a reason.,مجموع همهٔ وام‌های یک شخص از این نوع. صفر: بدون سقف. وام بالاتر از آن به دلیل نیاز دارد.
+An approved loan waits until the day it was paid is entered. Also for a loan that an outside lender pays.,وام تأییدشده تا زمانی که تاریخ پرداخت آن وارد شود منتظر می‌ماند. برای وامی که وام‌دهندهٔ بیرونی می‌پردازد نیز همین‌گونه است.
+Instalments Are Rounded Down to (Rials),گرد کردن اقساط رو به پایین به (ریال)
+"For a loan entered with a number of instalments. For example 1,000. Empty: to the rial.",برای وامی که با تعداد اقساط وارد می‌شود. برای نمونه ۱٬۰۰۰. خالی: تا یک ریال.
+What rounding the instalments leaves over. A single loan can choose otherwise.,آنچه از گرد کردن اقساط باقی می‌ماند. برای هر وام می‌توان جداگانه انتخاب کرد.
+This request was rejected. Change it and save it to ask again.,این درخواست رد شده است. برای درخواست دوباره، آن را اصلاح و ذخیره کنید.
+Nothing is deducted yet. Enter the day the loan was paid in the field Loan Paid On.,هنوز چیزی کسر نمی‌شود. تاریخ پرداخت وام را در فیلد «تاریخ پرداخت وام» وارد کنید.
+Requested,درخواست‌شده,Payroll Deduction Plan
+Rejected,ردشده,Payroll Deduction Plan
+Cancelled,لغوشده,Payroll Deduction Plan

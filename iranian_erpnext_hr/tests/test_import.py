@@ -213,8 +213,10 @@ class TestPersonnelImport(OrderTestCase):
 					"Amount of a Month",
 					"Total",
 					"Repaid before This Plan",
+					"Number of Instalments",
 				],
-				["T-1", "Fund Loan", "1470/01/01", "۲٬۰۰۰٬۰۰۰", 50_000_000, 10_000_000],
+				["T-1", "Fund Loan", "1470/01/01", "۲٬۰۰۰٬۰۰۰", 50_000_000, 10_000_000, None],
+				["T-1", "Fund Loan", "1470/02/01", None, 100_000_000, None, 3],
 			],
 			"Opening Balances": [
 				[
@@ -242,11 +244,13 @@ class TestPersonnelImport(OrderTestCase):
 			importer.run()
 		self.assertEqual(importer.problems, [])
 		employee = frappe.db.get_value("Employee", {"employee_number": "T-1", "company": COMPANY})
-		plan = frappe.get_doc("Payroll Deduction Plan", {"employee": employee})
+		plan = frappe.get_doc("Payroll Deduction Plan", {"employee": employee, "total": 50_000_000})
 		self.assertEqual(
 			(plan.deduction_type, plan.amount, plan.total, plan.docstatus),
 			(kind.name, 2_000_000, 50_000_000, 1),
 		)
+		plan = frappe.get_doc("Payroll Deduction Plan", {"employee": employee, "total": 100_000_000})
+		self.assertEqual((plan.instalments, plan.amount, plan.remainder), (3, 33_333_333, 1))
 		opening = frappe.get_doc("Payroll Opening Balance", {"employee": employee})
 		self.assertEqual((opening.tax_months, opening.taxable, opening.docstatus), (2, 400_000_000, 1))
 

@@ -378,6 +378,7 @@ scheduler_events = {
 	"daily": [
 		"iranian_erpnext_hr.personnel.terms.sync_all",
 		"iranian_erpnext_hr.personnel.reminders.send",
+		"iranian_erpnext_hr.inputs.plans.refresh_ended",
 	],
 }
 

@@ -15,7 +15,13 @@
   "limited",
   "column_rules",
   "tax_deductible",
-  "disabled"
+  "disabled",
+  "section_loans",
+  "highest_loan",
+  "waits_for_payment",
+  "column_loans",
+  "instalment_unit",
+  "remainder_in"
  ],
  "fields": [
   {
@@ -92,11 +98,48 @@
    "fieldname": "disabled",
    "fieldtype": "Check",
    "label": "Disabled"
+  },
+  {
+   "fieldname": "section_loans",
+   "fieldtype": "Section Break",
+   "label": "Loans",
+   "depends_on": "eval:doc.kind=='Loan'"
+  },
+  {
+   "fieldname": "highest_loan",
+   "fieldtype": "Currency",
+   "label": "Highest Amount a Person May Owe",
+   "precision": "0",
+   "description": "All loans of this type of one person together. Zero: no limit. A loan above it needs a reason."
+  },
+  {
+   "fieldname": "waits_for_payment",
+   "fieldtype": "Check",
+   "label": "Deducted Only after the Loan Is Paid",
+   "description": "An approved loan waits until the day it was paid is entered. Also for a loan that an outside lender pays."
+  },
+  {
+   "fieldname": "column_loans",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "instalment_unit",
+   "fieldtype": "Int",
+   "label": "Instalments Are Rounded Down to (Rials)",
+   "description": "For a loan entered with a number of instalments. For example 1,000. Empty: to the rial."
+  },
+  {
+   "fieldname": "remainder_in",
+   "fieldtype": "Select",
+   "label": "Rounding Remainder Is Added to",
+   "options": "Last Instalment\nFirst Instalment",
+   "default": "Last Instalment",
+   "description": "What rounding the instalments leaves over. A single loan can choose otherwise."
   }
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-26 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Deduction Type",

@@ -12,6 +12,8 @@
   "deduction_type",
   "reference_number",
   "guarantor",
+  "status",
+  "rejection_reason",
   "section_period",
   "from_date",
   "column_period",
@@ -27,8 +29,14 @@
   "employer_percent",
   "section_total",
   "total",
+  "instalments",
+  "remainder",
+  "remainder_in",
   "column_total",
   "repaid_before",
+  "waits_for_payment",
+  "paid_on",
+  "cap_reason",
   "column_balance",
   "balance",
   "section_pauses",
@@ -93,6 +101,26 @@
    "label": "Guarantor"
   },
   {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Requested\nRejected\nWaiting for Payment\nBeing Deducted\nRepaid\nEnded\nCancelled",
+   "default": "Requested",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "rejection_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for the Rejection",
+   "read_only": 1,
+   "no_copy": 1,
+   "depends_on": "rejection_reason"
+  },
+  {
    "fieldname": "section_period",
    "fieldtype": "Section Break",
    "label": "Months"
@@ -135,7 +163,8 @@
    "label": "Amount of a Month",
    "precision": "0",
    "depends_on": "eval:doc.amount_rule!='Percentage'",
-   "description": "For each covered person: the employee and every family member with supplementary insurance in the month."
+   "description": "For each covered person: the employee and every family member with supplementary insurance in the month.",
+   "read_only_depends_on": "eval:doc.instalments"
   },
   {
    "fieldname": "percent",
@@ -189,6 +218,28 @@
    "precision": "0"
   },
   {
+   "fieldname": "instalments",
+   "fieldtype": "Int",
+   "label": "Number of Instalments",
+   "description": "For what is still owed when this plan begins. The amount of a month is worked out from it. Empty: enter the amount yourself."
+  },
+  {
+   "fieldname": "remainder",
+   "fieldtype": "Currency",
+   "label": "Rounding Remainder",
+   "precision": "0",
+   "read_only": 1,
+   "depends_on": "eval:doc.instalments"
+  },
+  {
+   "fieldname": "remainder_in",
+   "fieldtype": "Select",
+   "label": "Rounding Remainder Is Added to",
+   "options": "\nLast Instalment\nFirst Instalment",
+   "depends_on": "eval:doc.instalments",
+   "description": "Empty: as the type of deduction says."
+  },
+  {
    "fieldname": "column_total",
    "fieldtype": "Column Break"
   },
@@ -197,6 +248,28 @@
    "fieldtype": "Currency",
    "label": "Repaid before This Plan",
    "precision": "0"
+  },
+  {
+   "fieldname": "waits_for_payment",
+   "fieldtype": "Check",
+   "label": "Deducted Only after the Loan Is Paid",
+   "read_only": 1,
+   "depends_on": "waits_for_payment"
+  },
+  {
+   "fieldname": "paid_on",
+   "fieldtype": "Date",
+   "label": "Loan Paid On",
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "depends_on": "waits_for_payment",
+   "description": "Nothing is deducted before the month of this day."
+  },
+  {
+   "fieldname": "cap_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Exceeding the Limit",
+   "description": "Only if the person owes more with this loan than the type of deduction allows."
   },
   {
    "fieldname": "column_balance",
@@ -255,7 +328,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 20:00:00.000000",
+ "modified": "2026-12-26 14:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Deduction Plan",

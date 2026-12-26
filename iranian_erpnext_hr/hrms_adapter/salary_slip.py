@@ -7,6 +7,7 @@ from frappe.utils import flt
 from iranian_erpnext_hr.engine.result import DEDUCTION, EARNING, EMPLOYER
 from iranian_erpnext_hr.hrms_adapter import calculation, seams
 from iranian_erpnext_hr.hrms_adapter.switch import is_enabled
+from iranian_erpnext_hr.inputs import plans
 from iranian_erpnext_hr.payroll import locks
 from iranian_erpnext_hr.payroll.month import PayrollMonth, validate_whole_month
 from iranian_erpnext_hr.records import store
@@ -109,6 +110,7 @@ def keep_record(doc, method=None):
 def activate_record(doc, method=None):
 	if is_enabled(doc.company):
 		store.activate(doc.name)
+		plans.refresh_status(doc.employee)
 
 
 def tell_form(doc, method=None):
@@ -120,3 +122,4 @@ def tell_form(doc, method=None):
 def supersede_record(doc, method=None):
 	if is_enabled(doc.company):
 		store.supersede(doc.name)
+		plans.refresh_status(doc.employee)

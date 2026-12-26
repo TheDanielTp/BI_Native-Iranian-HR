@@ -193,6 +193,8 @@ def cleared(doc, month):
 		kind = frappe.get_cached_doc(plans.TYPE, plan.deduction_type)
 		if kind.kind not in CLEARED:
 			continue
+		if plans.waits(plan):  # the money was never given
+			continue
 		balance = plans.balance_of(plan, month.after(1))
 		if balance:
 			yield m.Deduction(
@@ -206,9 +208,11 @@ def cleared(doc, month):
 
 def activate(doc):
 	frappe.db.set_value(RECORD, {"settlement": doc.name, "status": DRAFT}, "status", ACTIVE)
+	plans.refresh_status(doc.employee)
 
 
 def supersede(doc):
 	frappe.db.set_value(RECORD, {"settlement": doc.name, "status": ACTIVE}, "status", SUPERSEDED)
 	for name in frappe.get_all(RECORD, {"settlement": doc.name, "status": DRAFT}, pluck="name"):
 		frappe.delete_doc(RECORD, name, ignore_permissions=True, force=True)
+	plans.refresh_status(doc.employee)

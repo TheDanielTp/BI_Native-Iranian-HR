@@ -78,8 +78,9 @@ frappe.pages["self-service"].on_page_load = function (wrapper) {
 			)}
 			${table("Loans and Deductions", data.loans, [
 				["Type of Deduction", (row) => link("Payroll Deduction Plan", row.name, row.deduction_type)],
-				["Total", (row) => money(row.total)],
-				["Balance", (row) => money(row.balance)],
+				["Total", (row) => (row.total ? money(row.total) : "")],
+				["Balance", (row) => (row.total ? money(row.balance) : "")],
+				["Status", (row) => esc(__(row.status, null, "Payroll Deduction Plan"))],
 			])}
 			${table(
 				"Change Requests",

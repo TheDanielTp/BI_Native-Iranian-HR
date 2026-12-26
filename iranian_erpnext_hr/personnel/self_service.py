@@ -9,6 +9,7 @@ from frappe.utils import getdate
 from rahparvaz.localization.calendar import format_jalali, to_jalali
 
 from iranian_erpnext_hr.attendance import leave
+from iranian_erpnext_hr.inputs import plans
 
 ROWS = 12
 
@@ -82,11 +83,12 @@ def overview() -> dict:
 				"Mission Order", ["name", "from_date", "to_date", "days", "destination", "docstatus"], mine
 			)
 		],
-		"loans": listed(
-			"Payroll Deduction Plan",
-			["name", "deduction_type", "total", "balance"],
-			{**mine, "docstatus": 1},
-		),
+		"loans": [
+			{**row, "balance": plans.balance_of(frappe.get_cached_doc(plans.PLAN, row.name))}
+			for row in listed(
+				plans.PLAN, ["name", "deduction_type", "total", "status"], {**mine, "docstatus": 1}
+			)
+		],
 		"requests": [
 			{**row, "requested_on": jalali(row.requested_on)}
 			for row in listed(

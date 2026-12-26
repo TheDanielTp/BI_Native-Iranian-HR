@@ -109,6 +109,17 @@ class TestSettlement(SettlementCase):
 		self.assertEqual(doc.total_deductions, 0)
 		self.assertEqual(doc.net_pay, doc.total_earnings)
 
+	def test_a_loan_that_was_never_paid_is_not_recovered(self):
+		"""Design 15.10: it was approved, but the person never got the money."""
+		self.posted()
+		person = self.employees[3]  # has a loan
+		loan = frappe.db.get_value("Payroll Deduction Plan", {"employee": person, "docstatus": 1})
+		self.leaves(person)
+		self.assertTrue(self.settlement(person, leave_days=5, submit=False).total_deductions)
+		frappe.db.set_value("Payroll Deduction Plan", loan, "waits_for_payment", 1)
+		doc = self.settlement(person, leave_days=5)
+		self.assertEqual(doc.total_deductions, 0)
+
 	def test_unanswered_questions_stop_the_settlement(self):
 		self.posted()
 		self.leaves(self.employees[2])
