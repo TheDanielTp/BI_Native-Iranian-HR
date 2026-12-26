@@ -55,6 +55,7 @@
   "yearly_severance",
   "termination_debts",
   "service_by",
+  "group_service",
   "resignation_severance",
   "resignation_days",
   "column_settlement",
@@ -374,6 +375,13 @@
    "options": "\nDays ÷ 365\nMonths ÷ 12\nNot Used"
   },
   {
+   "fieldname": "group_service",
+   "fieldtype": "Select",
+   "label": "Service in Other Companies of the Group",
+   "options": "\nNot Counted\nCounted unless Severance Was Settled",
+   "description": "Whether the severance of a termination also counts the days listed in the personnel file under Service in the Group."
+  },
+  {
    "fieldname": "resignation_severance",
    "fieldtype": "Select",
    "label": "Severance on Resignation",
@@ -472,7 +480,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-25 20:00:00.000000",
+ "modified": "2026-12-26 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Policy",

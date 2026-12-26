@@ -16,6 +16,8 @@ import frappe
 from frappe import _
 from frappe.utils import cint, strip_html
 
+from iranian_erpnext_hr.personnel import guarantees
+
 MAX_ROWS = 90
 SOURCE_TYPE, SOURCE_NAME = "ir_payroll_doctype", "ir_payroll_document"
 
@@ -322,6 +324,9 @@ def cancel(names, source=None):
 
 def refuse_own_cancel(doc, method=None):
 	"""Journal Entry ``before_cancel``: a payroll voucher is cancelled through the document that made it."""
+	# a voucher of a guarantee is accounting's own: it only refers to the guarantee
+	if doc.get(SOURCE_TYPE) == guarantees.GUARANTEE:
+		return
 	if doc.get(SOURCE_NAME) and not doc.flags.get("from_payroll"):
 		frappe.throw(
 			_("{0} was made by {1} {2}: cancel it there.").format(

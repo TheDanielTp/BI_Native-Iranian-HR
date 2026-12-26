@@ -21,6 +21,7 @@
   "skilled",
   "probation_until",
   "renews",
+  "job_requisition",
   "section_work",
   "site",
   "department",
@@ -146,6 +147,15 @@
    "no_copy": 1
   },
   {
+   "fieldname": "job_requisition",
+   "fieldtype": "Link",
+   "label": "Job Requisition",
+   "options": "Job Requisition",
+   "search_index": 1,
+   "depends_on": "eval:!doc.renews",
+   "description": "The approved requisition this person fills. Found by itself when the person was hired through a Job Offer."
+  },
+  {
    "fieldname": "section_work",
    "fieldtype": "Section Break",
    "label": "Place and Hours of Work"
@@ -258,8 +268,14 @@
  ],
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
- "links": [],
- "modified": "2026-12-08 16:00:00.000000",
+ "links": [
+  {
+   "group": "Guarantees",
+   "link_doctype": "Employment Guarantee",
+   "link_fieldname": "contract"
+  }
+ ],
+ "modified": "2026-12-26 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Employment Contract",

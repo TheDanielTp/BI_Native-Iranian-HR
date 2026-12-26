@@ -347,6 +347,9 @@ doc_events = {
 		"before_submit": "iranian_erpnext_hr.attendance.hooks.attendance_changed",
 		"before_cancel": "iranian_erpnext_hr.attendance.hooks.attendance_changed",
 	},
+	"Job Requisition": {
+		"validate": "iranian_erpnext_hr.personnel.hiring.validate",
+	},
 	"Leave Type": {
 		"validate": "iranian_erpnext_hr.attendance.hooks.check_leave_type",
 	},
@@ -403,6 +406,7 @@ permission_query_conditions = {
 	"Personnel Import": "iranian_erpnext_hr.access.payroll_query",
 	"Headcount Approval": "iranian_erpnext_hr.access.headcount_query",
 	"Disciplinary Record": "iranian_erpnext_hr.access.own_query",
+	"Employment Guarantee": "iranian_erpnext_hr.access.own_query",
 	"Employee Change Request": "iranian_erpnext_hr.access.own_draft_query",
 	"Hourly Leave": "iranian_erpnext_hr.access.own_draft_query",
 	"Mission Order": "iranian_erpnext_hr.access.own_draft_query",
@@ -429,6 +433,7 @@ has_permission = {
 	"Personnel Import": "iranian_erpnext_hr.access.payroll_permission",
 	"Headcount Approval": "iranian_erpnext_hr.access.headcount_permission",
 	"Disciplinary Record": "iranian_erpnext_hr.access.own_permission",
+	"Employment Guarantee": "iranian_erpnext_hr.access.own_permission",
 	"Employee Change Request": "iranian_erpnext_hr.access.own_draft_permission",
 	"Hourly Leave": "iranian_erpnext_hr.access.own_draft_permission",
 	"Mission Order": "iranian_erpnext_hr.access.own_draft_permission",
@@ -439,4 +444,7 @@ doctype_js = {
 	"Salary Slip": "public/js/salary_slip.js",
 	"Monthly Work Summary": "public/js/sheet_input.js",
 	"Payroll Item Batch": "public/js/sheet_input.js",
+	"Employee Onboarding": "public/js/employee_onboarding.js",
+	"Employee Onboarding Template": "public/js/boarding_template.js",
+	"Employee Separation Template": "public/js/boarding_template.js",
 }

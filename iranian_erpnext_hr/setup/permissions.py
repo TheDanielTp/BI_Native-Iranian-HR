@@ -95,6 +95,26 @@ LINKED_RECORDS = {
 }
 
 
+# HR runs the exit tasks; HRMS lets only a system manager submit them. Payroll names a cycle when it lists people from an
+# appraisal, without seeing the appraisals.
+HR_DOCUMENTS = {
+	"Employee Separation": {
+		("HR Manager", 0): "read write create submit cancel amend report export print email share"
+	},
+	"Appraisal Cycle": {("Payroll User", 0): "select", ("Payroll Manager", 0): "select"},
+}
+
+
+def open_hr_documents():
+	"""Also run by a patch on older sites. What an administrator already set for a document stays."""
+	for doctype, permissions in HR_DOCUMENTS.items():
+		if frappe.db.exists("Custom DocPerm", {"parent": doctype}):
+			continue
+		for (role, level), rights in permissions.items():
+			set_rights(doctype, role, level, rights)
+		frappe.clear_cache(doctype=doctype)
+
+
 def setup():
 	create_roles()
 	protect_pay_fields()
@@ -106,6 +126,7 @@ def setup():
 		for role in ("Payroll User", "Payroll Manager"):
 			set_rights(doctype, role, 0, rights)
 		frappe.clear_cache(doctype=doctype)
+	open_hr_documents()
 	close_hrms_pay_reports()
 	protect_self_service()
 

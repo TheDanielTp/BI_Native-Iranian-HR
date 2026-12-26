@@ -1,8 +1,8 @@
 """Group headcount and cost (design 13.2): people by education, contract kind, staff category and site, their
-average number over the period, and base, overtime and other cost per person and month, beside the approved headcount.
+average number over the period, base, overtime and other cost per person and month, beside the approved headcount, and
+the training of the period in minutes per person.
 
-Only aggregates are shown, so the group's viewer reads it without seeing anybody's pay. Training minutes come with
-slice 7. Supplied workers are paid by their supplier: their cost is the movement of the company's labour supply
+Only aggregates are shown, so the group's viewer reads it without seeing anybody's pay. Supplied workers are paid by their supplier: their cost is the movement of the company's labour supply
 accounts, shared evenly over their person-months.
 """
 
@@ -13,7 +13,7 @@ from frappe.utils import getdate
 from iranian_erpnext_hr import access
 from iranian_erpnext_hr.engine import model as m
 from iranian_erpnext_hr.payroll.month import PayrollMonth
-from iranian_erpnext_hr.personnel import terms
+from iranian_erpnext_hr.personnel import terms, training
 from iranian_erpnext_hr.records import ACTIVE, LINE, RECORD, reading
 
 HEADCOUNT = "Headcount Approval"
@@ -46,10 +46,13 @@ def execute(filters=None):
 	for month in months:
 		for contract in contracts_of_month(filters.company, month):
 			key = key_of(contract, filters.by_education)
-			group = groups.setdefault(key, frappe._dict(person_months=0, base=0, overtime=0, other=0))
+			group = groups.setdefault(
+				key, frappe._dict(person_months=0, base=0, overtime=0, other=0, minutes=0)
+			)
 			group.person_months += 1
 			where[(contract.employee, month.name)] = key
 	add_pay(groups, where, [month.name for month in months])
+	unknown = add_training(groups, where, months)
 	supplied = labour_supply_cost(filters)
 	supplied_months = sum(group.person_months for key, group in groups.items() if key[1] == "Labour Supply")
 	approved = approvals(filters) if not filters.by_education else {}
@@ -60,6 +63,7 @@ def execute(filters=None):
 		if kind == "Labour Supply" and supplied_months:
 			group.other += supplied * group.person_months / supplied_months
 		count = group.person_months or 1
+		average = group.person_months / max(len(months), 1)
 		rows.append(
 			{
 				"site": site,
@@ -67,15 +71,19 @@ def execute(filters=None):
 				"cost_group": GROUPS.get(kind, _("Part Time and Others")),
 				"staff_category": _(category) if category else None,
 				"education": _(education) if education else None,
-				"average_number": round(group.person_months / max(len(months), 1), 2),
+				"average_number": round(average, 2),
 				"approved": approved.get((site, kind, category)),
 				"base": int(group.base / count),
 				"overtime": int(group.overtime / count),
 				"other": int(group.other / count),
+				"training": round(group.minutes / average) if average else 0,
 				"currency": "IRR",
 			}
 		)
-	return columns(filters), rows, None, None, summary(rows, approvals(filters), supplied)
+	message = unknown and _(
+		"Training without hours is not counted: {0}. Enter Hours of Training on the event."
+	).format(", ".join(frappe.utils.escape_html(event) for event in unknown))
+	return columns(filters), rows, message or None, None, summary(rows, approvals(filters), supplied)
 
 
 def check_access(company):
@@ -138,6 +146,18 @@ def add_pay(groups, where, months):
 			continue
 		part = "base" if row.rule == m.BASE else "overtime" if row.rule in OVERTIME else "other"
 		groups[key][part] += int(row.amount)
+
+
+def add_training(groups, where, months):
+	"""The minutes of each event go to the group the person was in when it ended. Returns the events without hours."""
+	if not months:
+		return []
+	found, unknown = training.hours(months[0].start_date, months[-1].end_date)
+	for employee, day, spent in found:
+		month = next((month.name for month in months if month.start_date <= day <= month.end_date), None)
+		if key := where.get((employee, month)):
+			groups[key].minutes += round(spent * 60)
+	return unknown
 
 
 def labour_supply_cost(filters):
@@ -224,4 +244,10 @@ def columns(filters):
 		reading.money("base", _("Base Wage per Person and Month")),
 		reading.money("overtime", _("Overtime per Person and Month")),
 		reading.money("other", _("Other Cost per Person and Month")),
+		{
+			"fieldname": "training",
+			"label": _("Training Minutes per Person"),
+			"fieldtype": "Int",
+			"width": 130,
+		},
 	]

@@ -6,3 +6,4 @@
 # Patches added in this section will be executed after doctypes are migrated
 iranian_erpnext_hr.patches.policy_readings
 iranian_erpnext_hr.patches.deduction_plan_status
+iranian_erpnext_hr.patches.hiring_and_exit

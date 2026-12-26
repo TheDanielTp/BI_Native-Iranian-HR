@@ -15,6 +15,7 @@ from iranian_erpnext_hr.personnel import (
 	HOURLY,
 	PART_TIME,
 	headcount,
+	hiring,
 	names,
 	periods,
 	terms,
@@ -24,6 +25,8 @@ from iranian_erpnext_hr.personnel import (
 class EmploymentContract(Document):
 	def before_validate(self):
 		self.site = self.site or default_site(self.employee)
+		if self.is_new() and not self.job_requisition and not self.renews:
+			self.job_requisition = hiring.requisition_of(self.employee)
 
 	def validate(self):
 		self.company = frappe.db.get_value("Employee", self.employee, "company")
@@ -38,6 +41,7 @@ class EmploymentContract(Document):
 		self.validate_hours()
 		self.validate_probation()
 		self.validate_renewal()
+		hiring.check_contract(self)
 
 	def validate_person(self):
 		joined = frappe.db.get_value("Employee", self.employee, "date_of_joining")
@@ -99,9 +103,11 @@ class EmploymentContract(Document):
 	def on_submit(self):
 		terms.sync_employee(self.employee)
 		locks.contract_changed(self)
+		hiring.fill(self)
 
 	def on_cancel(self):
 		locks.contract_changed(self)
+		hiring.reopen(self)
 
 
 @frappe.whitelist()
@@ -116,6 +122,7 @@ def make_renewal(source_name: str, target_doc: str | None = None):
 			"from_date": getdate(source.to_date) + timedelta(days=1) if source.to_date else None,
 			"to_date": None,
 			"contract_number": None,
+			"job_requisition": None,
 		}
 	)
 	return contract

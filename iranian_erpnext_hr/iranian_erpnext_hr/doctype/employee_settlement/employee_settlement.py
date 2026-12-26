@@ -6,6 +6,7 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import get_link_to_form, now_datetime
 
+from iranian_erpnext_hr.personnel import boarding, guarantees, terms
 from iranian_erpnext_hr.posting import draft
 from iranian_erpnext_hr.settlement import TERMINATION, run
 
@@ -19,7 +20,7 @@ class EmployeeSettlement(Document):
 		if self.purpose != TERMINATION:
 			self.reason = None
 		elif not self.reason:
-			self.reason = reason_of_end(self.employee)
+			self.reason = reason_of_end(self.employee, self.settlement_date)
 		for row in self.lines:
 			if not row.amount:
 				frappe.throw(_("Row {0}: enter the amount.").format(row.idx))
@@ -36,6 +37,8 @@ class EmployeeSettlement(Document):
 		return not problems
 
 	def before_submit(self):
+		if self.purpose == TERMINATION:
+			boarding.check_exit(self)
 		problems = run.calculate(self)
 		if problems:
 			frappe.throw("<br>".join(problems), title=_("The Settlement Cannot Be Calculated"))
@@ -44,6 +47,8 @@ class EmployeeSettlement(Document):
 
 	def on_submit(self):
 		run.activate(self)
+		if self.purpose == TERMINATION:
+			guarantees.remind(self)
 		draft.for_document(
 			self,
 			"employee_settlement",
@@ -71,9 +76,9 @@ class EmployeeSettlement(Document):
 		run.supersede(self)
 
 
-def reason_of_end(employee):
+def reason_of_end(employee, day):
 	"""Why work ended, as the End order of the last day of work says."""
-	left = frappe.db.get_value("Employee", employee, "relieving_date")
+	left = terms.left_on(employee, day)
 	if not left:
 		return None
 	return frappe.db.get_value(

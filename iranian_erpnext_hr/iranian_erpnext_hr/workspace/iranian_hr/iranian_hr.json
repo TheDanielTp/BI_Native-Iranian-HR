@@ -1,7 +1,7 @@
 {
  "app": "iranian_erpnext_hr",
  "charts": [],
- "content": "[{\"id\":\"tqg9idkfhd\",\"type\":\"card\",\"data\":{\"card_name\":\"Personnel\",\"col\":4}},{\"id\":\"9czyp6dawn\",\"type\":\"card\",\"data\":{\"card_name\":\"Work and Leave\",\"col\":4}},{\"id\":\"2e1yidgzid\",\"type\":\"card\",\"data\":{\"card_name\":\"Payroll\",\"col\":4}},{\"id\":\"4v6qak4p28\",\"type\":\"card\",\"data\":{\"card_name\":\"Insurance and Tax\",\"col\":4}},{\"id\":\"p5y50i9m45\",\"type\":\"card\",\"data\":{\"card_name\":\"Payroll Setup\",\"col\":4}}]",
+ "content": "[{\"id\":\"tqg9idkfhd\",\"type\":\"card\",\"data\":{\"card_name\":\"Personnel\",\"col\":4}},{\"id\":\"7dhiring01\",\"type\":\"card\",\"data\":{\"card_name\":\"Hiring and Development\",\"col\":4}},{\"id\":\"9czyp6dawn\",\"type\":\"card\",\"data\":{\"card_name\":\"Work and Leave\",\"col\":4}},{\"id\":\"2e1yidgzid\",\"type\":\"card\",\"data\":{\"card_name\":\"Payroll\",\"col\":4}},{\"id\":\"4v6qak4p28\",\"type\":\"card\",\"data\":{\"card_name\":\"Insurance and Tax\",\"col\":4}},{\"id\":\"p5y50i9m45\",\"type\":\"card\",\"data\":{\"card_name\":\"Payroll Setup\",\"col\":4}}]",
  "creation": "2026-12-13 12:00:00.000000",
  "custom_blocks": [],
  "docstatus": 0,
@@ -128,6 +128,102 @@
    "link_count": 0,
    "link_to": "Group Headcount and Cost",
    "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Hiring and Development",
+   "link_count": 8,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Job Requisition",
+   "link_count": 0,
+   "link_to": "Job Requisition",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee Onboarding",
+   "link_count": 0,
+   "link_to": "Employee Onboarding",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employment Guarantee",
+   "link_count": 0,
+   "link_to": "Employment Guarantee",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Employee Separation",
+   "link_count": 0,
+   "link_to": "Employee Separation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Training Event",
+   "link_count": 0,
+   "link_to": "Training Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Training Result",
+   "link_count": 0,
+   "link_to": "Training Result",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Appraisal",
+   "link_count": 0,
+   "link_to": "Appraisal",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Appraisal Scale",
+   "link_count": 0,
+   "link_to": "Appraisal Scale",
+   "link_type": "DocType",
    "onboard": 0,
    "type": "Link"
   },
@@ -549,7 +645,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-15 20:00:00.000000",
+ "modified": "2026-12-26 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Iranian HR",

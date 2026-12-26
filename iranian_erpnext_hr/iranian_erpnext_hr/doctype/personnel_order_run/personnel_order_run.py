@@ -15,6 +15,7 @@ from iranian_erpnext_hr.personnel import (
 	NO_TERMS,
 	SENIORITY_STEP,
 	YEARLY_RAISE,
+	appraisal,
 	names,
 	periods,
 	terms,
@@ -33,6 +34,9 @@ class PersonnelOrderRun(Document):
 
 	def validate(self):
 		names.check_company(self, "site", "department", "new_site", "new_department")
+		if self.purpose != YEARLY_RAISE:
+			self.appraisal_cycle = None
+		appraisal.check(self)
 		if self.purpose == SENIORITY_STEP:
 			self.validate_period()
 		elif not self.effective_from:
@@ -129,14 +133,28 @@ class PersonnelOrderRun(Document):
 			frappe.throw(_("Choose first whether the seniority base and the other items are raised."))
 		self.from_parameters = legal.name
 		rate = versions.percent(self.raise_rate)
+		appraisal.check(self)
+		results = self.appraisal_cycle and appraisal.Results(
+			self.company, self.appraisal_cycle, self.appraisal_scale
+		)
 		for order, contract in self.present(day):
 			if contract.kind in NO_WAGE:
 				continue
 			if getdate(order.effective_from) == day and order.kind in (HIRE, YEARLY_RAISE):
 				continue  # already on the terms of this year
 			share, hours = self.basis(order.employee, contract, day)
-			wage = wage_of(self.company, order.job_group, day) or raised_wage(
-				int(order.wage), rate, int(self.raise_per_day or 0), legal.minimum, share, hours
+			notes = self.outdated_allowances(order, legal)
+			wage, added = wage_of(self.company, order.job_group, day), 0
+			if results:
+				row, note = results.of(order.employee)
+				added = versions.percent(row.raise_rate) if row else 0
+				notes.append(note)
+				if added and wage:
+					notes.append(
+						_("The wage is that of the job group, without a percentage for the appraisal")
+					)
+			wage = wage or raised_wage(
+				int(order.wage), rate + added, int(self.raise_per_day or 0), legal.minimum, share, hours
 			)
 			seniority = order.seniority
 			if self.seniority_in_raise == BY_PERCENTAGE:
@@ -146,7 +164,7 @@ class PersonnelOrderRun(Document):
 				day,
 				new_wage=wage,
 				new_seniority=seniority,
-				note=", ".join(self.outdated_allowances(order, legal)),
+				note=", ".join(notes),
 			)
 
 	def basis(self, employee, contract, day):

@@ -16,6 +16,8 @@
   "raise_rate",
   "raise_per_day",
   "from_parameters",
+  "appraisal_cycle",
+  "appraisal_scale",
   "column_raise",
   "seniority_in_raise",
   "items_in_raise",
@@ -111,6 +113,21 @@
    "label": "Legal Parameters",
    "read_only": 1,
    "description": "Where the two numbers come from. They can be changed here, not below the legal minimum wage."
+  },
+  {
+   "fieldname": "appraisal_cycle",
+   "fieldtype": "Link",
+   "label": "Appraisal Cycle",
+   "options": "Appraisal Cycle",
+   "description": "Optional. The scale adds a percentage to each person's raise by the score of the submitted appraisal."
+  },
+  {
+   "fieldname": "appraisal_scale",
+   "fieldtype": "Link",
+   "label": "Appraisal Scale",
+   "options": "Appraisal Scale",
+   "mandatory_depends_on": "appraisal_cycle",
+   "depends_on": "appraisal_cycle"
   },
   {
    "fieldname": "column_raise",
@@ -220,7 +237,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 16:00:00.000000",
+ "modified": "2026-12-26 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Personnel Order Run",

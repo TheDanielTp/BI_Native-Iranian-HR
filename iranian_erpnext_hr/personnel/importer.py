@@ -13,6 +13,11 @@ from iranian_erpnext_hr.problems import attempt
 from iranian_erpnext_hr.setup.permissions import PAY_FIELDS
 
 NUMBERS = ("Int", "Float", "Currency", "Percent")
+# sheets that fill a table of the employee, and what tells its rows apart
+TABLES = {
+	workbook.FAMILY: ("ir_dependants", ("relation", "person_name")),
+	workbook.GROUP_SERVICE: ("ir_group_service", ("company_name", "from_date")),
+}
 
 
 class Importer:
@@ -24,19 +29,22 @@ class Importer:
 		self.failed = set()  # numbers of employees whose later rows would only repeat the same problem
 
 	def run(self):
-		family = self.grouped(workbook.FAMILY)
+		tables = {sheet: self.grouped(sheet) for sheet in TABLES}
 		people = self.grouped(workbook.PERSON)
 		for number, rows in people.items():
 			for line, _values in rows[1:]:
 				self.problem(workbook.PERSON, line, number, _("The employee number is listed twice."))
-			self.step(workbook.PERSON, rows[0], lambda row=rows[0]: self.save_person(row[1], family))
-		for number, rows in family.items():
-			if number not in people:
-				self.step(
-					workbook.FAMILY,
-					rows[0],
-					lambda number=number: self.save_person({workbook.NUMBER: number}, family),
-				)
+			self.step(workbook.PERSON, rows[0], lambda row=rows[0]: self.save_person(row[1], tables))
+		known = set(people)
+		for sheet, groups in tables.items():
+			for number, rows in groups.items():
+				if number not in known:
+					known.add(number)
+					self.step(
+						sheet,
+						rows[0],
+						lambda number=number: self.save_person({workbook.NUMBER: number}, tables),
+					)
 		contracts = self.rows(workbook.CONTRACTS)
 		for row in sorted(contracts, key=lambda row: getdate(row[1]["from_date"])):
 			self.step(workbook.CONTRACTS, row, lambda row=row: self.save_contract(row[1]))
@@ -149,7 +157,7 @@ class Importer:
 			frappe.throw(_("{0} has no employee with the number {1}.").format(self.company, number))
 		return name
 
-	def save_person(self, values, family):
+	def save_person(self, values, tables):
 		number = values[workbook.NUMBER]
 		name = frappe.db.get_value("Employee", {"employee_number": number, "company": self.company})
 		if name:
@@ -174,14 +182,15 @@ class Importer:
 		if tax and not person.ir_tax_periods:
 			start = PayrollMonth.of(person.date_of_joining).start if person.date_of_joining else None
 			person.append("ir_tax_periods", {"status": tax, "from_date": start})
-		for _line, member in family.get(number, ()):
-			member = {key: value for key, value in member.items() if key != workbook.NUMBER}
-			known = [
-				row
-				for row in person.ir_dependants
-				if (row.relation, row.person_name) == (member["relation"], member["person_name"])
-			]
-			known[0].update(member) if known else person.append("ir_dependants", member)
+		for sheet, (table, keys) in TABLES.items():
+			for _line, member in tables[sheet].get(number, ()):
+				member = {key: value for key, value in member.items() if key != workbook.NUMBER}
+				known = [
+					row
+					for row in person.get(table)
+					if all(str(row.get(key)) == str(member[key]) for key in keys)
+				]
+				known[0].update(member) if known else person.append(table, member)
 		return person.save()
 
 	def save_contract(self, values):

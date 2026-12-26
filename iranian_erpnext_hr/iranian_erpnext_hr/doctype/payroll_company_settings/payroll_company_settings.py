@@ -14,10 +14,20 @@ class PayrollCompanySettings(Document):
 		names.check_company(self, "default_site")
 		names.check_company(self, "overpayment_type")
 		self.check_monthly_run()
+		self.check_guarantee_accounts()
 		if self.has_value_changed("enabled"):
 			self.refuse_switch_during_payroll()
 		if self.enabled:
 			seams.check()
+
+	def check_guarantee_accounts(self):
+		names.check_company(self, "guarantee_account", "guarantee_contra_account")
+		for field in ("guarantee_account", "guarantee_contra_account"):
+			account = self.get(field)
+			if account and not frappe.db.get_value("Account", account, "is_memorandum"):
+				frappe.throw(_("{0} is not a memorandum account.").format(account))
+		if self.guarantee_account and self.guarantee_account == self.guarantee_contra_account:
+			frappe.throw(_("The two accounts of guarantees are the same."))
 
 	def check_monthly_run(self):
 		if self.live_from:

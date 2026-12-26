@@ -8,7 +8,7 @@ from frappe.utils import getdate
 from rahparvaz.localization.calendar import format_jalali, from_jalali, to_jalali
 from rahparvaz.party_identity.checks import digits, national_code_ok
 
-from iranian_erpnext_hr.personnel import iban, periods
+from iranian_erpnext_hr.personnel import iban, periods, terms
 
 ADULT = 18
 
@@ -20,6 +20,7 @@ def validate(doc, method=None):
 	periods.check_whole_months(doc.get("ir_tax_periods") or [], _(doc.meta.get_label("ir_tax_periods")))
 	check_reliefs(doc)
 	check_cost_splits(doc)
+	check_group_service(doc)
 	for row in doc.get("ir_dependants") or []:
 		check_dependant(doc, row)
 	if not doc.is_new() and doc.has_value_changed("company"):
@@ -54,6 +55,25 @@ def check_cost_splits(doc):
 					label, format_jalali(day), sum(shares)
 				)
 			)
+
+
+def check_group_service(doc):
+	"""Design 15.4, P5: the times in other companies of the group, not overlapping each other or a contract here."""
+	rows, label = doc.get("ir_group_service") or [], _(doc.meta.get_label("ir_group_service"))
+	periods.check_no_overlap(rows, label)
+	contracts = terms.contracts_of(doc.name) if rows and not doc.is_new() else []
+	for row in rows:
+		if not 0 <= (row.unpaid_days or 0) <= (getdate(row.to_date) - getdate(row.from_date)).days + 1:
+			frappe.throw(_("{0}: the days without pay are more than the days of the period.").format(label))
+		for contract in contracts:
+			if getdate(row.from_date) <= contract.until and getdate(contract.from_date) <= getdate(
+				row.to_date
+			):
+				frappe.throw(
+					_("{0}: the period from {1} overlaps the contract {2}.").format(
+						label, format_jalali(row.from_date), contract.name
+					)
+				)
 
 
 def check_iban(doc):

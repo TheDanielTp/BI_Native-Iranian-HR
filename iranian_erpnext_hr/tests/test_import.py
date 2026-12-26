@@ -63,6 +63,15 @@ class TestPersonnelImport(OrderTestCase):
 					"for_marriage": frappe._("Yes", "fa"),
 				}
 			],
+			"Service in the Group": [
+				{
+					"employee_number": "T-2",
+					"company_name": "Sister",
+					"from_date": "1469/01/01",
+					"to_date": "1469/06/31",
+					"unpaid_days": "۳",
+				}
+			],
 			"Contracts": [{"employee_number": number, **contract} for number in ("T-1", "T-2")],
 			"Personnel Orders": [
 				{"employee_number": "T-1", **hire, "wage": "۶٬۰۰۰٬۰۰۰"},
@@ -107,6 +116,8 @@ class TestPersonnelImport(OrderTestCase):
 		self.assertEqual(getdate(first.date_of_joining), START)
 		self.assertEqual(first.ir_dependants[0].person_name, "Spouse One")
 		self.assertEqual(first.ir_insurance_periods[0].status, "Insured")
+		service = second.ir_group_service[0]
+		self.assertEqual((service.company_name, service.unpaid_days), ("Sister", 3))
 		one, two = self.order_of(first.name), self.order_of(second.name)
 		self.assertEqual((one.wage, two.wage), (6_000_000, 7_000_000))
 		self.assertEqual(one.monthly_pay, 31 * 6_000_000 + 52_000_000 + 5_000_000)

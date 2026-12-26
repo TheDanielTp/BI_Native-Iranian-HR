@@ -70,6 +70,16 @@ EMPLOYEE = (
 	),
 	field("ir_dependants_section", "Section Break", "Family"),
 	field("ir_dependants", "Table", "Family Members", options="Employee Dependant", no_copy=1),
+	field("ir_group_service_section", "Section Break", "Service in the Group", collapsible=1),
+	field(
+		"ir_group_service",
+		"Table",
+		"Service in the Group",
+		options="Employee Group Service",
+		no_copy=1,
+		description="Work for other companies of the group before this one. The payroll policy says whether the severance of a "
+		"termination counts it. Earlier employers outside the group are not entered here.",
+	),
 	field("ir_hard_job_section", "Section Break", "Hard and Harmful Job", collapsible=1),
 	field(
 		"ir_hard_job_periods",
@@ -155,6 +165,40 @@ OTHERS = {
 			"Paid by the Social Security Organization",
 			insert_after="is_lwp",
 			description="Sick and maternity leave: the employer pays nothing for these days.",
+		),
+	),
+	# hiring and training (design 15.11)
+	"Job Requisition": (
+		field(
+			"ir_site",
+			"Link",
+			"Work Site",
+			options="Payroll Site",
+			insert_after="department",
+			description="With the kind of contract and the staff category, it is compared with the approved headcount.",
+		),
+		select(
+			"ir_contract_kind",
+			"Kind of Contract",
+			("Full Time", "Part Time", "Hourly", "Consultant", "Labour Supply", "Apprentice"),
+			insert_after="ir_site",
+		),
+		select(
+			"ir_staff_category",
+			"Staff Category",
+			("Head Office", "Line Staff"),
+			insert_after="ir_contract_kind",
+		),
+	),
+	"Training Event": (
+		field(
+			"ir_hours",
+			"Float",
+			"Hours of Training",
+			insert_after="end_time",
+			allow_on_submit=1,
+			non_negative=1,
+			description="Of one person, without breaks and nights. A Training Result can give a person other hours.",
 		),
 	),
 	"Shift Type": (

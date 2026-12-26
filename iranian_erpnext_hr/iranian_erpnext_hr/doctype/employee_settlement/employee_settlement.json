@@ -22,6 +22,7 @@
   "unpaid_days",
   "service_days",
   "service_months",
+  "group_service_days",
   "severance_paid",
   "section_leave_eid",
   "leave_days",
@@ -182,6 +183,14 @@
    "precision": "4",
    "read_only": 1,
    "no_copy": 1
+  },
+  {
+   "fieldname": "group_service_days",
+   "fieldtype": "Int",
+   "label": "Days of Service in the Group",
+   "read_only": 1,
+   "depends_on": "group_service_days",
+   "description": "Of other companies of the group, counted in the severance besides the days here."
   },
   {
    "fieldname": "severance_paid",
@@ -428,7 +437,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-13 19:00:00.000000",
+ "modified": "2026-12-26 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Employee Settlement",

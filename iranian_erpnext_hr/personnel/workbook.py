@@ -82,6 +82,12 @@ FAMILY = Sheet(
 	),
 	("relation", "person_name"),
 )
+GROUP_SERVICE = Sheet(
+	"Service in the Group",
+	"Employee Group Service",
+	("company_name", "from_date", "to_date", "unpaid_days", "severance_settled", "document"),
+	("company_name", "from_date", "to_date"),
+)
 CONTRACTS = Sheet(
 	"Contracts",
 	"Employment Contract",
@@ -163,7 +169,7 @@ OPENINGS = Sheet(
 	("from_date", "tax_months", "taxable", "tax", "eid_exempt", "non_cash_exempt", "rounding", "basis"),
 	("from_date",),
 )
-SHEETS = (PERSON, FAMILY, CONTRACTS, ORDERS, ORDER_ITEMS, PLANS, OPENINGS)
+SHEETS = (PERSON, FAMILY, GROUP_SERVICE, CONTRACTS, ORDERS, ORDER_ITEMS, PLANS, OPENINGS)
 
 
 def spellings(text):

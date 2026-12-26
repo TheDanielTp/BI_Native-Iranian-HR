@@ -1593,3 +1593,107 @@ Nothing is deducted yet. Enter the day the loan was paid in the field Loan Paid 
 Requested,درخواست‌شده,Payroll Deduction Plan
 Rejected,ردشده,Payroll Deduction Plan
 Cancelled,لغوشده,Payroll Deduction Plan
+Two rows begin with the same score.,دو ردیف با یک امتیاز شروع می‌شوند.
+Row {0}: enter a percentage and a whole amount of zero or more.,ردیف {0}: درصد و مبلغ باید صفر یا بیشتر و مبلغ بدون اعشار باشد.
+The amount must be a whole number of rials.,مبلغ باید به ریال و بدون اعشار باشد.
+The day it was received is in the future.,تاریخ دریافت در آینده است.
+Submit the guarantee first.,ابتدا ضمانت را ثبت نهایی کنید.
+{0} is a contract of another person.,{0} قرارداد شخص دیگری است.
+{0} of {1} has the same number.,{0} متعلق به {1} همین شماره را دارد.
+The two accounts of guarantees are the same.,دو حساب ضمانت‌ها یکی هستند.
+{0} is not a memorandum account.,{0} حساب انتظامی نیست.
+"Choose the month, the pay item for new rows, the Appraisal Cycle and the Appraisal Scale.",ماه، قلم حقوقی ردیف‌های جدید، چرخه ارزیابی و جدول امتیاز ارزیابی را انتخاب کنید.
+"The wage is that of the job group, without a percentage for the appraisal",مزد طبق جدول گروه شغلی است و درصد ارزیابی به آن افزوده نشده است
+Training Minutes per Person,سرانه آموزش (دقیقه)
+Training without hours is not counted: {0}. Enter Hours of Training on the event.,آموزش‌های بدون ساعت حساب نشده‌اند: {0}. ساعت آموزش را در رویداد آموزشی وارد کنید.
+Choose the Appraisal Scale.,جدول امتیاز ارزیابی را انتخاب کنید.
+No submitted appraisal,بدون ارزیابی ثبت‌شده
+Appraisal {0}: {1},ارزیابی {0}: {1}
+Exit Tasks,کارهای خروج
+Medical check before the first day,معاینه پزشکی پیش از شروع کار
+"Copies of the identity, education and military service documents",دریافت تصویر مدارک هویتی، تحصیلی و نظام وظیفه
+Bank account and Sheba for the wages,دریافت شماره حساب و شبا برای واریز حقوق
+Employment contract signed by both sides,امضای قرارداد کار توسط دو طرف
+"Hire order, insurance status and tax status entered",ثبت حکم استخدام، وضعیت بیمه و وضعیت مالیات
+Registration with the Social Security Organization,معرفی به سازمان تأمین اجتماعی
+Within 15 days by the regulation on insurance lists as it was in 2016. Check the period in force.,طبق آیین‌نامه تنظیم و ارسال لیست بیمه (متن سال ۱۳۹۵) ظرف ۱۵ روز. مهلت معتبر امروز را بررسی کنید.
+Employment guarantee received and recorded,دریافت و ثبت ضمانت حسن انجام کار
+"Goods, access and work clothes handed over",تحویل اموال، دسترسی‌ها و لباس کار
+End order,صدور حکم خاتمه خدمت
+"Work, documents and passwords handed over",تحویل کارها، مدارک و گذرواژه‌ها
+Goods and work clothes taken back,بازپس‌گیری اموال و لباس کار
+Access to buildings and systems closed,بستن دسترسی به ساختمان و سامانه‌ها
+The exit tasks of {0} are not finished ({1}): {2},کارهای خروج {0} تمام نشده است ({1}): {2}
+{0} has no submitted Employee Separation with the exit tasks.,برای {0} سند جدایی کارکنان با کارهای خروج ثبت نهایی نشده است.
+{0} has no usual tasks.,برای {0} کارهای معمول تعریف نشده است.
+{0}: the days without pay are more than the days of the period.,{0}: روزهای بدون حقوق از روزهای دوره بیشتر است.
+{0}: the period from {1} overlaps the contract {2}.,{0}: دوره‌ای که از {1} شروع می‌شود با قرارداد {2} هم‌پوشانی دارد.
+A guarantee without an amount has no voucher.,برای ضمانت بدون مبلغ سند حسابداری صادر نمی‌شود.
+Choose whether it was given back or collected.,مشخص کنید ضمانت مسترد شده یا وصول شده است.
+The company does not hold this guarantee.,این ضمانت نزد شرکت نیست.
+"The date is before the guarantee was received, or in the future.",تاریخ پیش از دریافت ضمانت یا در آینده است.
+Enter why it was collected.,علت وصول ضمانت را وارد کنید.
+This guarantee was not given back or collected.,این ضمانت مسترد یا وصول نشده است.
+Cancel or delete the voucher of the release first.,ابتدا سند حسابداری استرداد یا وصول را باطل یا حذف کنید.
+Employment Guarantee,ضمانت کارکنان
+The company still holds: {0},این ضمانت‌ها هنوز نزد شرکت است: {0}
+Payroll Company Settings of {0} does not name the memorandum accounts of guarantees.,حساب‌های انتظامی ضمانت‌ها در تنظیمات حقوق و دستمزد {0} تعیین نشده است.
+{0} is recorded already.,سند حسابداری {0} قبلاً صادر شده است.
+"{0} was never recorded, so there is nothing to reverse.",برای {0} سند حسابداری دریافت صادر نشده است، پس چیزی برای برگشت نیست.
+"{0} has no row for this requisition. Check its work site, kind of contract and staff category.",{0} ردیفی برای این درخواست ندارد. محل خدمت، نوع قرارداد و رده نیرو را بررسی کنید.
+"{0}, row {1}: {2} people are approved. With the open places of all requisitions it would be {3}.",{0}، ردیف {1}: مجوز {2} نفر است. با جایگاه‌های خالی همه درخواست‌ها {3} نفر می‌شود.
+{0} is a requisition of another company.,{0} درخواست شرکت دیگری است.
+"The requisition {0} is {1}, so nobody can be hired for it.",وضعیت درخواست {0} «{1}» است و نمی‌توان برای آن کسی را استخدام کرد.
+Appraisal Scale,جدول امتیاز ارزیابی
+What a Score Brings,نتیجه هر امتیاز
+"Used only when somebody lists people from an appraisal, in a Personnel Order Run (the percentage) or a Payroll Item Batch (the amount). What is listed can still be changed, and nothing is paid until that document is submitted.",فقط وقتی به کار می‌رود که کسی افراد را از روی ارزیابی فهرست کند: درصد در صدور گروهی حکم و مبلغ در فهرست مبالغ موردی. فهرست قابل تغییر است و تا ثبت نهایی آن سند چیزی پرداخت نمی‌شود.
+Appraisal Scale Row,ردیف جدول امتیاز ارزیابی
+Score From,از امتیاز
+"This row is for this score and above, up to the next row.",این ردیف برای این امتیاز و بالاتر است، تا ردیف بعدی.
+Added to the Raise Percentage,افزوده به درصد افزایش
+Rating,رتبه
+Employee Group Service,سابقه در شرکت‌های گروه
+Company of the Group,شرکت گروه
+Severance Was Settled,سنوات تسویه شده است
+The other company paid the severance of these days when the person moved.,شرکت دیگر سنوات این دوره را هنگام انتقال پرداخت کرده است.
+Days of Service in the Group,روزهای خدمت در گروه
+"Of other companies of the group, counted in the severance besides the days here.",در شرکت‌های دیگر گروه، که علاوه بر روزهای همین شرکت در سنوات حساب شده است.
+The approved requisition this person fills. Found by itself when the person was hired through a Job Offer.,درخواست تأییدشده‌ای که این شخص برای آن استخدام می‌شود. اگر استخدام از طریق پیشنهاد شغلی باشد خودکار پیدا می‌شود.
+The contract it was given for. It stays with the company when the contract is renewed.,قراردادی که ضمانت برای آن داده شده است. با تمدید قرارداد، ضمانت نزد شرکت می‌ماند.
+Held,نزد شرکت
+Given Back,مسترد شده
+Collected,وصول شده
+Guarantee,ضمانت
+Guarantees,ضمانت‌ها
+Kind of Guarantee,نوع ضمانت
+Promissory Note,سفته
+Number of the Guarantee,شماره ضمانت
+Given By,صادرکننده
+If another person gave it for the employee.,اگر شخص دیگری آن را برای کارمند داده باشد.
+Date on the Guarantee,تاریخ مندرج در ضمانت
+Given Back or Collected,استرداد یا وصول
+"To Whom, or Why",تحویل‌گیرنده یا علت
+Copy of the Guarantee,تصویر ضمانت
+Memorandum Voucher,سند انتظامی
+Check of the Exit Tasks before a Settlement,کنترل کارهای خروج پیش از تسویه حساب
+"What happens when a termination is settled while the person has no submitted Employee Separation, or one with open tasks. List there only what is done before the settlement.",رفتار سیستم وقتی تسویه پایان کار ثبت می‌شود ولی شخص سند جدایی کارکنان ندارد یا کارهای آن تمام نشده است. در آن سند فقط کارهایی را بیاورید که باید پیش از تسویه انجام شوند.
+Memorandum Account of Guarantees,حساب انتظامی ضمانت‌ها
+Debited when a guarantee of an employee is received. Leave it empty if guarantees are not kept in the memorandum accounts.,هنگام دریافت ضمانت کارمند بدهکار می‌شود. اگر ضمانت‌ها در حساب‌های انتظامی ثبت نمی‌شوند خالی بگذارید.
+Contra Account of Guarantees,طرف حساب انتظامی ضمانت‌ها
+Optional. Lists the people with a submitted appraisal and the amount of the scale.,اختیاری. افراد دارای ارزیابی ثبت‌شده را با مبلغ جدول امتیاز فهرست می‌کند.
+Service in Other Companies of the Group,سابقه خدمت در شرکت‌های دیگر گروه
+Whether the severance of a termination also counts the days listed in the personnel file under Service in the Group.,آیا در سنوات پایان کار، روزهای درج‌شده در بخش «سابقه خدمت در گروه» پرونده پرسنلی هم حساب شود؟
+Not Counted,حساب نمی‌شود
+Counted unless Severance Was Settled,حساب می‌شود، مگر سنوات آن تسویه شده باشد
+Optional. The scale adds a percentage to each person's raise by the score of the submitted appraisal.,اختیاری. جدول امتیاز بر اساس امتیاز ارزیابی ثبت‌شده، درصدی به افزایش هر شخص اضافه می‌کند.
+Still Held,هنوز نزد شرکت است
+Why It Was Collected,علت وصول
+To Whom,تحویل‌گیرنده
+List from Appraisal,فهرست از روی ارزیابی
+Add the Usual Tasks,افزودن کارهای معمول
+Service in the Group,سابقه خدمت در گروه
+Work for other companies of the group before this one. The payroll policy says whether the severance of a termination counts it. Earlier employers outside the group are not entered here.,کار در شرکت‌های دیگر گروه پیش از این شرکت. سیاست حقوق و دستمزد مشخص می‌کند که در سنوات پایان کار حساب شود یا نه. کارفرمایان پیشین خارج از گروه اینجا وارد نمی‌شوند.
+Hours of Training,ساعت آموزش
+"With the kind of contract and the staff category, it is compared with the approved headcount.",همراه با نوع قرارداد و رده نیرو با مجوز جذب نیرو مقایسه می‌شود.
+"Of one person, without breaks and nights. A Training Result can give a person other hours.",برای هر نفر، بدون استراحت و شب. در نتیجه آموزش می‌توان برای هر شخص ساعت دیگری وارد کرد.
+Hiring and Development,استخدام و توسعه کارکنان

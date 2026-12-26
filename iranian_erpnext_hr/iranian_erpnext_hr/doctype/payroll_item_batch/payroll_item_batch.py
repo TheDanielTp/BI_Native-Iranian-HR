@@ -6,6 +6,7 @@ from iranian_erpnext_hr.engine import model as m
 from iranian_erpnext_hr.inputs import amounts, sheet
 from iranian_erpnext_hr.payroll import locks
 from iranian_erpnext_hr.payroll.calculation import jalali
+from iranian_erpnext_hr.personnel import appraisal, terms
 from iranian_erpnext_hr.snapshot import choices, versions
 
 VOUCHERS = ("Journal Entry", "Purchase Invoice", "Payment Entry")
@@ -22,6 +23,7 @@ class PayrollItemBatch(sheet.SheetInput, Document):
 		self.company = frappe.db.get_value(locks.MONTH, self.payroll_month, "company")
 		locks.check_open(self.payroll_month, self.title)
 		self.find_voucher()
+		appraisal.check(self)
 		self.items = self.possible_items()
 		for row in self.rows:
 			self.check_row(row)
@@ -79,6 +81,41 @@ class PayrollItemBatch(sheet.SheetInput, Document):
 			wrong(_("The payroll policy does not say how {0} is treated.").format(row.salary_component))
 		elif rule != m.GIVEN:
 			wrong(_("{0} is calculated and cannot be entered.").format(row.salary_component))
+
+	@frappe.whitelist()
+	def fill_from_appraisal(self) -> None:
+		"""Lists everybody of the month whose submitted appraisal brings an amount. Rows of other people and items stay."""
+		self.check_permission("write" if self.name and not self.is_new() else "create")
+		if self.docstatus:
+			return
+		if not (self.payroll_month and self.appraisal_cycle and self.salary_component):
+			frappe.throw(
+				_("Choose the month, the pay item for new rows, the Appraisal Cycle and the Appraisal Scale.")
+			)
+		self.company = frappe.db.get_value(locks.MONTH, self.payroll_month, "company")
+		appraisal.check(self)
+		results = appraisal.Results(self.company, self.appraisal_cycle, self.appraisal_scale)
+		listed = {}
+		for employee in sorted(terms.people_of_month(self.company, jalali(self.payroll_month))):
+			row, note = results.of(employee)
+			if row and row.amount:
+				listed[employee] = {
+					"employee": employee,
+					"employee_name": frappe.db.get_value("Employee", employee, "employee_name"),
+					"salary_component": self.salary_component,
+					"amount": row.amount,
+					"note": note,
+				}
+		rows = [
+			row
+			for row in self.rows
+			if row.salary_component != self.salary_component or row.employee not in listed
+		]
+		self.set("rows", [row for row in rows if row.employee])
+		for values in listed.values():
+			self.append("rows", values)
+		if not listed:
+			frappe.msgprint(_("Nobody matches."))
 
 	def before_submit(self):
 		if not self.rows:

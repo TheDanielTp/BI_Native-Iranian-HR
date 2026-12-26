@@ -14,6 +14,7 @@
   "headcount_control",
   "dismissal_control",
   "warnings_before_dismissal",
+  "exit_tasks_control",
   "section_run",
   "live_from",
   "column_run",
@@ -24,6 +25,8 @@
   "voucher_detail",
   "column_accounting",
   "advance_type",
+  "guarantee_account",
+  "guarantee_contra_account",
   "section_leave",
   "yearly_leave_type",
   "leave_up_to_earned",
@@ -95,6 +98,14 @@
    "description": "As the company's approved disciplinary regulations require. 0 checks only the opinion."
   },
   {
+   "fieldname": "exit_tasks_control",
+   "fieldtype": "Select",
+   "label": "Check of the Exit Tasks before a Settlement",
+   "options": "Off\nWarn\nRefuse",
+   "default": "Off",
+   "description": "What happens when a termination is settled while the person has no submitted Employee Separation, or one with open tasks. List there only what is done before the settlement."
+  },
+  {
    "fieldname": "section_run",
    "fieldtype": "Section Break",
    "label": "Monthly Run"
@@ -153,6 +164,20 @@
    "label": "Deduction Type for Advances",
    "options": "Payroll Deduction Type",
    "description": "Advances and on-account payments are deducted with it."
+  },
+  {
+   "fieldname": "guarantee_account",
+   "fieldtype": "Link",
+   "label": "Memorandum Account of Guarantees",
+   "options": "Account",
+   "description": "Debited when a guarantee of an employee is received. Leave it empty if guarantees are not kept in the memorandum accounts."
+  },
+  {
+   "fieldname": "guarantee_contra_account",
+   "fieldtype": "Link",
+   "label": "Contra Account of Guarantees",
+   "options": "Account",
+   "mandatory_depends_on": "guarantee_account"
   },
   {
    "fieldname": "section_leave",
@@ -222,7 +247,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-14 10:00:00.000000",
+ "modified": "2026-12-26 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Company Settings",

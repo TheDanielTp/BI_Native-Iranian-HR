@@ -9,9 +9,20 @@ frappe.ui.form.on("Payroll Item Batch", {
 		frm.set_query("salary_component", items);
 		frm.set_query("salary_component", "rows", items);
 		frm.set_query("employee", "rows", of_company);
+		frm.set_query("appraisal_cycle", of_company);
+		frm.set_query("appraisal_scale", of_company);
 		frm.set_query("site", "rows", of_company);
 	},
-	refresh: (frm) => iranian_payroll.add_sheet_buttons(frm),
+	refresh(frm) {
+		iranian_payroll.add_sheet_buttons(frm);
+		if (frm.doc.docstatus !== 0 || !frm.perm[0].write || !frm.doc.appraisal_cycle) return;
+		frm.add_custom_button(__("List from Appraisal"), async () => {
+			await frm.call({ doc: frm.doc, method: "fill_from_appraisal", freeze: true });
+			frm.dirty();
+			frm.refresh_fields();
+		});
+	},
+	appraisal_cycle: (frm) => frm.trigger("refresh"),
 });
 
 frappe.ui.form.on("Payroll Item Batch Row", {

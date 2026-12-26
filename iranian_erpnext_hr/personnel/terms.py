@@ -1,5 +1,6 @@
 """Which order and which contract apply on a day."""
 
+from datetime import timedelta
 from fractions import Fraction
 
 import frappe
@@ -74,6 +75,32 @@ def hired_on(employee, day):
 	if len(hires) > 1:
 		return hires[-1]
 	return getdate(frappe.db.get_value("Employee", employee, "date_of_joining"))
+
+
+def employments(employee):
+	"""``[(first day, last day or None)]`` of each time the person was employed here, by the Hire and End orders. The leaving
+	date of the employee counts for an employment without an End order; after a new Hire it may still be that of the time
+	before, and then says nothing."""
+	joined, left = map(
+		lambda value: value and getdate(value),
+		frappe.db.get_value("Employee", employee, ["date_of_joining", "relieving_date"]),
+	)
+	found = []
+	for row in orders_of(employee):
+		if row.kind == HIRE:
+			found.append([getdate(row.effective_from) if found else joined, None])
+		elif row.kind == END and found:
+			found[-1][1] = getdate(row.effective_from) - timedelta(days=1)
+	found = found or [[joined, None]]
+	if not found[-1][1] and left and left >= found[-1][0]:
+		found[-1][1] = left
+	return [tuple(entry) for entry in found]
+
+
+def left_on(employee, day):
+	"""The last day of work of the employment of a day, or None while it goes on."""
+	present = [entry for entry in employments(employee) if entry[0] <= getdate(day)]
+	return present[-1][1] if present else None
 
 
 def order_on(employee, day):

@@ -16,6 +16,15 @@ frappe.ui.form.on("Personnel Order", {
 				frappe.new_doc("Personnel Order", { employee: frm.doc.employee })
 			);
 		}
+		if (frm.doc.docstatus === 1 && frm.doc.kind === "End" && frappe.model.can_create("Employee Separation")) {
+			frm.add_custom_button(__("Exit Tasks"), () =>
+				frappe.new_doc("Employee Separation", {
+					employee: frm.doc.employee,
+					company: frm.doc.company,
+					boarding_begins_on: frm.doc.last_day,
+				})
+			);
+		}
 		frm.trigger("show_missing_policy");
 	},
 	kind(frm) {

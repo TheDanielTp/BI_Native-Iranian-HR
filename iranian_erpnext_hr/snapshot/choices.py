@@ -95,9 +95,12 @@ SETTLEMENT = {
 # what the documents around the engine do (design 15.9, R9 and R10)
 WHOLE_BALANCE, NOT_DEDUCTED = "The Whole Balance Is Deducted", "Not Deducted by the Settlement"
 NO_LEAVING_DATE, LAST_DAY_BEFORE = "No Leaving Date", "The Last Day before It as the Leaving Date"
+# design 15.4, P5
+GROUP_NOT_COUNTED, GROUP_COUNTED = "Not Counted", "Counted unless Severance Was Settled"
 PROCESS = {
 	"termination_debts": {WHOLE_BALANCE: True, NOT_DEDUCTED: False},
 	"suspension_leaving": {NO_LEAVING_DATE: False, LAST_DAY_BEFORE: True},
+	"group_service": {GROUP_NOT_COUNTED: False, GROUP_COUNTED: True},
 }
 PURPOSES = {"Termination": s.TERMINATION, "Yearly": s.YEARLY}
 REASONS = {
@@ -131,6 +134,7 @@ EARLIER_ANSWERS = {
 	"reduction_other_employer": "Applies to It Too",
 	"termination_debts": WHOLE_BALANCE,
 	"suspension_leaving": NO_LEAVING_DATE,
+	"group_service": GROUP_NOT_COUNTED,
 }
 
 RULES = {

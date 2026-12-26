@@ -1,0 +1,55 @@
+{
+ "actions": [],
+ "creation": "2026-12-26 20:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "from_score",
+  "label",
+  "raise_rate",
+  "amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "from_score",
+   "fieldtype": "Float",
+   "label": "Score From",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "This row is for this score and above, up to the next row."
+  },
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Rating",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "raise_rate",
+   "fieldtype": "Percent",
+   "label": "Added to the Raise Percentage",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "precision": "0",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-26 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Iranian ERPNext HR",
+ "name": "Appraisal Scale Row",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

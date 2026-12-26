@@ -14,7 +14,7 @@ from iranian_erpnext_hr.payroll.month import PayrollMonth
 from iranian_erpnext_hr.personnel import terms
 from iranian_erpnext_hr.records import ACTIVE, LINE, RECORD, store
 from iranian_erpnext_hr.settlement import SETTLEMENT, TERMINATION, YEARLY
-from iranian_erpnext_hr.snapshot import versions
+from iranian_erpnext_hr.snapshot import choices, versions
 from iranian_erpnext_hr.snapshot.person import PersonMonth
 
 NEVER = getdate("2999-12-31")
@@ -25,8 +25,8 @@ def policy_doc(company, day):
 
 
 def last_day_of_work(employee, day):
-	left = frappe.db.get_value("Employee", employee, "relieving_date")
-	return min(getdate(day), getdate(left)) if left else getdate(day)
+	left = terms.left_on(employee, day)
+	return min(getdate(day), left) if left else getdate(day)
 
 
 def bases(employee, day):
@@ -50,11 +50,14 @@ def _jalali_day(day):
 	return to_jalali(day).day
 
 
-def first_day(employee):
+def first_day(employee, day):
+	"""The first day of the employment of a day. Somebody who left and was hired again begins anew: the severance of the
+	time before belongs to the settlement of that time."""
 	contracts = terms.contracts_of(employee)
-	if contracts:
-		return getdate(contracts[0].from_date)
-	return getdate(frappe.db.get_value("Employee", employee, "date_of_joining"))
+	first = getdate(
+		contracts[0].from_date if contracts else frappe.db.get_value("Employee", employee, "date_of_joining")
+	)
+	return max([first, *(start for start, _end in terms.employments(employee)[1:] if start <= getdate(day))])
 
 
 def earlier_settlements(employee, before, leave_out=None, purposes=(TERMINATION, YEARLY)):
@@ -75,7 +78,7 @@ def earlier_settlements(employee, before, leave_out=None, purposes=(TERMINATION,
 def service(employee, day, purpose, yearly_severance, leave_out=None):
 	"""``(first, last, severance paid on account)`` of the service a severance counts."""
 	day = getdate(day)
-	first = first_day(employee)
+	first = first_day(employee, day)
 	earlier = earlier_settlements(employee, add_days(day, 1), leave_out)
 	paid = 0
 	if purpose == YEARLY:
@@ -139,14 +142,38 @@ def service_length(first, last, unpaid):
 	return days, max(months, Fraction(0))
 
 
+def group_service(employee, day):
+	"""``(days, months)`` in other companies of the group before this employment, without what was settled there (design 15.4,
+	P5). Service between two employments here belongs to the later one."""
+	first = first_day(employee, day)
+	before = [end for _start, end in terms.employments(employee) if end and end < first]
+	days, months = 0, Fraction(0)
+	for row in frappe.get_all(
+		"Employee Group Service",
+		{"parent": employee, "parenttype": "Employee", "severance_settled": 0, "to_date": ("<", first)},
+		["from_date", "to_date", "unpaid_days"],
+	):
+		if before and getdate(row.from_date) <= max(before):
+			continue
+		counted = service_length(getdate(row.from_date), getdate(row.to_date), cint(row.unpaid_days))
+		days, months = days + counted[0], months + counted[1]
+	return days, months
+
+
 def eid_months(employee, day):
 	"""Months of the Jalali year up to the day on which the person was employed, each part month by its days."""
 	day = getdate(day)
-	joined, left = frappe.db.get_value("Employee", employee, ["date_of_joining", "relieving_date"])
-	first, last = (
-		max(getdate(joined), PayrollMonth(PayrollMonth.of(day).year, 1).start),
-		min(day, getdate(left or NEVER)),
+	year_start = PayrollMonth(PayrollMonth.of(day).year, 1).start
+	return sum(
+		(
+			months_between(max(start, year_start), min(day, end or NEVER))
+			for start, end in terms.employments(employee)
+		),
+		Fraction(0),
 	)
+
+
+def months_between(first, last):
 	total, month = Fraction(0), PayrollMonth.of(first)
 	while first <= last and month.start <= last:
 		begin, finish = max(first, month.start), min(last, month.end)
@@ -199,11 +226,15 @@ def wage_values(day):
 
 def case(employee, company, day, purpose, reason=None, leave_days=None, unpaid_before=0, leave_out=None):
 	"""``(engine Case, facts for the form)`` of one person on one day."""
-	terms_ = versions.terms(policy_doc(company, last_day_of_work(employee, day)))
+	policy = policy_doc(company, last_day_of_work(employee, day))
+	terms_ = versions.terms(policy)
 	fixed, total, site = bases(employee, day)
 	first, last, paid = service(employee, day, purpose, terms_.yearly_severance, leave_out)
 	unpaid = unpaid_days(employee, first, last) + cint(unpaid_before)
 	days, months = service_length(first, last, unpaid)
+	group_days, group_months = 0, Fraction(0)
+	if purpose == TERMINATION and choices.PROCESS["group_service"].get(policy.group_service):
+		group_days, group_months = group_service(employee, day)
 	minimum, eid_days, eid_cap = wage_values(last)
 	eid_done = eid_paid(employee, day, leave_out)
 	found = s.Case(
@@ -215,8 +246,8 @@ def case(employee, company, day, purpose, reason=None, leave_days=None, unpaid_b
 		eid_days=eid_days,
 		eid_cap_days=eid_cap,
 		reason=reason,
-		service_days=days,
-		service_months=months,
+		service_days=days + group_days,
+		service_months=months + group_months,
 		severance_paid=paid,
 		eid_months=eid_months(employee, day),
 		eid_paid=eid_done,
@@ -229,6 +260,7 @@ def case(employee, company, day, purpose, reason=None, leave_days=None, unpaid_b
 		unpaid_days=unpaid,
 		service_days=days,
 		service_months=float(months),
+		group_service_days=group_days,
 		severance_paid=paid,
 		eid_months=float(found.eid_months),
 		eid_paid=eid_done,

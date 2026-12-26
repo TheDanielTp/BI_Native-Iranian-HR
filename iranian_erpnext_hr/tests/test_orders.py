@@ -750,7 +750,7 @@ class TestDiscipline(OrderTestCase):
 			reason_of_end,
 		)
 
-		self.assertEqual(reason_of_end(person), "Dismissal (Art. 27)")
+		self.assertEqual(reason_of_end(person, end.last_day), "Dismissal (Art. 27)")
 
 	def test_the_employee_sees_only_their_own_submitted_records(self):
 		own_user = make_user("discipline worker", "Employee")

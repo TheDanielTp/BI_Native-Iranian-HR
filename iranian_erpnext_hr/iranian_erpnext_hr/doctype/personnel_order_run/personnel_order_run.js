@@ -4,6 +4,8 @@ frappe.ui.form.on("Personnel Order Run", {
 		["site", "department", "new_site", "new_department"].forEach((field) => frm.set_query(field, of_company));
 		["new_site", "new_department"].forEach((field) => frm.set_query(field, "rows", of_company));
 		frm.set_query("employee", "rows", of_company);
+		frm.set_query("appraisal_cycle", of_company);
+		frm.set_query("appraisal_scale", of_company);
 	},
 	refresh(frm) {
 		frm.set_df_property("rows", "cannot_add_rows", true);
@@ -29,6 +31,8 @@ frappe.ui.form.on("Personnel Order Run", {
 	},
 	company: (frm) => frm.trigger("clear_rows"),
 	effective_from: (frm) => frm.trigger("clear_rows"),
+	appraisal_cycle: (frm) => frm.trigger("clear_rows"),
+	appraisal_scale: (frm) => frm.trigger("clear_rows"),
 	clear_rows(frm) {
 		// the proposal was made for other people or another day
 		if (!frm.doc.rows?.length) return;

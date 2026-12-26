@@ -191,7 +191,7 @@ def person(doc, employee, rule):
 	found, facts = c.case(employee, doc.company, doc.provision_date, TERMINATION, law.CONTRACT_END, leave)
 	amount = s.liability(found, rule)
 	working = {
-		m.SEVERANCE: _("{0} days of service").format(facts.service_days),
+		m.SEVERANCE: _("{0} days of service").format(facts.service_days + facts.group_service_days),
 		m.EID: _("{0} months").format("%g" % round(facts.eid_months, 2)),
 		m.LEAVE_PAY: _("{0} days of leave").format(leave),
 	}[rule]
