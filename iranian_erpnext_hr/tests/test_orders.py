@@ -292,6 +292,25 @@ class TestPersonnelOrder(OrderTestCase):
 		fx.make_policy(COMPANY, START, **by_share)
 		self.assertEqual(self.order_of(self.hired(half, half_time)).monthly_pay, 31 * half + ALLOWANCES // 2)
 
+	def test_pay_item_search_without_a_policy(self):
+		"""AUDIT L-24: without a policy the search finds nothing and logs no error; the form says why."""
+		from frappe.desk.search import search_link
+
+		from iranian_erpnext_hr.iranian_erpnext_hr.doctype.personnel_order import personnel_order
+
+		query = "iranian_erpnext_hr.iranian_erpnext_hr.doctype.personnel_order.personnel_order.order_items"
+		before = add_days(fx.FIRST_DAY, -1)  # older than every policy of the tests
+		errors = frappe.db.count("Error Log")
+		found = search_link("Salary Component", "", query=query, filters={"company": COMPANY, "day": START})
+		self.assertTrue(found)
+		self.assertEqual(
+			search_link("Salary Component", "", query=query, filters={"company": COMPANY, "day": before}), []
+		)
+		self.assertEqual(search_link("Salary Component", "", query=query, filters={}), [])
+		self.assertEqual(frappe.db.count("Error Log"), errors)
+		self.assertIsNone(personnel_order.missing_policy(COMPANY, str(START)))
+		self.assertIn("Payroll Policy", personnel_order.missing_policy(COMPANY, str(before)))
+
 	def test_wage_of_a_job_group(self):
 		frappe.get_doc(
 			{

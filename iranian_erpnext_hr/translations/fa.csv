@@ -1553,3 +1553,4 @@ Open loans and advances when work ends. What is not deducted stays receivable in
 The Whole Balance Is Deducted,کل مانده کسر می‌شود
 Not Deducted by the Settlement,در تسویه حساب کسر نمی‌شود
 Refused,رد می‌شود,Payroll Policy
+"{0} has no submitted Payroll Policy for {1}, so no pay item can be added to the order. Submit a Payroll Policy first.",{0} برای {1} سیاست حقوق و دستمزد ثبت‌شده ندارد، پس نمی‌توان قلم حقوقی به حکم افزود. نخست یک سیاست حقوق و دستمزد ثبت کنید.

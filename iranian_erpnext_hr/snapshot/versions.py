@@ -49,18 +49,24 @@ def parameter_set_on(subject, date):
 
 def policy_of(company, month):
 	"""The policy for a whole ``PayrollMonth``: it begins with a month, so a month never has two."""
-	name = frappe.get_all(
+	name = find_policy(company, month)
+	if not name:
+		frappe.throw(
+			_("{0} has no submitted Payroll Policy for {1}.").format(company, format_jalali(month.start))
+		)
+	return name
+
+
+def find_policy(company, month):
+	"""The policy for the month, or None."""
+	names = frappe.get_all(
 		POLICY,
 		{"company": company, "docstatus": 1, "effective_from": ("<=", month.start)},
 		order_by="effective_from desc, submitted_on desc",
 		limit=1,
 		pluck="name",
 	)
-	if not name:
-		frappe.throw(
-			_("{0} has no submitted Payroll Policy for {1}.").format(company, format_jalali(month.start))
-		)
-	return name[0]
+	return names[0] if names else None
 
 
 # ---- what it says ----------------------------------------------------------------------------------------------------

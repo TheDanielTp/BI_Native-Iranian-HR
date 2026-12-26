@@ -305,9 +305,14 @@ def present_terms(employee: str, day: str | None = None) -> dict:
 def order_items(
 	doctype: str, txt: str, searchfield: str, start: int, page_len: int, filters: dict
 ) -> list[list[str]]:
-	"""The pay items of the policy that an order can contain."""
+	"""The pay items of the policy that an order can contain. Without a company or a policy there are none: a link search
+	logs every error it raises, so it says nothing, and the form says why (``missing_policy``)."""
 	frappe.has_permission("Personnel Order", "create", throw=True)
-	policy = versions.policy_of(filters.get("company"), PayrollMonth.of(getdate(filters.get("day"))))
+	if not filters.get("company"):
+		return []
+	policy = versions.find_policy(filters["company"], PayrollMonth.of(getdate(filters.get("day"))))
+	if not policy:
+		return []
 	return frappe.get_all(
 		"Payroll Policy Item",
 		{
@@ -321,3 +326,15 @@ def order_items(
 		limit_page_length=page_len,
 		as_list=True,
 	)
+
+
+@frappe.whitelist()
+def missing_policy(company: str, day: str | None = None) -> str | None:
+	"""Why the pay items of an order cannot be chosen, or None."""
+	frappe.has_permission("Personnel Order", "create", throw=True)
+	month = PayrollMonth.of(getdate(day))
+	if versions.find_policy(company, month):
+		return None
+	return _(
+		"{0} has no submitted Payroll Policy for {1}, so no pay item can be added to the order. Submit a Payroll Policy first."
+	).format(company, format_jalali(month.start))

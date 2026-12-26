@@ -16,6 +16,39 @@ frappe.ui.form.on("Personnel Order", {
 				frappe.new_doc("Personnel Order", { employee: frm.doc.employee })
 			);
 		}
+		frm.trigger("show_missing_policy");
+	},
+	kind(frm) {
+		frm.trigger("show_missing_policy");
+	},
+	company(frm) {
+		frm.trigger("show_missing_policy");
+	},
+	effective_from(frm) {
+		frm.trigger("show_missing_policy");
+	},
+	issued_on(frm) {
+		frm.trigger("show_missing_policy");
+	},
+	async show_missing_policy(frm) {
+		// the pay items come from the company's policy; without one the item list is empty, so say why, to those who can
+		// write an order and on the kinds that have pay items
+		const { doc } = frm;
+		const asks = () =>
+			doc.docstatus === 0 &&
+			doc.company &&
+			!["End", "Suspension"].includes(doc.kind) &&
+			frappe.model.can_create("Personnel Order");
+		const day = () => doc.effective_from || doc.issued_on;
+		if (!asks()) return frm.set_intro("");
+		const [company, asked_day] = [doc.company, day()];
+		const { message } = await frappe.call(
+			"iranian_erpnext_hr.iranian_erpnext_hr.doctype.personnel_order.personnel_order.missing_policy",
+			{ company, day: asked_day }
+		);
+		// the form may have moved on while the server answered
+		if (frm.doc !== doc || !asks() || doc.company !== company || day() !== asked_day) return;
+		frm.set_intro(message || "", message ? "orange" : undefined);
 	},
 	employee(frm) {
 		frm.trigger("take_present_terms");
