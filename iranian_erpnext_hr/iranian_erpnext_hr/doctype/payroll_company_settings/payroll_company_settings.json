@@ -12,6 +12,7 @@
   "default_site",
   "column_headcount",
   "headcount_control",
+  "order_approval",
   "dismissal_control",
   "warnings_before_dismissal",
   "exit_tasks_control",
@@ -80,6 +81,14 @@
    "default": "Off",
    "reqd": 1,
    "description": "What happens when a new contract is above the approved headcount."
+  },
+  {
+   "fieldname": "order_approval",
+   "fieldtype": "Select",
+   "label": "Approval of Personnel Orders",
+   "options": "One Step\nHR, then Payroll",
+   "default": "One Step",
+   "description": "HR, then Payroll: HR sends the order to payroll, and somebody else in payroll approves it. The steps are the Workflow of Personnel Order, where an administrator may give them other roles or add steps."
   },
   {
    "fieldname": "dismissal_control",
@@ -247,7 +256,7 @@
  ],
  "index_web_pages_for_search": 0,
  "links": [],
- "modified": "2026-12-26 20:00:00.000000",
+ "modified": "2026-12-28 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Payroll Company Settings",

@@ -1,5 +1,7 @@
 """Working out a settlement: the calculated amounts, then tax and deductions by the engine, kept as a calculation record."""
 
+from fractions import Fraction
+
 import frappe
 from frappe import _
 from frappe.utils import cint, getdate
@@ -61,7 +63,12 @@ def calculate(doc):
 	doc.total_tax = result.tax
 	doc.total_deductions = result.total(DEDUCTION)
 	doc.net_pay = result.net
-	doc.notes = "\n".join(messages.text(*note) for note in result.notes)
+	notes = [messages.text(*note) for note in result.notes]
+	if doc.flags.eid_below:
+		notes.append(
+			_("The Eid is lower than the days of the wage parameter set give for the months worked.")
+		)
+	doc.notes = "\n".join(notes)
 	return []
 
 
@@ -80,7 +87,9 @@ def fill_amounts(doc):
 		doc.leave_days,
 		doc.unpaid_days_before,
 		doc.name,
+		(doc.eid_change, doc.eid_change_days) if doc.eid_change else None,
 	)
+	doc.flags.eid_below = s.eid_days(found) < Fraction(found.eid_days) * found.eid_months / 12
 	doc.site = doc.site or facts.pop("site")
 	facts.pop("site", None)
 	doc.update(facts)

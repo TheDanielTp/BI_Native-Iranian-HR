@@ -29,6 +29,9 @@
   "column_eid",
   "eid_months",
   "eid_paid",
+  "eid_change",
+  "eid_change_days",
+  "eid_change_reason",
   "eid_provision_used",
   "severance_provision_used",
   "leave_provision_used",
@@ -234,6 +237,28 @@
    "no_copy": 1
   },
   {
+   "fieldname": "eid_change",
+   "fieldtype": "Select",
+   "label": "Change of the Eid Days",
+   "options": "\nIncrease by\nDecrease by\nReplace with",
+   "description": "Only for this person. A day is worth its share of the Eid of a full year."
+  },
+  {
+   "fieldname": "eid_change_days",
+   "fieldtype": "Float",
+   "label": "Days",
+   "precision": "2",
+   "non_negative": 1,
+   "depends_on": "eid_change"
+  },
+  {
+   "fieldname": "eid_change_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason of the Change",
+   "depends_on": "eid_change",
+   "mandatory_depends_on": "eval:doc.eid_change"
+  },
+  {
    "fieldname": "eid_provision_used",
    "fieldtype": "Currency",
    "label": "Eid Taken from the Provision",
@@ -437,7 +462,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-26 20:00:00.000000",
+ "modified": "2026-12-28 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Employee Settlement",

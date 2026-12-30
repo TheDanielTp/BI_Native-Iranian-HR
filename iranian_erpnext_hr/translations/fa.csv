@@ -1697,3 +1697,66 @@ Hours of Training,ساعت آموزش
 "With the kind of contract and the staff category, it is compared with the approved headcount.",همراه با نوع قرارداد و رده نیرو با مجوز جذب نیرو مقایسه می‌شود.
 "Of one person, without breaks and nights. A Training Result can give a person other hours.",برای هر نفر، بدون استراحت و شب. در نتیجه آموزش می‌توان برای هر شخص ساعت دیگری وارد کرد.
 Hiring and Development,استخدام و توسعه کارکنان
+"The Eid days are lowered by {0}, but the person has only {1}.",روزهای عیدی {0} روز کم شده است، اما این شخص فقط {1} روز دارد.
+Enter by how many days the Eid changes.,تعداد روزهای تغییر عیدی را وارد کنید.
+Enter why the Eid days of this person change.,دلیل تغییر روزهای عیدی این شخص را وارد کنید.
+"Choose the company, the first month and what to group by.",شرکت، ماه نخست و مبنای گروه‌بندی را انتخاب کنید.
+The report cannot be grouped by this.,گزارش را نمی‌توان بر این اساس گروه‌بندی کرد.
+The same thing is chosen twice.,یک مورد دو بار انتخاب شده است.
+"Choose earnings, deductions or cost, or group by Kind: added together they mean nothing.",مزایا، کسور یا هزینه را انتخاب کنید یا بر اساس نوع گروه‌بندی کنید؛ جمع آن‌ها با هم معنایی ندارد.
+The last month is before the first.,ماه پایانی پیش از ماه نخست است.
+{0} columns are too many. Choose something else across.,{0} ستون بیش از اندازه است. برای ستون‌ها مورد دیگری انتخاب کنید.
+Without {0},بدون {0}
+Mark,علامت
+Questioned,دارای سؤال
+Not Marked,بدون علامت
+No Mark,برداشتن علامت
+Slips checked one by one,بررسی تک‌تک فیش‌ها
+Checked: {0} of {1}. Questioned: {2}.,بررسی‌شده: {0} از {1}. دارای سؤال: {2}.
+HR has to check this order first: choose Send to Payroll in the menu Actions.,ابتدا منابع انسانی باید این حکم را بررسی کند: از منوی «اقدامات» گزینه «ارسال به حقوق و دستمزد» را انتخاب کنید.
+You checked this order. Somebody else has to approve it.,این حکم را خود شما بررسی کرده‌اید. شخص دیگری باید آن را تأیید کند.
+The approval of this order is not yours.,تأیید این حکم بر عهده شما نیست.
+The approval of these orders is not yours.,تأیید این حکم‌ها بر عهده شما نیست.
+The workflow {0} is not active. An administrator has to activate it first.,گردش کار {0} فعال نیست. ابتدا مدیر سیستم باید آن را فعال کند.
+The order was checked by HR. Send it back before you change it.,منابع انسانی این حکم را بررسی کرده است. پیش از تغییر، آن را برگردانید.
+"Personnel orders of {0} need two steps, but no Workflow of Personnel Order is active.",حکم‌های کارگزینی {0} دو مرحله دارند، اما هیچ گردش کاری برای حکم کارگزینی فعال نیست.
+Orders of {0} need two people. Somebody else has to do this step.,حکم‌های {0} به دو نفر نیاز دارند. این مرحله را باید شخص دیگری انجام دهد.
+Choose Checked or Questioned.,«بررسی‌شده» یا «دارای سؤال» را انتخاب کنید.
+Enter what is still open.,موضوعی را که هنوز باز است وارد کنید.
+{0}: only a slip that is not approved yet is marked.,{0}: فقط فیشی علامت می‌گیرد که هنوز تأیید نشده است.
+{0} has no Eid.,{0} عیدی ندارد.
+{0} is not a draft.,{0} پیش‌نویس نیست.
+The Eid is lower than the days of the wage parameter set give for the months worked.,عیدی از مقداری که روزهای تعیین‌شده در پارامترهای قانونی مزد برای ماه‌های کارکرد به دست می‌دهد کمتر است.
+Change of the Eid Days,تغییر روزهای عیدی
+Only for this person. A day is worth its share of the Eid of a full year.,فقط برای همین شخص. ارزش هر روز، سهم آن از عیدی یک سال کامل است.
+Increase by,افزایش به میزان
+Decrease by,کاهش به میزان
+Replace with,جایگزینی با
+Reason of the Change,دلیل تغییر
+Marked By,علامت‌گذاری توسط
+Marked On,زمان علامت‌گذاری
+Approval of Personnel Orders,تأیید حکم‌های کارگزینی
+"HR, then Payroll: HR sends the order to payroll, and somebody else in payroll approves it. The steps are the Workflow of Personnel Order, where an administrator may give them other roles or add steps.",منابع انسانی، سپس حقوق: منابع انسانی حکم را به حقوق و دستمزد می‌فرستد و شخص دیگری در حقوق و دستمزد آن را تأیید می‌کند. مرحله‌ها در گردش کار حکم کارگزینی تعریف شده‌اند و مدیر سیستم می‌تواند نقش‌های آن‌ها را تغییر دهد یا مرحله اضافه کند.
+One Step,یک مرحله‌ای
+"HR, then Payroll",منابع انسانی، سپس حقوق
+Checked By,بررسی توسط
+Checked On,زمان بررسی,Personnel Order
+Approval,وضعیت تأیید,Personnel Order
+Checked by HR,بررسی‌شده توسط منابع انسانی
+Send to Payroll,ارسال به حقوق و دستمزد
+Personnel Order Approval,تأیید حکم کارگزینی
+Yearly Settlements,تسویه‌های سالانه
+A draft is made for everybody who is employed on this day and has none for it yet.,برای هر کس که در این روز شاغل است و هنوز تسویه‌ای برای آن ندارد، یک پیش‌نویس ساخته می‌شود.
+Change the Eid Days,تغییر روزهای عیدی
+Change the Eid Days of {0} Settlements,تغییر روزهای عیدی {0} تسویه
+{0} slips have an open question.,{0} فیش سؤال باز دارد.
+To Month,تا ماه
+Then By,سپس بر اساس
+Across,ستون‌ها
+Without Settlements,بدون تسویه‌ها
+Choose people whose salary slip is not approved yet.,کسانی را انتخاب کنید که فیش حقوقشان هنوز تأیید نشده است.
+{0} slips were marked.,علامت {0} فیش ثبت شد.
+What Is Still Open,موضوع باز
+Payroll Pivot,تحلیل چندبعدی حقوق
+Cost,هزینه
+Paid in Month,ماه پرداخت

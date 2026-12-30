@@ -7,7 +7,7 @@ from frappe.utils import getdate
 from openpyxl import Workbook, load_workbook
 from rahparvaz.party_identity.checks import make_national_code
 
-from iranian_erpnext_hr.personnel import terms, workbook
+from iranian_erpnext_hr.personnel import approval, terms, workbook
 from iranian_erpnext_hr.personnel.importer import Importer
 from iranian_erpnext_hr.tests.fixtures import made_up_iban, make_component, make_user
 from iranian_erpnext_hr.tests.test_orders import OrderTestCase
@@ -180,6 +180,23 @@ class TestPersonnelImport(OrderTestCase):
 		self.assertEqual(outcome(doc, save=True), ("Imported", 2))
 		with self.refused("Imported"):
 			doc.start(save=True)
+
+	def test_two_people_where_orders_need_two_steps(self):
+		"""Design 15.12: one person prepares the file, another imports it."""
+		frappe.get_doc("Payroll Company Settings", COMPANY).update(
+			{"order_approval": approval.TWO_STEPS}
+		).save()
+		people = {"company": COMPANY, "employee_number": ("like", "T-%")}
+		with self.set_user(make_user("import writer", "HR Manager", "Payroll Manager", company=COMPANY)):
+			doc = self.document()
+			doc.run(save=False)
+			self.assertEqual(doc.reload().status, "Checked")
+			doc.run(save=True)
+			self.assertIn("Somebody else has to do this step", doc.reload().result)
+			self.assertEqual(frappe.db.count("Employee", people), 0)
+		with self.set_user(make_user("import approver", "HR Manager", "Payroll Manager", company=COMPANY)):
+			frappe.get_doc(doc.doctype, doc.name).run(save=True)
+		self.assertEqual((doc.reload().status, frappe.db.count("Employee", people)), ("Imported", 2))
 
 	def test_rights_of_the_user(self):
 		number, sheba = {"employee_number": "T-1", "company": COMPANY}, made_up_iban(3)

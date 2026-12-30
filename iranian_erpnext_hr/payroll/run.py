@@ -15,6 +15,7 @@ from iranian_erpnext_hr.payroll.month import PayrollMonth
 from iranian_erpnext_hr.personnel import terms
 from iranian_erpnext_hr.posting import vouchers
 from iranian_erpnext_hr.problems import attempt
+from iranian_erpnext_hr.records import RECORD, review
 
 IN_BACKGROUND_ABOVE = 30
 INPUT_DOCUMENTS = {
@@ -417,6 +418,7 @@ def checklist(month):
 				"docstatus": ("!=", 2),
 			},
 		},
+		looked_at(month),
 		{"label": _("Approved by a second person"), "done": month.status in locks.PAID},
 	]
 	trial = month.is_trial
@@ -432,6 +434,20 @@ def checklist(month):
 			}
 		)
 	return rows
+
+
+def looked_at(month):
+	"""The marks of the variance report. They are a help for the approver and stop nothing."""
+	checked, questioned, everybody = review.counts(month.name)
+	return {
+		"label": _("Slips checked one by one"),
+		"done": checked == everybody if checked or questioned else None,
+		"detail": _("Checked: {0} of {1}. Questioned: {2}.").format(checked, everybody, questioned)
+		if checked or questioned
+		else "",
+		"doctype": RECORD,
+		"filters": {"payroll_month": month.name, "status": ("!=", "Superseded")},
+	}
 
 
 def documents(doctype, month, field):

@@ -8,7 +8,7 @@ import frappe
 from iranian_erpnext_hr.engine import model as m
 from iranian_erpnext_hr.engine.calculate import VERSION
 from iranian_erpnext_hr.engine.result import DEDUCTION, EARNING, EMPLOYER, Result
-from iranian_erpnext_hr.records import ACTIVE, CARRIED, DRAFT, RECORD, SUPERSEDED
+from iranian_erpnext_hr.records import ACTIVE, CARRIED, DRAFT, RECORD, SUPERSEDED, review
 from iranian_erpnext_hr.snapshot import messages
 
 
@@ -18,6 +18,7 @@ def keep(calculation, source, status=DRAFT):
 	draft = source.get("salary_slip") or source.get("settlement")
 	name = draft and frappe.db.get_value(RECORD, {**source, "status": DRAFT})
 	doc = frappe.get_doc(RECORD, name) if name else frappe.new_doc(RECORD)
+	result_before = doc.result
 	doc.update(
 		{
 			**source,
@@ -40,6 +41,7 @@ def keep(calculation, source, status=DRAFT):
 		}
 	)
 	doc.set("lines", list(_lines(snapshot, result)))
+	review.after_calculation(doc, result_before)
 	# made by the system; nobody has the right to write one
 	doc.flags.ignore_permissions = True
 	doc.flags.ignore_links = True  # every linked record was just read

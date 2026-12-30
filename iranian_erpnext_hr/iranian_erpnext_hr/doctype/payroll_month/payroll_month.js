@@ -48,7 +48,12 @@ function add_steps(frm, state) {
 				step(
 					__("Approve"),
 					"approve",
-					__("Submit {0} salary slips? The employees can see them from now on.", [frm.doc.number_of_slips])
+					[
+						state.questioned && __("{0} slips have an open question.", [state.questioned]),
+						__("Submit {0} salary slips? The employees can see them from now on.", [frm.doc.number_of_slips]),
+					]
+						.filter(Boolean)
+						.join("<br>")
 				);
 			}
 		}

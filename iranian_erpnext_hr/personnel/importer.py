@@ -206,9 +206,9 @@ class Importer:
 		contract = terms.contract_on(employee, getdate(day))
 		if not contract:
 			frappe.throw(_("There is no contract on the date of the order."))
-		order = frappe.new_doc(terms.ORDER).update(
-			{**values, "employee": employee, "contract": contract.name}
-		)
+		order = frappe.new_doc(terms.ORDER)
+		order.flags.made_in_bulk = True
+		order.update({**values, "employee": employee, "contract": contract.name})
 		order.issued_on = values.get("issued_on") or day
 		for field in ("site", "department", "designation", "staff_category"):
 			if not order.get(field) and order.kind not in NO_TERMS:

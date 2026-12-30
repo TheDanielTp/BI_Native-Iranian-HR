@@ -50,6 +50,9 @@
   "order_run",
   "column_record",
   "submitted_on",
+  "approval_state",
+  "checked_by",
+  "checked_on",
   "amended_from"
  ],
  "fields": [
@@ -351,6 +354,36 @@
    "no_copy": 1
   },
   {
+   "fieldname": "approval_state",
+   "fieldtype": "Link",
+   "label": "Approval",
+   "options": "Workflow State",
+   "read_only": 1,
+   "no_copy": 1,
+   "allow_on_submit": 1,
+   "print_hide": 1,
+   "depends_on": "approval_state"
+  },
+  {
+   "fieldname": "checked_by",
+   "fieldtype": "Link",
+   "label": "Checked By",
+   "options": "User",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "depends_on": "checked_by"
+  },
+  {
+   "fieldname": "checked_on",
+   "fieldtype": "Datetime",
+   "label": "Checked On",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "depends_on": "checked_by"
+  },
+  {
    "fieldname": "amended_from",
    "fieldtype": "Link",
    "label": "Amended From",
@@ -364,7 +397,7 @@
  "index_web_pages_for_search": 0,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-12-08 16:00:00.000000",
+ "modified": "2026-12-28 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Personnel Order",

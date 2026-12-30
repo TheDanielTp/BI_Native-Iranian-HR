@@ -338,7 +338,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Payroll",
-   "link_count": 14,
+   "link_count": 15,
    "onboard": 0,
    "type": "Card Break"
   },
@@ -470,6 +470,17 @@
    "label": "Payroll Variance",
    "link_count": 0,
    "link_to": "Payroll Variance",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "dependencies": "",
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Payroll Pivot",
+   "link_count": 0,
+   "link_to": "Payroll Pivot",
    "link_type": "Report",
    "onboard": 0,
    "type": "Link"
@@ -645,7 +656,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-26 20:00:00.000000",
+ "modified": "2026-12-28 20:00:00.000000",
  "modified_by": "Administrator",
  "module": "Iranian ERPNext HR",
  "name": "Iranian HR",

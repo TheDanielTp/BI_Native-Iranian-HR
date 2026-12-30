@@ -8,7 +8,7 @@ from frappe.utils import get_link_to_form, now_datetime
 
 from iranian_erpnext_hr.personnel import boarding, guarantees, terms
 from iranian_erpnext_hr.posting import draft
-from iranian_erpnext_hr.settlement import TERMINATION, run
+from iranian_erpnext_hr.settlement import CLAIM, TERMINATION, run
 
 
 class EmployeeSettlement(Document):
@@ -21,11 +21,21 @@ class EmployeeSettlement(Document):
 			self.reason = None
 		elif not self.reason:
 			self.reason = reason_of_end(self.employee, self.settlement_date)
+		self.validate_eid_change()
 		for row in self.lines:
 			if not row.amount:
 				frappe.throw(_("Row {0}: enter the amount.").format(row.idx))
 		if self.docstatus == 0:
 			self.payroll_month = run.check_month(self).name
+
+	def validate_eid_change(self):
+		if self.purpose == CLAIM or not self.eid_change:
+			self.eid_change, self.eid_change_days, self.eid_change_reason = None, 0, None
+			return
+		if not self.eid_change_days and self.eid_change != "Replace with":
+			frappe.throw(_("Enter by how many days the Eid changes."))
+		if not (self.eid_change_reason or "").strip():
+			frappe.throw(_("Enter why the Eid days of this person change."))
 
 	@frappe.whitelist()
 	def calculate(self):

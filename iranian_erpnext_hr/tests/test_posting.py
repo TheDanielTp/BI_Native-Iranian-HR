@@ -473,6 +473,30 @@ class TestPosting(PostingCase):
 			self.assertEqual(entry.total_debit, entry.total_credit)
 		self.assertEqual(sum(row.total for row in posting.vouchers), posting.total_debit)
 
+	def test_an_account_that_takes_only_payroll(self):
+		"""rahparvaz's posting sources: our vouchers count as payroll, one written by hand does not."""
+		account = frappe.get_doc("Account", self.accounts.payable)
+		account.update({"rahparvaz_restrict_sources": 1, "rahparvaz_from_payroll": 1}).save()
+		self.posted()
+		owed = self.balance(account.name)
+		self.assertGreater(owed, 0)
+		self.payment(method="A Percentage", percent=50)
+		self.assertLess(self.balance(account.name), owed)
+		party = {"party_type": "Employee", "party": self.employees[0]}
+		by_hand = frappe.get_doc(
+			{
+				"doctype": "Journal Entry",
+				"company": COMPANY,
+				"posting_date": MONTH.end,
+				"accounts": [
+					{"account": account.name, "debit_in_account_currency": 1_000, **party},
+					{"account": self.accounts.rounding, "credit_in_account_currency": 1_000},
+				],
+			}
+		).insert()
+		with self.assertRaisesRegex(frappe.ValidationError, "takes postings only from"):
+			by_hand.submit()
+
 	def test_a_wrong_account_changes_nothing(self):
 		month = fx.run_month(COMPANY, MONTH)
 		posting = frappe.get_doc("Payroll Posting", draft.find(slips.entry_of(month), 0))

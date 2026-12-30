@@ -6,7 +6,7 @@ from frappe.utils import getdate
 from iranian_erpnext_hr.hrms_adapter import seams, structure
 from iranian_erpnext_hr.payroll import locks
 from iranian_erpnext_hr.payroll.month import PayrollMonth
-from iranian_erpnext_hr.personnel import names, terms
+from iranian_erpnext_hr.personnel import approval, names, terms
 
 
 class PayrollCompanySettings(Document):
@@ -48,6 +48,8 @@ class PayrollCompanySettings(Document):
 			frappe.throw(_("{0} is already closed as a trial.").format(name))
 
 	def on_update(self):
+		if self.order_approval == approval.TWO_STEPS:
+			approval.ensure_workflow()
 		if self.enabled:
 			structure.ensure_structure(self.company)
 			self.assign_structure()

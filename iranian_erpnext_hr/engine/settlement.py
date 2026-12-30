@@ -14,6 +14,7 @@ from iranian_erpnext_hr.engine.rounding import to_rial
 TERMINATION, YEARLY = "termination", "yearly"
 NOT_YEARLY, FINAL, ON_ACCOUNT = "not_yearly", "final", "on_account"
 LAPSES, IS_PAID = "lapses", "paid"
+MORE, LESS, INSTEAD = "more", "less", "instead"
 BY_DAYS, BY_MONTHS = "days", "months"  # service counted as days / 365, or months / 12
 EID_KIND, SEVERANCE_KIND, LEAVE_KIND = m.EID, m.SEVERANCE, m.LEAVE_PAY
 
@@ -47,6 +48,8 @@ class Case:
 	severance_paid: int = 0  # on account, for the service counted
 	eid_months: Fraction = Fraction(0)  # months of the Eid year worked, each part month by its days
 	eid_paid: int = 0  # for the same year
+	eid_change: str | None = None  # MORE, LESS or INSTEAD: what the company decided for this person
+	eid_change_days: Fraction = Fraction(0)
 	leave_days: Fraction = Fraction(0)  # balance on the date
 
 
@@ -133,10 +136,32 @@ def _eid(case):
 		return None
 	base = daily(case, case.terms.eid_base, "eid_base")
 	year = min(case.eid_days * base, case.eid_cap_days * Fraction(case.minimum_daily))
-	whole = to_rial(year * case.eid_months / 12)
+	days = eid_days(case)
+	# a day is worth its share of the full year, also where the cap limits the year
+	whole = to_rial(year * days / case.eid_days)
 	if whole < case.eid_paid:
 		raise CalculationError(
 			"More Eid was paid for the year ({0}) than is due ({1}).", case.eid_paid, whole
 		)
 	inputs = {"base": base, "year": year, "months": case.eid_months, "paid": case.eid_paid}
+	if case.eid_change:
+		inputs["days"] = days
 	return Amount(m.EID, whole - case.eid_paid, inputs)
+
+
+def eid_days(case):
+	"""The Eid days of the months worked, with the change the company decided for this person."""
+	days = Fraction(case.eid_days) * case.eid_months / 12
+	if case.eid_change == INSTEAD:
+		return case.eid_change_days
+	if case.eid_change == MORE:
+		return days + case.eid_change_days
+	if case.eid_change == LESS:
+		if case.eid_change_days > days:
+			raise CalculationError(
+				"The Eid days are lowered by {0}, but the person has only {1}.",
+				float(case.eid_change_days),
+				round(float(days), 2),
+			)
+		return days - case.eid_change_days
+	return days

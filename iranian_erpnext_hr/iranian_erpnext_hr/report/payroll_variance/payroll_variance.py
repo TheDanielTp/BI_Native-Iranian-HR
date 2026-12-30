@@ -5,9 +5,10 @@ from frappe import _
 from frappe.utils import cint
 
 from iranian_erpnext_hr.payroll import run
-from iranian_erpnext_hr.records import reading
+from iranian_erpnext_hr.records import DRAFT, reading
 
 PAY = ("Earning", "Deduction")
+NOT_MARKED = "Not Marked"
 
 
 def execute(filters=None):
@@ -22,11 +23,13 @@ def execute(filters=None):
 		remarks = [*compared(old, record, limit), *alone(record)] if old or not previous else []
 		if previous and not old:
 			remarks = [_("New in this month"), *alone(record)]
-		if remarks or filters.everybody:
+		if filters.review and filters.review != (record.review or NOT_MARKED):
+			continue
+		if remarks or record.review or filters.everybody:
 			rows.append(row_of(record, old, record, remarks))
 	# whoever moved to another site is not gone
 	here = {record.employee for record in reading.records_of(month.name)}
-	for old in before.values():
+	for old in before.values() if not filters.review else ():
 		if old.employee not in here and filters.site in (None, "", old.site):
 			rows.append(row_of(old, old, None, [_("No longer paid")]))
 	return columns(), rows
@@ -41,6 +44,10 @@ def row_of(person, old, new, remarks):
 		"change": now - before,
 		"percent": (now - before) * 100 / before if before and new else None,
 		"remarks": "; ".join(remarks),
+		"review": _(new.review) if new and new.review else None,
+		"review_note": new.review_note if new else None,
+		# what the buttons of the report mark
+		"record": new.name if new and new.status == DRAFT else None,
 	}
 
 
@@ -85,9 +92,11 @@ def alone(record):
 def columns():
 	return [
 		*reading.person_columns(),
+		{"fieldname": "review", "label": _("Mark"), "fieldtype": "Data", "width": 90},
 		reading.money("before", _("Net Pay of the Month Before"), 150),
 		reading.money("now", _("Net Pay"), 150),
 		reading.money("change", _("Difference"), 140),
 		{"fieldname": "percent", "label": _("Difference (%)"), "fieldtype": "Percent", "width": 90},
 		{"fieldname": "remarks", "label": _("Remarks"), "fieldtype": "Data", "width": 600},
+		{"fieldname": "review_note", "label": _("Note"), "fieldtype": "Data", "width": 250},
 	]

@@ -22,6 +22,7 @@ from iranian_erpnext_hr.personnel import (
 	NO_TERMS,
 	RETURN,
 	SUSPENSION,
+	approval,
 	discipline,
 	names,
 	terms,
@@ -54,6 +55,7 @@ class PersonnelOrder(Document):
 			self.compare_pay()
 		if self.kind == RETURN and self.docstatus == 0:
 			self.name_missed_runs()
+		approval.track(self)
 
 	def clear_terms(self):
 		for field in (*PAY, *POST, "monthly_pay", "previous_monthly_pay", "pay_difference"):
@@ -191,6 +193,7 @@ class PersonnelOrder(Document):
 			self.pay_difference = self.monthly_pay - self.previous_monthly_pay
 
 	def before_submit(self):
+		approval.check(self)
 		if frappe.db.get_value("Employment Contract", self.contract, "docstatus") != 1:
 			frappe.throw(_("Submit the contract {0} first.").format(self.contract))
 		if self.kind not in NO_TERMS:
@@ -226,6 +229,7 @@ class PersonnelOrder(Document):
 	def before_cancel(self):
 		terms.check_sequence([row for row in terms.orders_of(self.employee) if row.name != self.name])
 		versions.refuse_if_used(self)
+		approval.cancelled(self)
 		# the row of a group order keeps the name of the order it made
 		self.ignore_linked_doctypes = ("Personnel Order Run",)
 

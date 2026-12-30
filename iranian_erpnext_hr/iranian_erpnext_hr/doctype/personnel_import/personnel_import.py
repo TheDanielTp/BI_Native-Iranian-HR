@@ -3,8 +3,9 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import escape_html
 
-from iranian_erpnext_hr.personnel import workbook
+from iranian_erpnext_hr.personnel import approval, terms, workbook
 from iranian_erpnext_hr.personnel.importer import Importer
+from iranian_erpnext_hr.problems import attempt
 
 SHOWN = 200
 
@@ -37,6 +38,9 @@ class PersonnelImport(Document):
 		try:
 			importer = Importer(self.company, workbook.read(self.content()))
 			importer.run()
+			if save and any(doctype == terms.ORDER for doctype, _name in importer.saved):
+				_result, problem = attempt(lambda: approval.check_bulk(self))
+				importer.problems += [problem] if problem else []
 			status = "Has Errors" if importer.problems else "Imported" if save else "Checked"
 			result = self.describe(importer, status)
 		except Exception as error:

@@ -80,6 +80,21 @@ class TestSettlement(unittest.TestCase):
 		with self.assertRaises(CalculationError):
 			s.amounts(replace(CASE, leave_days=Fraction(-1)))
 
+	def test_the_eid_days_of_one_person(self):
+		"""Six months are 30 days; the cap makes a day worth 90,000,000 / 60."""
+		case = replace(CASE, service_days=0, eid_months=Fraction(6))
+		for change, days, expected in (
+			(s.MORE, 5, 52_500_000),
+			(s.LESS, 5, 37_500_000),
+			(s.INSTEAD, 60, 90_000_000),
+			(s.INSTEAD, 0, None),
+		):
+			with self.subTest(change=change, days=days):
+				changed = replace(case, eid_change=change, eid_change_days=Fraction(days))
+				self.assertEqual(found(changed).get(m.EID), expected)
+		with self.assertRaises(CalculationError):
+			s.amounts(replace(case, eid_change=s.LESS, eid_change_days=Fraction(31)))
+
 	def test_eid_is_capped_and_shared_by_months(self):
 		case = replace(CASE, service_days=0, eid_months=Fraction(6))
 		# 60 days of 4,000,000 is above 90 days of the minimum: 90,000,000 for a year, half of it for six months

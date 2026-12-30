@@ -516,8 +516,8 @@ class TestSteps(MonthTestCase):
 		def done():
 			return [row["done"] for row in run.checklist(month)]
 
-		self.assertEqual(done(), [False, None, None, False, False, None, None])
+		self.assertEqual(done(), [False, None, None, False, None, False, None, None])
 		self.assertIn("Head Office", run.checklist(month)[0]["detail"])
 		fx.attend(month)
 		fx.go_on(month)
-		self.assertEqual(done(), [True, None, None, True, True, None, None])
+		self.assertEqual(done(), [True, None, None, True, None, True, None, None])

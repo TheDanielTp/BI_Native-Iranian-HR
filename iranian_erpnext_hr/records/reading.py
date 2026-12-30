@@ -29,7 +29,17 @@ def records_of(payroll_month, site=None, employee=None):
 		filters["site"] = site
 	if employee:
 		filters["employee"] = employee
-	fields = ["name", "employee", "employee_name", "site", "salary_slip", "status", "notes"]
+	fields = [
+		"name",
+		"employee",
+		"employee_name",
+		"site",
+		"salary_slip",
+		"status",
+		"notes",
+		"review",
+		"review_note",
+	]
 	records = frappe.get_list(
 		RECORD,
 		filters,

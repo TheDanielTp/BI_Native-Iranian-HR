@@ -295,6 +295,8 @@ after_migrate = ["iranian_erpnext_hr.setup.install.after_migrate"]
 
 # what payroll still owes the books before rahparvaz closes a fiscal year (design 15.4, I2)
 rahparvaz_year_end_checks = ["iranian_erpnext_hr.payroll.year_end.year_end_problems"]
+# our vouchers come from payroll, for an account that takes postings only from chosen sources
+rahparvaz_posting_journal_links = {"ir_payroll_document": "payroll"}
 
 extend_doctype_class = {
 	"Salary Slip": ["iranian_erpnext_hr.hrms_adapter.salary_slip.SalarySlipExtension"],

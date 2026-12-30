@@ -16,6 +16,7 @@ from iranian_erpnext_hr.personnel import (
 	SENIORITY_STEP,
 	YEARLY_RAISE,
 	appraisal,
+	approval,
 	names,
 	periods,
 	terms,
@@ -254,6 +255,7 @@ class PersonnelOrderRun(Document):
 		self.queue_action(action, timeout=3600)
 
 	def before_submit(self):
+		approval.check_bulk(self)
 		if not self.rows:
 			frappe.throw(_("There are no orders to make. List the employees first."))
 
@@ -272,6 +274,7 @@ class PersonnelOrderRun(Document):
 		previous = frappe.get_doc(terms.ORDER, row.previous_order)
 		contract = terms.contract_on(row.employee, getdate(row.effective_from))
 		order = frappe.new_doc(terms.ORDER)
+		order.flags.made_in_bulk = True  # the run itself was approved by a second person
 		copy_terms(order, previous)
 		order.update(
 			{

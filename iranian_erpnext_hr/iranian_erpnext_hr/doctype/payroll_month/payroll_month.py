@@ -6,6 +6,7 @@ from frappe.utils import cint, get_link_to_form, getdate
 from iranian_erpnext_hr.hrms_adapter.switch import is_enabled
 from iranian_erpnext_hr.payroll import locks, month, run
 from iranian_erpnext_hr.posting import vouchers
+from iranian_erpnext_hr.records import review
 
 POSTED_OR_LATER = (locks.POSTED, locks.FILED, locks.CLOSED)
 
@@ -75,6 +76,7 @@ def get_checklist(name: str) -> dict:
 	return {
 		"rows": run.checklist(doc),
 		"running": run.is_running(name),
+		"questioned": review.counts(name)[1],
 		"trial": doc.is_trial,
 		"is_last": not later,
 		"payment_month": next((row.name for row in later if row.status == locks.OPEN), None),

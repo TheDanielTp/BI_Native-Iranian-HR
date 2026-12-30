@@ -18,6 +18,7 @@ from iranian_erpnext_hr.snapshot import choices, versions
 from iranian_erpnext_hr.snapshot.person import PersonMonth
 
 NEVER = getdate("2999-12-31")
+EID_CHANGES = {"Increase by": s.MORE, "Decrease by": s.LESS, "Replace with": s.INSTEAD}
 
 
 def policy_doc(company, day):
@@ -224,7 +225,17 @@ def wage_values(day):
 	return int(doc.minimum_daily_wage), cint(doc.eid_days), cint(doc.eid_cap_days)
 
 
-def case(employee, company, day, purpose, reason=None, leave_days=None, unpaid_before=0, leave_out=None):
+def case(
+	employee,
+	company,
+	day,
+	purpose,
+	reason=None,
+	leave_days=None,
+	unpaid_before=0,
+	leave_out=None,
+	eid_change=None,
+):
 	"""``(engine Case, facts for the form)`` of one person on one day."""
 	policy = policy_doc(company, last_day_of_work(employee, day))
 	terms_ = versions.terms(policy)
@@ -251,6 +262,8 @@ def case(employee, company, day, purpose, reason=None, leave_days=None, unpaid_b
 		severance_paid=paid,
 		eid_months=eid_months(employee, day),
 		eid_paid=eid_done,
+		eid_change=eid_change and EID_CHANGES[eid_change[0]],
+		eid_change_days=Fraction(repr(float(eid_change[1] or 0))) if eid_change else Fraction(0),
 		leave_days=Fraction(repr(float(leave_days or 0))),
 	)
 	facts = frappe._dict(
